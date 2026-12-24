@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostGallery from '../../components/PostGallery.tsx';
+import VideoEmbed from '../../components/VideoEmbed.tsx';
+import {
+  posts, postsByUid, postsOldestFirst, analyses, claims, entitiesById, eventsById, hypotheses,
+  mediaUrl, firstParagraph, entityCategoryLinkClass,
+} from '../../lib/data';
+import { CATEGORY_TITLES, EVIDENCE_LABELS, MATERIAL_TYPE_LABELS, SITE, SOURCE_LABELS, STUDY_STATUS_LABELS } from '../../lib/labels';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { uid: post.uid } }));
+}
+
+const { uid } = Astro.params;
+const post = postsByUid.get(uid!);
+if (!post) throw new Error(`Публикация ${uid} не найдена`);
+const analysis = post.analysis;
+const orderIndex = postsOldestFirst.findIndex((p) => p.uid === post.uid);
+const prevPost = orderIndex > 0 ? postsOldestFirst[orderIndex - 1] : null;
+const nextPost = orderIndex < postsOldestFirst.length - 1 ? postsOldestFirst[orderIndex + 1] : null;
+const relatedEntities = analysis.entityIds.map((id) => entitiesById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof entitiesById.get>>[];
+const relatedEvents = analysis.eventIds.map((id) => eventsById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof eventsById.get>>[];
+const relatedHypotheses = hypotheses.filter((h) =>
+  h.sourceIds.includes(post.uid) ||
+  h.basis.some((b) => b.sourceRef === post.uid) ||
+  h.relatedEventIds.some((eid) => analysis.eventIds.includes(eid)) ||
+  h.relatedEntityIds.some((eid) => analysis.entityIds.includes(eid))
+);
+const citingClaims = claims
+  .filter((c) => c.sources.some((s) => s.sourceId === post.uid))
+  .map((c) => {
+    const subjectId = c.subjectIds[0];
+    const entity = entitiesById.get(subjectId);
+    const event = eventsById.get(subjectId);
+    return {
+      ...c,
+      subjectTitle: entity?.title ?? event?.title ?? subjectId,
+      subjectUrl: entity ? `/encyclopedia/${entity.slug}/` : event ? `/timeline/event/${event.slug}/` : null,
+    };
+  });
+const galleryImages = post.media.map((m) => ({
+  full: mediaUrl(m.path),
+  thumb: m.thumb ? mediaUrl(m.thumb.path) : undefined,
+  width: m.width,
+  height: m.height,
+  alt: `Оригинальное изображение публикации «${post.title}» (${post.uid})`,
+}));
+const poster = post.media[0];
+const ogImage = mediaUrl(poster?.path ?? '/og-default.jpg');
+const metaDescription = firstParagraph(`${post.title}. ${analysis.summary}`, 200);
+const archiveHref = `/archive/`;
+const sortedEntitiesByCat = [...relatedEntities].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+const relatedPostsForSide = relatedEntities.slice(0, 5);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  datePublished: post.date,
+  inLanguage: 'ru',
+  description: metaDescription,
+  image: [new URL(ogImage, SITE.url).toString()],
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+  url: new URL(`/archive/${post.uid}/`, SITE.url).toString(),
+};
+---
+<BaseLayout title={`${post.title} · ${post.uid}`} description={metaDescription} section="archive" ogImage={ogImage} ogType="article" canonicalPath={`/archive/${post.uid}/`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article>
+    <header class="post-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a><span class="sep">/</span><a href={archiveHref}>Архив</a><span class="sep">/</span><span>{post.uid}</span>
+        </nav>
+        <div class="post-header-meta">
+          <span class="badge accent">{post.source_name}</span>
+          <span class="badge">{MATERIAL_TYPE_LABELS[post.materialType]}</span>
+          {post.videos.length > 0 && <span class="badge rose">Видео · внешний плеер</span>}
+          <span class="badge">{post.uid}</span>
+        </div>
+        <h1>{post.title}</h1>
+        <p class="post-header-desc">{analysis.summary}</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="post-layout">
+        <div class="post-original">
+          <div class="original-frame">
+            <div class="original-label">
+              <span><strong>Оригинальная публикация</strong> · {post.source_name} · {post.date_human}</span>
+              <span>Текст и медиа не редактировались</span>
+            </div>
+            <div class="original-text">
+              <PostGallery client:visible images={galleryImages} uid={post.uid} />
+              {post.videos.length > 0 && (
+                <div class="post-video">
+                  <VideoEmbed client:visible videos={post.videos} uid={post.uid} title={post.title} originalUrl={post.original_url} siteUrl={post.site_url} />
+                </div>
+              )}
+              <div class="post-html" lang="ru" set:html={post.html} />
+              {post.hashtags?.length > 0 && (
+                <div class="original-hashtags" aria-label="Хэштеги оригинала">
+                  {post.hashtags.map((tag) => <span class="badge">{tag}</span>)}
+                </div>
+              )}
+            </div>
+            <div class="original-footnote">
+              <span>UID: {post.uid} · дата в архиве: {post.date}</span>
+              <span>
+                <a href={post.original_url} target="_blank" rel="noopener noreferrer">Оригинал в источнике ↗</a>
+                {' · '}
+                <a href={post.site_url} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a>
+              </span>
+            </div>
+          </div>
+          {analysis.videoNote && <p class="small muted" style="margin-top:10px">{analysis.videoNote}</p>}
+        </div>
+
+        <aside class="post-aside" aria-label="Сведения о публикации">
+          <div class="aside-card">
+            <h3>Паспорт записи</h3>
+            <dl class="meta-list">
+              <div><dt>UID</dt><dd>{post.uid}</dd></div>
+              <div><dt>Источник</dt><dd>{post.source_name} ({post.source})</dd></div>
+              <div><dt>Дата</dt><dd>{post.date_human}<br /><span class="mono" style="color:var(--text-mute)">{post.date}</span></dd></div>
+              {post.original_id != null && <div><dt>ID в источнике</dt><dd>{post.original_id}{post.vk_wall_number != null ? ` · пост стены №${post.vk_wall_number}` : ''}</dd></div>}
+              {post.views && <div><dt>Просмотры</dt><dd>{post.views} (на момент экспорта)</dd></div>}
+              <div><dt>Рубрика</dt><dd>{Object.values(post.rubric_names ?? {}).join(', ') || 'Сюрреализм'}</dd></div>
+              <div><dt>Тип</dt><dd>{MATERIAL_TYPE_LABELS[post.materialType]}</dd></div>
+              <div><dt>Медиа</dt><dd>{post.media.length} изображен.{post.videos.length ? ` · ${post.videos.length} видео` : ''}</dd></div>
+            </dl>
+          </div>
+
+          <div class="aside-card">
+            <h3>Первоисточники</h3>
+            <div class="aside-links">
+              <a class="aside-link" href={post.original_url} target="_blank" rel="noopener noreferrer"><span>Оригинальная публикация</span><span>↗</span></a>
+              <a class="aside-link" href={post.site_url} target="_blank" rel="noopener noreferrer"><span>Архив «Критики Steam»</span><span>↗</span></a>
+              <a class="aside-link" href="/about/#sources"><span>О происхождении архива</span><span>→</span></a>
+            </div>
+          </div>
+
+          {sortedEntitiesByCat.length > 0 && (
+            <div class="aside-card">
+              <h3>Связанные сущности</h3>
+              <div class="tag-row">
+                {sortedEntitiesByCat.map((e) => (
+                  <a class={`chip-link ${entityCategoryLinkClass(e.category)}`} href={`/encyclopedia/${e.slug}/`} title={CATEGORY_TITLES[e.category] ?? e.category}>
+                    <span class="cat-dot" />{e.title}
+                  </a>
+                ))}
+              </div>
+              {relatedEvents.length > 0 && (
+                <>
+                  <h3 style="margin-top:16px">События</h3>
+                  <div class="tag-row">
+                    {relatedEvents.map((ev) => <a class="chip-link" href={`/timeline/event/${ev.slug}/`}>{ev.title}</a>)}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {relatedHypotheses.length > 0 && (
+            <div class="aside-card">
+              <h3>Связанные гипотезы</h3>
+              <div class="aside-links">
+                {relatedHypotheses.map((h) => (
+                  <a class="aside-link" href={`/hypotheses/${h.slug}/`}><span>{h.title}</span><span>→</span></a>
+                ))}
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      <section class="analysis-layer" aria-labelledby="research-layer-title">
+        <div class="analysis-layer-head">
+          <div>
+            <div class="kicker">Редакционный анализ · не часть оригинала</div>
+            <h2 id="research-layer-title">Исследовательский слой</h2>
+          </div>
+          <span class="badge">Версия разбора {analysis.analysisVersion} · {analysis.analyzedAt}</span>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-side-stack">
+            <div class="analysis-block">
+              <h3>Что происходит в публикации</h3>
+              <p>{analysis.summary}</p>
+              <div class="visual-note">
+                <strong style="color:var(--text-soft)">Наблюдение по {post.videos.length ? 'постеру видео' : 'изображению'}:</strong> {analysis.visualObservation}
+              </div>
+            </div>
+
+            <div class="analysis-block">
+              <h3>Утверждения, опирающиеся на этот источник</h3>
+              {citingClaims.length === 0 ? (
+                <p class="small muted">В энциклопедии пока нет утверждений, которые напрямую ссылаются на эту публикацию. Она включена в обработку и связана с сущностями через граф упоминаний.</p>
+              ) : (
+                <div class="claim-list">
+                  {citingClaims.map((c) => (
+                    <div class="claim">
+                      <div class="claim-head">
+                        <span class="badge blue">{EVIDENCE_LABELS[c.evidence]?.label ?? c.evidence}</span>
+                        {c.subjectUrl ? <a class="chip-link" href={c.subjectUrl}>{c.subjectTitle}</a> : <span class="badge">{c.subjectTitle}</span>}
+                      </div>
+                      <p class="claim-text">{c.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div class="analysis-side-stack">
+            <div class="analysis-block">
+              <h3>Извлечённые сущности</h3>
+              {relatedEntities.length === 0 && analysis.figures.length === 0 ? (
+                <p class="small muted">Именованные сущности мироздания в публикации не выделены: это ранний игровой коллаж без прямых отсылок к ЗФ.</p>
+              ) : (
+                <div class="tag-row">
+                  {relatedEntities.map((e) => <a class={`chip-link ${entityCategoryLinkClass(e.category)}`} href={`/encyclopedia/${e.slug}/`}><span class="cat-dot" />{e.title}<span style="color:var(--text-mute);font-size:.7em">{CATEGORY_TITLES[e.category]}</span></a>)}
+                  {analysis.figures.filter((f) => !relatedEntities.some((e) => e.title.includes(f))).map((f) => <span class="badge">{f} <span style="opacity:.6">· персонаж переписки</span></span>)}
+                </div>
+              )}
+            </div>
+
+            <div class="analysis-block">
+              <h3>Временные и пространственные указатели</h3>
+              <ul class="unknown-list">
+                {analysis.extracted.temporalMarkers.map((t) => <li>{t}</li>)}
+                {analysis.extracted.spatialMarkers.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+
+            {analysis.extracted.openQuestions.length > 0 && (
+              <div class="analysis-block">
+                <h3>Открытые вопросы</h3>
+                <ul class="analysis-question-list">
+                  {analysis.extracted.openQuestions.map((q) => <li>{q}</li>)}
+                </ul>
+              </div>
+            )}
+
+            {analysis.extracted.contradictions.length > 0 && (
+              <div class="analysis-block">
+                <h3>Противоречия и неоднозначности</h3>
+                <ul class="unknown-list">
+                  {analysis.extracted.contradictions.map((q) => <li>{q}</li>)}
+                </ul>
+              </div>
+            )}
+
+            <div class="analysis-block">
+              <h3>Метод и происхождение разбора</h3>
+              <p class="small">{analysis.method}</p>
+              {analysis.editorialNote && <p class="small muted" style="margin-top:8px">Примечание редакции: {analysis.editorialNote}</p>}
+              <p class="small muted" style="margin-top:8px">Полный реестр обработки: <a href="/docs/#analysis">документация →</a>. Разбор доступен для авторской проверки и редактирования в <code>src/data/analysis/post-analyses.json</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="post-prev-next" aria-label="Навигация по архиву">
+        {prevPost ? (
+          <a href={`/archive/${prevPost.uid}/`}><span class="dir">← Предыдущая по архиву</span><span class="t">{prevPost.title}</span><span class="mono muted">{prevPost.uid} · {prevPost.date_human}</span></a>
+        ) : <span></span>}
+        {nextPost ? (
+          <a class="next" href={`/archive/${nextPost.uid}/`}><span class="dir">Следующая по архиву →</span><span class="t">{nextPost.title}</span><span class="mono muted">{nextPost.uid} · {nextPost.date_human}</span></a>
+        ) : <span></span>}
+      </nav>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GraphExplorer from '../../components/GraphExplorer.tsx';
+import type { GraphCategory, GraphEdge, GraphNode } from '../../components/GraphExplorer.tsx';
+import {
+  entities, events, posts, relations, sortedCategories, categoryCounts, resolveSource, archiveStats,
+} from '../../lib/data';
+import {
+  CATEGORY_TITLES, CONFIDENCE_LABELS, DATE_TYPE_LABELS, RELATION_TYPE_LABELS, STUDY_STATUS_LABELS,
+} from '../../lib/labels';
+
+const stats = archiveStats();
+const COLORS: Record<string, string> = {
+  phenomena: '#cf8b5d', characters: '#d3a17c', creatures: '#b7846a', organizations: '#9aa685',
+  locations: '#d39a6d', states: '#d0b583', spaces: '#8aa5ab', artifacts: '#bd848a',
+  resources: '#a89d7c', technologies: '#8fa5a0', professions: '#b8a58f', quests: '#c794ad',
+  collections: '#c9ad76', concepts: '#9c9bb0', events: '#d0b583', posts: '#7f7569',
+};
+const counts = categoryCounts();
+const categories: GraphCategory[] = [
+  ...sortedCategories().filter((c) => c.id !== 'events' && (counts[c.id] ?? 0) > 0).map((c) => ({ id: c.id, label: CATEGORY_TITLES[c.id] ?? c.title, color: COLORS[c.id] ?? '#b3a796', count: counts[c.id] ?? 0 })),
+  { id: 'events', label: 'События', color: COLORS.events, count: events.length },
+  { id: 'posts', label: 'Публикации', color: COLORS.posts, count: posts.length, isPosts: true },
+];
+
+const nodes: GraphNode[] = [
+  ...entities.map((e) => ({
+    id: e.id, kind: 'entity' as const, label: e.title, category: e.category, categoryLabel: CATEGORY_TITLES[e.category] ?? e.category,
+    url: `/encyclopedia/${e.slug}/`, summary: e.summary, meta: STUDY_STATUS_LABELS[e.studyStatus] ?? e.studyStatus,
+    searchText: `${e.title} ${e.aliases.join(' ')}`,
+  })),
+  ...events.map((ev) => ({
+    id: `event-${ev.id}`, kind: 'event' as const, label: ev.title, category: 'events', categoryLabel: 'Событие',
+    url: `/timeline/event/${ev.slug}/`, summary: ev.summary, meta: `${DATE_TYPE_LABELS[ev.dateType] ?? ev.dateType} · ${ev.dateLabel}`,
+    searchText: `${ev.title} ${ev.dateLabel}`,
+  })),
+  ...posts.map((p) => ({
+    id: `post-${p.uid}`, kind: 'post' as const, label: p.title, category: 'posts', categoryLabel: 'Публикация',
+    url: `/archive/${p.uid}/`, summary: p.analysis.summary, meta: `${p.date_human} · ${p.source_name} · ${p.uid}`,
+    searchText: `${p.title} ${p.uid}`,
+  })),
+];
+
+const edges: GraphEdge[] = [];
+const resolveEdgeSources = (srcs: { sourceId: string; quote: string; locus?: string }[]) => srcs.map((s) => {
+  const r = resolveSource(s.sourceId, s.quote, s.locus ?? 'text');
+  return { label: s.sourceId.startsWith('vk-') || s.sourceId.startsWith('tg-') ? `${s.sourceId}${r.dateHuman ? ` · ${r.dateHuman}` : ''}` : r.title, url: r.url };
+});
+
+for (const r of relations) {
+  edges.push({
+    id: `rel-${r.id}`, source: r.from, target: r.to, type: r.type, label: RELATION_TYPE_LABELS[r.type] ?? r.type,
+    confidence: r.confidence, note: r.note ?? 'Связь зафиксирована в редакционном реестре связей.', sources: resolveEdgeSources(r.sources),
+  });
+}
+const entityIds = new Set(entities.map((e) => e.id));
+for (const ev of events) {
+  const evSources = ev.sourceIds.map((sid) => { const r = resolveSource(sid); return { label: `${sid}${r.dateHuman ? ` · ${r.dateHuman}` : ''}`, url: r.url }; });
+  for (const eid of ev.relatedEntityIds) {
+    if (!entityIds.has(eid)) continue;
+    edges.push({
+      id: `ev-${ev.id}-${eid}`, source: `event-${ev.id}`, target: eid, type: 'event_related', label: 'связано с событием',
+      confidence: 'confirmed', note: `Событие «${ev.title}»: ${ev.summary}`, sources: evSources,
+    });
+  }
+}
+for (const p of posts) {
+  for (const eid of p.analysis.entityIds) {
+    if (!entityIds.has(eid)) continue;
+    edges.push({
+      id: `pm-${p.uid}-${eid}`, source: `post-${p.uid}`, target: eid, type: 'publication_mentions', label: 'упоминается в публикации',
+      confidence: 'confirmed', note: `Редакционный разбор публикации «${p.title}» (${p.date_human}) связывает её с этой сущностью. Это связь упоминания, а не обязательно утверждение о сущности.`,
+      sources: [{ label: `${p.uid} · ${p.date_human}`, url: `/archive/${p.uid}/` }],
+    });
+  }
+}
+const entityEdgeCount = relations.length;
+const eventEdgeCount = edges.filter((e) => e.type === 'event_related').length;
+const postEdgeCount = edges.filter((e) => e.type === 'publication_mentions').length;
+const confirmedCount = edges.filter((e) => e.confidence === 'confirmed').length;
+const assumedCount = edges.filter((e) => e.confidence === 'assumed').length;
+---
+<BaseLayout title="Граф взаимосвязей" description={`Интерактивный граф вселенной «Сюрреализмы»: ${nodes.length} узлов и ${edges.length} связей между сущностями, событиями и публикациями. Подтверждённые и предполагаемые связи различаются визуально.`} section="graph">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Граф взаимосвязей</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Смысловые связи · не география</div>
+          <h1>Граф взаимосвязей</h1>
+          <p class="lead">Отдельный от атласа раздел: здесь узлы соединены не пространством, а отношениями из источников. Персонажи, организации, ресурсы, предметы, события и публикации образуют сеть, в которой видно, откуда взялась каждая связь.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>{nodes.length} узлов · {edges.length} связей</strong>
+          {entityEdgeCount} смысловых связей между сущностями, {eventEdgeCount} связей событий и {postEdgeCount} упоминаний в публикациях. Подтверждённых источником: {confirmedCount}, предполагаемых: {assumedCount}.<br /><br />
+          <a class="link-arrow" href="/docs/#graph">Как устроен граф <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container-wide">
+      <GraphExplorer client:load nodes={nodes} edges={edges} categories={categories} />
+      <noscript><div class="noscript-note">Интерактивный граф требует JavaScript. Доступная альтернатива — <a href="/encyclopedia/">энциклопедия</a> со списками связей в каждой статье.</div></noscript>
+      <div class="analysis-grid" style="margin-top:24px">
+        <div class="analysis-block">
+          <h3>Что означает «подтверждена источником»</h3>
+          <p>Связь прямо названа в тексте публикации или наблюдается на изображении (например, «Мозговница контролирует рынок грибов» в tg-587). Это подтверждение того, что так сказано в источнике, а не независимая проверка утверждения. Связи, основанные на предположениях рассказчика, сходстве названий или редакционных допущениях, помечены как предполагаемые и рисуются пунктиром.</p>
+        </div>
+        <div class="analysis-block">
+          <h3>Публикации и доступная альтернатива</h3>
+          <p>Слой «Публикации» содержит все {stats.posts} записей архива и связи упоминания, извлечённые при разборе. По умолчанию он выключен, чтобы обзор сущностей оставался читаемым; включите его в фильтре категорий. На мобильных устройствах и для невизуального доступа предусмотрен режим «Список связей» с той же выборкой, типами, статусами и ссылками на источники.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

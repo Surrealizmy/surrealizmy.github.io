@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SceneExplorer from '../../../components/SceneExplorer.tsx';
+import { getSceneBySlug, entitiesById, eventsForEntity, hypothesesForEntity, posts, mediaUrl } from '../../../lib/data';
+
+const scene = getSceneBySlug('neidentifitsirovannaya-territoriya');
+if (!scene) throw new Error('Сцена не найдена');
+const entity = entitiesById.get(scene.entityId);
+const hyp = hypothesesForEntity(scene.entityId);
+const events = eventsForEntity(scene.entityId);
+const relatedPosts = posts.filter((p) => p.analysis.entityIds.includes(scene.entityId)).sort((a, b) => a.date.localeCompare(b.date));
+const sourcePost = posts.find((p) => p.uid === 'vk-1258');
+const related = [...hyp, ...(entity ? [{ title: 'Неидентифицированная территория', slug: 'neidentifitsirovannaya-territoriya', description: entity.summary, url: `/encyclopedia/${entity.slug}/`, meta: 'Статья энциклопедии' }] : [])];
+---
+<BaseLayout title={scene.title} description={`${scene.title} («${scene.alternativeTitle}») — трёхмерная реконструкция для свободного исследования: ветряные мельницы, раскопы, инструменты и пирамиды на закате. Сведения о территории ограничены.`} section="spaces" ogImage={mediaUrl(scene.preview)} canonicalPath={`/spaces/${scene.slug}/`} bodyClass="scene-page">
+  <section class="page-hero" style="padding-bottom:24px">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a><span class="sep">/</span><a href="/spaces/">Пространства</a><span class="sep">/</span><span>{scene.title}</span>
+      </nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="entity-badges">
+            <span class="badge accent">Трёхмерное пространство · v0.1.0</span>
+            <span class="badge gold">{scene.statusLabel}</span>
+            <span class="badge blue">{scene.statusDetail}</span>
+          </div>
+          <h1 style="font-size:clamp(2.6rem,5.5vw,4.8rem)">{scene.title}</h1>
+          <div class="space-alt" style="margin-top:10px;font-family:var(--font-display);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.7rem);color:var(--text-dim)">«{scene.alternativeTitle}»</div>
+          <p class="lead" style="margin-top:16px">{scene.summary}</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>Что это</strong>
+          Авторская визуальная реконструкция по референсам и мотивам мельниц, раскопок и пирамид из vk-1258. Не канон, не установленная география и не доказательство событий.
+          <div class="tag-row" style="margin-top:14px">
+            <a class="chip-link" href="#scene">Войти в пространство ↓</a>
+            <a class="chip-link" href="/encyclopedia/neidentifitsirovannaya-territoriya/">Статья о территории →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="scene" style="padding-top:8px">
+    <div class="container-wide">
+      <div class="scene-layout">
+        <div class="scene-main">
+          <SceneExplorer client:only="react" scene={scene} />
+          <noscript><div class="noscript-note">Для трёхмерного пространства нужен JavaScript и поддержка WebGL. Доступна <a href="/encyclopedia/neidentifitsirovannaya-territoriya/">статья о территории</a> и <a href={mediaUrl(scene.preview)}>статическое превью реконструкции</a>.</div></noscript>
+          <div class="analysis-grid">
+            <div class="analysis-block">
+              <h3>Информационный статус локации</h3>
+              <p>Назначение территории и обстоятельства происходивших здесь событий пока не обнародованы. В дальнейшем будет опубликована отдельная интерпретация, раскрывающая часть сведений об этом пространстве.</p>
+              <p style="margin-top:8px">До её публикации территория доступна для самостоятельного исследования в рамках визуальной реконструкции.</p>
+              <p class="small muted" style="margin-top:12px">Формулировка статуса согласована с авторской вводной; статья энциклопедии и гипотеза о мельницах и пирамидах цитируют источники и не назначают территории каноническое прошлое.</p>
+            </div>
+            <div class="analysis-block">
+              <h3>Чего здесь намеренно нет</h3>
+              <ul class="unknown-list" style="border-top:0">
+                <li>Канонического местоположения, даты события и названия исследований.</li>
+                <li>Организации-владельца, назначения мельниц и раскопок, причин появления пирамид.</li>
+                <li>Биографий изображённых в референсах людей и их внешности в сцене.</li>
+                <li>Монстров, скримеров, кровавых надписей и агрессивных эффектов.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="scene-side" aria-label="Сведения о пространстве">
+          <div class="scene-side-card">
+            <h2>Паспорт пространства</h2>
+            <dl class="status-lines">
+              <div><dt>Рабочее название</dt><dd>{scene.title}</dd></div>
+              <div><dt>Временное название</dt><dd>«{scene.alternativeTitle}»</dd></div>
+              <div><dt>Статус</dt><dd>{scene.statusLabel}</dd></div>
+              <div><dt>Каноничность</dt><dd>Не установлена; реконструкция</dd></div>
+              <div><dt>Связанный источник</dt><dd><a href="/archive/vk-1258/">vk-1258 ↗</a></dd></div>
+              <div><dt>Движок</dt><dd>Three.js, процедурная сцена</dd></div>
+            </dl>
+          </div>
+
+          <div class="scene-side-card">
+            <h2>Что можно делать</h2>
+            <ul class="feature-list">
+              {scene.features.map((f) => <li>{f}</li>)}
+            </ul>
+          </div>
+
+          <div class="scene-side-card">
+            <h2>Управление</h2>
+            <div class="small muted" style="margin-bottom:8px">Компьютер</div>
+            <div class="key-list" style="margin-bottom:12px">
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>мышь</kbd><kbd>Shift</kbd><kbd>E</kbd><kbd>R</kbd><kbd>Esc</kbd>
+            </div>
+            <p class="small muted" style="margin-bottom:12px">WASD или стрелки — движение; мышь — обзор; Shift — быстрее; E — осмотреть объект; R — вернуться в начало; Esc — пауза и выход из захвата указателя. Если захват указателя недоступен, обзор работает при зажатой кнопке мыши.</p>
+            <div class="small muted" style="margin-bottom:8px">Смартфон и планшет</div>
+            <div class="key-list">
+              <kbd>левый джойстик</kbd><kbd>свайп</kbd><kbd>Осмотреть</kbd><kbd>Пауза</kbd><kbd>Выход</kbd>
+            </div>
+          </div>
+
+          <div class="scene-side-card">
+            <h2>Связанные материалы</h2>
+            <div class="aside-links">
+              {related.map((r) => (
+                <a class="aside-link" href={'url' in r ? r.url : `/hypotheses/${r.slug}/`}>
+                  <span>{r.title}</span><span>→</span>
+                </a>
+              ))}
+              {events.map((ev) => <a class="aside-link" href={`/timeline/event/${ev.slug}/`}><span>{ev.title}</span><span>→</span></a>)}
+              {sourcePost && <a class="aside-link" href="/archive/vk-1258/"><span>vk-1258 · «заначки у пирамид и мельниц»</span><span>→</span></a>}
+            </div>
+          </div>
+
+          <div class="scene-side-card">
+            <h2>Качество и доступность</h2>
+            <div class="small muted" style="margin-bottom:8px">Режимы: низкое / среднее / высокое. На сенсорных устройствах по умолчанию выбирается низкое качество; его можно изменить на обложке или в паузе.</div>
+            <p class="small muted" style="margin-bottom:8px">Движок Three.js загружается только на этой странице. При отсутствии WebGL показывается резервное описание и статическое превью.</p>
+            <a class="link-arrow" href={mediaUrl(scene.preview)} target="_blank" rel="noopener noreferrer">Открыть статическое превью <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="scene-under">
+        <div class="aside-card">
+          <h2>Как создавалась реконструкция</h2>
+          <p>Сцена полностью процедурная: рельеф, раскопы, мельницы, постройки, пирамиды, инструменты, небо и звук ветра создаются кодом в браузере без внешних моделей и платных сервисов. Композиция, архитектура и палитра (красно-коричневая земля, тёплый закат, приглушённое розоватое небо) ориентированы на два визуальных референса из задания; внешность изображённых на них людей не воспроизводится, персонажей в сцене нет. Мотив «заначек у пирамид и мельниц» и раскопок отсылает к vk-1258, но не утверждает, что реконструкция показывает «настоящее» место из публикации.</p>
+        </div>
+        <div class="aside-card">
+          <h2>Технические заметки</h2>
+          <p>Коллизии с мельницами, постройками, насыпями, стенами и ближней пирамидой; перемещение ограничено радиусом 70 метров; камера следует рельефу и не проваливается под землю. Три режима качества меняют pixel ratio, тени, размер карты теней и число частиц пыли. Звук — необязательный процедурный ветер (WebAudio), по умолчанию выключен. Исходники: <code>src/three/</code>; документация: <a href="/docs/#three-d">добавление новых пространств</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { hypotheses, contradictions, hypothesesById, postsByUid, resolveSource } from '../../lib/data';
+import { HYPOTHESIS_STATUS_LABELS, SOURCE_LABELS } from '../../lib/labels';
+
+const statuses = ['author_framing', 'source_grounded', 'unresolved', 'conflicting'];
+const ordered = [...hypotheses].sort((a, b) => Number(b.featured) - Number(a.featured));
+const sourceUrl = (id: string) => postsByUid.get(id) ? `/archive/${id}/` : resolveSource(id).url;
+---
+<BaseLayout title="Гипотезы и неизвестное" description="Открытые вопросы, конфликтующие версии и противоречия вселенной «Сюрреализмы»: природа Зомби Фермы, время, «клондайк», Мозговница, мельницы и пирамиды." section="hypotheses">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Гипотезы и неизвестное</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Исследования · вопросы · противоречия</div>
+          <h1>Гипотезы и неизвестное</h1>
+          <p class="lead">Здесь собраны не готовые ответы, а рамки вопросов, которые уже поставлены автором или вытекают из публикаций. Каждая гипотеза сопровождается основанием, версиями и указанием, что помогло бы её прояснить.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>{hypotheses.length} направлений · {contradictions.length} противоречий</strong>
+          Мы не генерируем теории ради наполнения раздела и не присваиваем процентов достоверности. Если основание — только авторская постановка вопроса или слова рассказчика, это написано прямо.
+          <div class="tag-row" style="margin-top:14px">
+            {statuses.map((s) => <span class={`hyp-status ${s}`}>{HYPOTHESIS_STATUS_LABELS[s]}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Карта нерешённого</div>
+          <h2>Открытые направления</h2>
+        </div>
+        <div class="section-head-side">
+          <p class="muted small">Порядок карточек: сначала ключевые для понимания архива, затем остальные. Внутри каждой статьи — версии, цитаты оснований и связанные источники.</p>
+          <a class="link-arrow" href="#contradictions">Противоречия и неоднозначности <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hyp-grid">
+        {ordered.map((h) => (
+          <a class="hyp-card" href={`/hypotheses/${h.slug}/`}>
+            <div class="hyp-card-head">
+              <span class={`hyp-status ${h.status}`}>{h.statusLabel}</span>
+              <span class="mono muted">{h.versions.length} верс. · {h.basis.length} осн.</span>
+            </div>
+            <h3>{h.title}</h3>
+            <p class="question">{h.question}</p>
+            <p class="muted small" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{h.summary}</p>
+            <div class="hyp-foot"><span>Открыть разбор</span><span>→</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contradictions" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Реестр расхождений</div>
+          <h2>Противоречия и неоднозначности</h2>
+        </div>
+        <div class="section-head-side">
+          <p class="muted small">Если источники расходятся, мы сохраняем обе версии с указанием происхождения. Противоречие — не ошибка, требующая «исправления», а часть исследовательского материала.</p>
+        </div>
+      </div>
+      <div class="contradiction-list">
+        {contradictions.map((c) => (
+          <article class="contradiction-item" id={c.id}>
+            <div class="claim-head" style="margin-bottom:8px">
+              <span class="badge accent">Расхождение {c.id.replace('contradiction-', '№')}</span>
+              <span class={`badge ${c.status === 'editorial' ? 'gold' : 'blue'}`}>{c.status === 'editorial' ? 'Редакционное пояснение' : 'Открыто'}</span>
+            </div>
+            <h3>{c.title}</h3>
+            <p>{c.description}</p>
+            <div class="contradiction-versions">
+              {c.versions.map((v) => (
+                <span class="contradiction-version">
+                  {v.label}
+                  {v.sourceIds.map((id) => sourceUrl(id) ? <a href={sourceUrl(id)!}>{id} ↗</a> : <span style="color:var(--text-mute)">{id}</span>)}
+                </span>
+              ))}
+            </div>
+            {c.relatedHypothesisIds.length > 0 && (
+              <div class="tag-row" style="margin-top:12px">
+                {c.relatedHypothesisIds.map((id) => {
+                  const h = hypothesesById.get(id);
+                  return h ? <a class="chip-link" href={`/hypotheses/${h.slug}/`}>Гипотеза: {h.title} →</a> : null;
+                })}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

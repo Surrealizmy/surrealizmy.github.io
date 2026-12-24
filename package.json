@@ -1,0 +1,44 @@
+{
+  "name": "surrealizmy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Сюрреализмы | Surrealizmy — Архив феномена ЗФ. Исследовательский портал авторской вселенной.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "import:archive": "node scripts/import-archive.mjs",
+    "check:archive": "node scripts/import-archive.mjs --check",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:e2e": "tsx tests/e2e/smoke.ts",
+    "report:stats": "tsx scripts/report-stats.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^7.5.3",
+    "cytoscape": "^3.35.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.55.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import PostCard from '../components/PostCard.astro';
+import { archiveStats, entitiesById, featuredEntities, mediaUrl, postsNewestFirst, scenes, firstParagraph } from '../lib/data';
+import { SITE, CATEGORY_TITLES } from '../lib/labels';
+
+const stats = archiveStats();
+const [latest, ...restLatest] = postsNewestFirst;
+const sideLatest = restLatest.slice(0, 3);
+const feats = ['zombi-ferma', 'klondayk', 'griby', 'gribnaya-kollektsiya', 'neidentifitsirovannaya-territoriya']
+  .map((id) => entitiesById.get(id)!)
+  .filter(Boolean);
+const featSpans: Record<string, string> = {
+  'zombi-ferma': 'span-6',
+  'klondayk': 'span-6',
+  'griby': 'span-3',
+  'gribnaya-kollektsiya': 'span-3',
+  'neidentifitsirovannaya-territoriya': 'span-6',
+};
+const scene = scenes[0];
+const latestImg = latest.media[0];
+const latestSrc = mediaUrl(latestImg?.path ?? '');
+const latestThumb = mediaUrl(latestImg?.thumb?.path ?? latestImg?.path ?? '');
+const preview = mediaUrl(scene.preview);
+---
+<BaseLayout section="home">
+  <section class="home-hero">
+    <div class="hero-art"><HeroArt /></div>
+    <div class="hero-vignette"></div>
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <div class="kicker hero-eyebrow">Самостоятельная авторская вселенная · с 2020 года</div>
+        <h1 class="hero-title"><span>Сюрреализмы</span><span class="hero-title-2">Surrealizmy</span></h1>
+        <div class="hero-subtitle">Архив феномена ЗФ</div>
+        <p class="hero-motto">«{SITE.motto}».</p>
+        <p class="hero-intro">Зомби Ферма — центральный феномен этого мироздания, окончательная природа которого неизвестна. Здесь собраны оригинальные публикации 2020–2026 годов, исследовательский аппарат и пространства для самостоятельного изучения.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/archive/">Войти в архив <span aria-hidden="true">→</span></a>
+          <a class="btn" href="/spaces/neidentifitsirovannaya-territoriya/">Исследовать территорию <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Фактическая статистика архива">
+        <div class="hero-stat"><div class="hero-stat-value">{stats.posts}</div><div class="hero-stat-label">оригинальных публикаций</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">{stats.vk} <span style="color:var(--text-mute);font-size:.55em">ВК</span> · {stats.tg} <span style="color:var(--text-mute);font-size:.55em">TG</span></div><div class="hero-stat-label">источника архива</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">{stats.firstYear}–{stats.lastYear}</div><div class="hero-stat-label">годы публикаций</div></div>
+        <div class="hero-stat"><div class="hero-stat-value">{stats.entities + stats.events}</div><div class="hero-stat-label">статей и событий в энциклопедии</div></div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Листать вниз</div>
+  </section>
+
+  <section class="section">
+    <div class="container home-manifesto">
+      <div>
+        <div class="kicker">Принцип исследования</div>
+        <p class="manifesto-quote">Отсутствие понимания явления не означает его нелогичность, невозможность или недостоверность внутри мироздания.</p>
+      </div>
+      <div class="manifesto-side">
+        <p class="lead">«Сюрреализмы» выросли из рубрики сообщества «Критики Steam», где с 28 ноября 2020 года публиковались иронические «сливы переписок», коллажи и сюжеты о мировом проекте ЗФ. В 2026 году материалы Telegram-канала и весь исторический архив стали основой самостоятельного портала.</p>
+        <div class="principle"><strong>Ни одна гипотеза о ЗФ не объявлена каноном</strong>Организация, феномен, состояние мироздания, совокупность пространств, событие, система реальностей — всё это остаётся открытыми рамками.</div>
+        <div class="principle"><strong>Первоисточник важнее пересказа</strong>Оригинальные тексты, опечатки, даты, UID и изображения сохранены без изменений. Энциклопедия лишь указывает путь к ним.</div>
+        <a class="link-arrow" href="/about/">Как устроен портал <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Недавно в архиве</div>
+          <h2>Последние публикации</h2>
+        </div>
+        <div class="section-head-side">
+          <p class="muted small">Показаны четыре самые свежие записи. Даты публикаций — реальные; они не равны датам событий внутри мироздания.</p>
+          <a class="link-arrow" href="/archive/">Весь архив из {stats.posts} публикаций <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="latest-layout">
+        <a class="latest-feature" href={`/archive/${latest.uid}/`}>
+          <div class="latest-feature-media">
+            <img src={latestSrc} srcset={`${latestThumb} 640w, ${latestSrc} ${latestImg.width}w`} sizes="(max-width: 900px) 100vw, 58vw" alt={`Оригинальное изображение публикации «${latest.title}»`} width={latestImg.width} height={latestImg.height} fetchpriority="high" decoding="async" />
+          </div>
+          <div class="latest-feature-body">
+            <div class="post-meta"><span class="meta-accent">{latest.source_name}</span><span class="dot">·</span><span>{latest.date_human}</span><span class="dot">·</span><span>{latest.uid}</span><span class="dot">·</span><span>Видео-интерпретация</span></div>
+            <h3>{latest.title}</h3>
+            <p class="muted">{latest.analysis.summary}</p>
+            <span class="link-arrow" style="margin-top:6px">Открыть публикацию <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <div class="latest-side">
+          {sideLatest.map((post) => <PostCard post={post} compact />)}
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)" class="small muted">
+            <strong style="color:var(--text);font-weight:600">О чём это всё?</strong><br />
+            Телеграм-этап 2026 года — четыре видеоинтерпретации старых архивов, созданные, по словам автора, нейронными технологиями. ВКонтакте опубликовано 128 коллажей-переписок (2020–2022).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Энциклопедия</div>
+          <h2>Избранные статьи</h2>
+        </div>
+        <div class="section-head-side">
+          <p class="muted small">Каждое содержательное утверждение в статье связано с первоисточником. Предположения и утверждения рассказчиков помечены отдельно.</p>
+          <a class="link-arrow" href="/encyclopedia/">Все статьи и указатель <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="featured-grid">
+        {feats.map((e, i) => (
+          <a class:list={['entity-feature', featSpans[e.id] ?? 'span-4', { 'has-image': !!e.heroImage }]} href={`/encyclopedia/${e.slug}/`}>
+            {e.heroImage && <span class="entity-feature-bg" aria-hidden="true"><img src={mediaUrl(e.heroImage)} alt="" loading="lazy" decoding="async" /></span>}
+            <span class="entity-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="entity-cat"><span>{CATEGORY_TITLES[e.category] ?? e.category}</span></span>
+            <h3>{e.title}</h3>
+            <p>{e.summary}</p>
+            <span class="entity-foot"><span>{e.claimIds.length} утвержд.</span><span>Открыть статью →</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="space-feature">
+        <div class="space-feature-media">
+          <img src={preview} alt={scene.previewAlt} width="1600" height="900" loading="lazy" decoding="async" />
+          <span class="media-caption">Визуальная реконструкция · v0.1.0</span>
+        </div>
+        <div class="space-feature-body">
+          <div class="kicker" style="margin-bottom:0">Первое трёхмерное пространство</div>
+          <h2>{scene.title}</h2>
+          <div class="space-alt">«{scene.alternativeTitle}»</div>
+          <p class="lead" style="font-size:1rem">{scene.summary}</p>
+          <div class="space-facts">
+            <span class="badge gold">Сведения ограничены</span>
+            <span class="badge">Не идентифицировано</span>
+            <span class="badge">Свободное исследование от первого лица</span>
+          </div>
+          <p class="small muted" style="margin-top:4px">Назначение территории и обстоятельства происходивших здесь событий пока не обнародованы. Это авторская визуальная реконструкция, а не установленная география.</p>
+          <div class="hero-actions" style="margin-top:8px">
+            <a class="btn btn-primary" href={`/spaces/${scene.slug}/`}>Войти в пространство <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/spaces/">О разделе</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Как читать портал</div>
+          <h2>Три слоя знания</h2>
+        </div>
+        <div class="section-head-side">
+          <p class="muted small">Они намеренно разделены в данных и интерфейсе: читатель всегда видит, где первоисточник, где исследование, а где художественная реконструкция.</p>
+        </div>
+      </div>
+      <div class="layer-grid">
+        <div class="layer-item">
+          <div class="layer-no">01 / ПЕРВОИСТОЧНИКИ</div>
+          <h3><a href="/archive/" style="color:inherit;text-decoration:none">Архив сюрреализмов</a></h3>
+          <p>{stats.posts} оригинальных публикаций без правок текста и подмены медиа. К каждой записи приложен редакционный разбор, но сам оригинал остаётся неприкосновенным.</p>
+        </div>
+        <div class="layer-item">
+          <div class="layer-no">02 / ИССЛЕДОВАНИЕ</div>
+          <h3><a href="/encyclopedia/" style="color:inherit;text-decoration:none">Энциклопедия и аппарат</a></h3>
+          <p>{stats.entities} статей, {stats.events} событий, {stats.claims} утверждений со ссылками на источники, {stats.relations} смысловых связей, атлас, граф, хронология и гипотезы. Всё, что не установлено, названо неустановленным.</p>
+        </div>
+        <div class="layer-item">
+          <div class="layer-no">03 / РЕКОНСТРУКЦИЯ</div>
+          <h3><a href="/spaces/neidentifitsirovannaya-territoriya/" style="color:inherit;text-decoration:none">Неидентифицированная территория</a></h3>
+          <p>Трёхмерное пространство по визуальным референсам и мотивам мельниц, раскопок и пирамид. У него нет канонического местоположения, даты или назначения — и это часть его статуса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="telegram-band">
+        <div>
+          <div class="kicker">Официальный канал</div>
+          <h2>Наблюдать за вселенной дальше</h2>
+          <p>Новые публикации, интерпретации и авторские материалы выходят в Telegram-канале «Сюрреализмы». Портал не публикует ничего в социальных сетях от имени автора.</p>
+        </div>
+        <div class="flex wrap gap-1">
+          <a class="btn btn-primary" href={SITE.telegram} target="_blank" rel="noopener noreferrer">Открыть Telegram <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="/rss.xml">RSS портала</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

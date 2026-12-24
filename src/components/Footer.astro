@@ -1,0 +1,56 @@
+---
+import LogoMark from './LogoMark.astro';
+import { SITE } from '../lib/labels';
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Сюрреализмы — на главную">
+          <LogoMark />
+          <span class="brand-text">
+            <span class="brand-title">Сюрреализмы</span>
+            <span class="brand-sub">Surrealizmy · Архив феномена ЗФ</span>
+          </span>
+        </a>
+        <p class="motto-line">«{SITE.motto}».</p>
+        <p>Исследовательский портал авторской вселенной. Первоисточники, энциклопедический слой и визуальные реконструкции разделены и не подменяют друг друга.</p>
+      </div>
+      <div>
+        <div class="footer-title">Разделы</div>
+        <div class="footer-links">
+          <a href="/archive/">Архив сюрреализмов</a>
+          <a href="/encyclopedia/">Энциклопедия</a>
+          <a href="/atlas/">Атлас мироздания</a>
+          <a href="/graph/">Граф взаимосвязей</a>
+          <a href="/timeline/">Хронология</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Исследование</div>
+        <div class="footer-links">
+          <a href="/hypotheses/">Гипотезы и неизвестное</a>
+          <a href="/spaces/">Пространства</a>
+          <a href="/spaces/neidentifitsirovannaya-territoriya/">Неидентифицированная территория</a>
+          <a href="/about/">О проекте</a>
+          <a href="/search/">Поиск по сайту</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Связь и источники</div>
+        <div class="footer-links">
+          <a href={SITE.telegram} target="_blank" rel="noopener noreferrer">Telegram · @Surrealizmy ↗</a>
+          <a href={SITE.archiveRepo} target="_blank" rel="noopener noreferrer">Исторический архив «Критики Steam» ↗</a>
+          <a href={SITE.newRepo} target="_blank" rel="noopener noreferrer">Репозиторий портала ↗</a>
+          <a href="/rss.xml">RSS новых публикаций</a>
+          <a href="/about/#rights">Права на материалы</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–{year} «Сюрреализмы» · версия {SITE.version} «{SITE.versionName}»</span>
+      <span>Код открыт по MIT; тексты, изображения и архивные материалы — все права сохранены</span>
+    </div>
+  </div>
+</footer>

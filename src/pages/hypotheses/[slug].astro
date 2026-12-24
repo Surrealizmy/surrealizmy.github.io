@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  hypotheses, hypothesesById, postsByUid, postsForHypothesis, entitiesById, eventsById, resolveSource, mediaUrl,
+} from '../../lib/data';
+import { HYPOTHESIS_STATUS_LABELS, SITE } from '../../lib/labels';
+
+export function getStaticPaths() {
+  return hypotheses.map((h) => ({ params: { slug: h.slug } }));
+}
+
+const { slug } = Astro.params;
+const hypothesis = hypotheses.find((h) => h.slug === slug);
+if (!hypothesis) throw new Error(`Гипотеза ${slug} не найдена`);
+
+const relatedEntities = hypothesis.relatedEntityIds.map((id) => entitiesById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof entitiesById.get>>[];
+const relatedEvents = hypothesis.relatedEventIds.map((id) => eventsById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof eventsById.get>>[];
+const sourcePosts = postsForHypothesis(hypothesis);
+const statusClass = hypothesis.status;
+const metaDescription = `${hypothesis.title}: ${hypothesis.summary}`.slice(0, 200);
+const ogImage = sourcePosts[0] ? mediaUrl(sourcePosts[0].media[0]?.path ?? '') : '/og-default.jpg';
+
+const refInfo = (ref: string) => {
+  const post = postsByUid.get(ref);
+  if (post) return { label: `${post.uid} · ${post.date_human}`, url: `/archive/${post.uid}/`, external: false, title: post.title };
+  const s = resolveSource(ref);
+  return { label: s.title, url: s.url, external: !!s.url && /^https?:/.test(s.url), title: s.title };
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: hypothesis.title,
+  description: hypothesis.summary,
+  inLanguage: 'ru',
+  url: new URL(`/hypotheses/${hypothesis.slug}/`, SITE.url).toString(),
+};
+---
+<BaseLayout title={`${hypothesis.title} — гипотезы`} description={metaDescription} section="hypotheses" ogImage={ogImage} canonicalPath={`/hypotheses/${hypothesis.slug}/`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article>
+    <header class="hyp-detail-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a><span class="sep">/</span><a href="/hypotheses/">Гипотезы и неизвестное</a><span class="sep">/</span><span>{hypothesis.statusLabel}</span>
+        </nav>
+        <span class={`hyp-status ${statusClass}`}>{hypothesis.statusLabel}</span>
+        <h1>{hypothesis.title}</h1>
+        <p class="hyp-question">«{hypothesis.question}»</p>
+        <p class="lead" style="margin-top:18px;max-width:72ch">{hypothesis.summary}</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="hyp-body">
+        <div class="hyp-main">
+          <section>
+            <h2 class="article-section-title"><span class="num">01</span> На чём основано</h2>
+            <div class="basis-list">
+              {hypothesis.basis.map((b) => {
+                const info = refInfo(b.sourceRef);
+                return (
+                  <div class="basis-item">
+                    <div class="basis-label">
+                      <span>{b.label}</span>
+                      {info.url ? <a href={info.url} target={info.external ? '_blank' : undefined} rel={info.external ? 'noopener noreferrer' : undefined}>{info.label} →</a> : <span style="color:var(--text-mute)">{info.label}</span>}
+                    </div>
+                    <blockquote>{b.quote}</blockquote>
+                  </div>
+                );
+              })}
+            </div>
+            <p class="small muted" style="margin-top:12px">Основания бывают разной силы: авторская вводная, утверждение рассказчика, наблюдение по изображению или художественная реконструкция. Мы не выдаём их за независимые доказательства.</p>
+          </section>
+
+          <section>
+            <h2 class="article-section-title"><span class="num">02</span> Версии и трактовки</h2>
+            <div class="versions-list">
+              {hypothesis.versions.map((v, i) => (
+                <div class="version-item">
+                  <h3><span class="v-no">{String(i + 1).padStart(2, '0')}</span>{v.title}</h3>
+                  <p>{v.text}</p>
+                  {v.sourceRefs.length > 0 && (
+                    <div class="version-refs">
+                      {v.sourceRefs.map((ref) => {
+                        const info = refInfo(ref);
+                        return info.url ? <a class="chip-link" href={info.url}>{info.label} <span style="color:var(--text-mute)">↗</span></a> : <span class="badge">{info.label}</span>;
+                      })}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 class="article-section-title"><span class="num">03</span> Что известно и что помогло бы прояснить</h2>
+            <div class="analysis-block">
+              <h3>Текущее состояние знания</h3>
+              <p>{hypothesis.whatIsKnown}</p>
+            </div>
+            <div class="analysis-block" style="margin-top:14px">
+              <h3>Что помогло бы прояснить вопрос</h3>
+              <ul class="unknown-list" style="border-top:0">
+                {hypothesis.whatWouldClarify.map((w) => <li>{w}</li>)}
+              </ul>
+            </div>
+          </section>
+
+          {relatedEntities.length > 0 && (
+            <section>
+              <h2 class="article-section-title"><span class="num">04</span> Связанные сущности</h2>
+              <div class="tag-row">
+                {relatedEntities.map((e) => <a class="chip-link" href={`/encyclopedia/${e.slug}/`}>{e.title} <span style="color:var(--text-mute)">→</span></a>)}
+              </div>
+              {relatedEvents.length > 0 && (
+                <>
+                  <h2 class="article-section-title" style="margin-top:26px;font-size:1.5rem">Связанные события</h2>
+                  <div class="event-link-list">
+                    {relatedEvents.map((ev) => (
+                      <a class="event-link-card" href={`/timeline/event/${ev.slug}/`}>
+                        <span class="meta">{ev.dateLabel}</span>
+                        <span class="t">{ev.title}</span>
+                        <span class="d">{ev.summary}</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </section>
+          )}
+
+          <div class="tag-row">
+            <a class="chip-link" href="/hypotheses/">← Все гипотезы</a>
+            <a class="chip-link" href="/hypotheses/#contradictions">Противоречия →</a>
+            <a class="chip-link" href="/graph/">Граф взаимосвязей →</a>
+          </div>
+        </div>
+
+        <aside class="hyp-side" aria-label="Источники гипотезы">
+          <div class="aside-card">
+            <h3>Первоисточники</h3>
+            {sourcePosts.length === 0 ? <p class="small muted">Нет привязанных публикаций.</p> : (
+              <div class="source-posts">
+                {sourcePosts.map((p) => (
+                  <a class="source-post-row" href={`/archive/${p.uid}/`}>
+                    <img src={mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
+                    <span><span class="t">{p.title}</span><span class="meta" style="display:block">{p.uid} · {p.date_human}</span></span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <div class="aside-card">
+            <h3>Статус изученности</h3>
+            <p class="small" style="margin-bottom:10px">{hypothesis.statusLabel}.</p>
+            <p class="small muted">Степень изученности — редакционная оценка состояния источников, а не процент достоверности. Она пересматривается при появлении новых публикаций или авторских уточнений.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

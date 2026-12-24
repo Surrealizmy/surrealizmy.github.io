@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "rel-001",
+    "from": "zombi-ferma",
+    "to": "zombifikatsiya",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "в мире вечной зомбификации мироздания",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-002",
+    "from": "zombi-ferma",
+    "to": "masonskie-lozhi",
+    "type": "controls",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1168",
+        "quote": "все масонские ложи подчиняются общему начальнику в лице Зомби Фермы",
+        "locus": "text"
+      }
+    ],
+    "note": "Утверждение рассказчика vk-1168."
+  },
+  {
+    "id": "rel-003",
+    "from": "zombi-ferma",
+    "to": "kult-pokloneniya-zf",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1103",
+        "quote": "во главе которой конечно же стоит культ поклонения Зомби ферме",
+        "locus": "text"
+      }
+    ],
+    "note": "Утверждение рассказчика vk-1103."
+  },
+  {
+    "id": "rel-004",
+    "from": "zombi-ferma",
+    "to": "obschestvo-propagandy-fermy",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1145",
+        "quote": "литературного общества по пропаганде Фермы",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-005",
+    "from": "antifererskaya-organizatsiya",
+    "to": "zombi-ferma",
+    "type": "opposes",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1855",
+        "quote": "сотрудничестве с Фермой самой антиФермерской организации",
+        "locus": "text"
+      }
+    ],
+    "note": "Название указывает на противостояние, но источник обсуждает подозрения в сотрудничестве; характер связи не установлен."
+  },
+  {
+    "id": "rel-006",
+    "from": "zombi-ferma",
+    "to": "vremennaya-petlya",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1093",
+        "quote": "имеет м есто быть временная петля",
+        "locus": "text"
+      }
+    ],
+    "note": "Предположение рассказчика vk-1093."
+  },
+  {
+    "id": "rel-007",
+    "from": "zombi-ferma",
+    "to": "vremennoy-razryv",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1062",
+        "quote": "имеет место быть временной разрыв",
+        "locus": "text"
+      }
+    ],
+    "note": "Утверждение рассказчика vk-1062, поставленное под вопрос в той же публикации."
+  },
+  {
+    "id": "rel-008",
+    "from": "zapechatannaya-realnost-fermy",
+    "to": "zombi-ferma",
+    "type": "part_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-582",
+        "quote": "в запечатанной реальности Фермы",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-009",
+    "from": "zombi-ferma",
+    "to": "zombi-gosudarstva",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "второго по значимости зомби-государства",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-010",
+    "from": "provintsii-zf",
+    "to": "zombi-ferma",
+    "type": "part_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "провинций ЗФ",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-011",
+    "from": "mobilnaya-versiya-zf",
+    "to": "zombi-ferma",
+    "type": "part_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1223",
+        "quote": "над мобильной версией работают люди данного персонажа",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1314",
+        "quote": "мобильная версия без подключения к всемирной сети",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-012",
+    "from": "zombi-ferma",
+    "to": "griby",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "в мире вечной зомбификации мироздания",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-013",
+    "from": "pivo",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-582",
+        "quote": "Сегодня про пиво в рамках Зомби Фермы.",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-014",
+    "from": "klondayk",
+    "to": "zombi-ferma",
+    "type": "candidate_for",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1192",
+        "quote": "второй название Фермы",
+        "locus": "text"
+      }
+    ],
+    "note": "Одна из версий рассказчика; не канон."
+  },
+  {
+    "id": "rel-015",
+    "from": "zombatida-kvesta",
+    "to": "zombi-ferma",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1267",
+        "quote": "к той самой зомбатиде квеста",
+        "locus": "text"
+      }
+    ],
+    "note": "Связь с ЗФ не установлена."
+  },
+  {
+    "id": "rel-016",
+    "from": "neidentifitsirovannaya-territoriya",
+    "to": "zombi-ferma",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1258",
+        "quote": "заначках у пирамид и мельниц",
+        "locus": "text"
+      },
+      {
+        "sourceId": "recon-neidentifitsirovannaya-territoriya",
+        "quote": "Реконструкция использует мотив пирамид и мельниц из vk-1258, но не подтверждает связь с ЗФ.",
+        "locus": "reconstruction"
+      }
+    ],
+    "note": "Связь не установлена; территория — художественная реконструкция."
+  },
+  {
+    "id": "rel-017",
+    "from": "zombi-ferma",
+    "to": "parallelnye-miry",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1038",
+        "quote": "или любых других параллельных реальностей",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-018",
+    "from": "generalnyy-direktor",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1855",
+        "quote": "расследованию мировой проекции \"Зомби Фермы\"",
+        "locus": "text"
+      }
+    ],
+    "note": "Роль рассказчика vk-1855; статус роли не установлен."
+  },
+  {
+    "id": "rel-019",
+    "from": "zombi",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1291",
+        "quote": "Зомбической заколдованной кораблестроительной индустрией",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1244",
+        "quote": "конкретным Зомби",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-020",
+    "from": "gribnaya-kollektsiya",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "среди самых высших сословий Фермы",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-021",
+    "from": "zombi",
+    "to": "zombifikatsiya",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "мире вечной зомбификации мироздания",
+        "locus": "text"
+      }
+    ],
+    "note": "Связь по названию; источники не описывают превращения."
+  },
+  {
+    "id": "rel-022",
+    "from": "yuriy-ivanov",
+    "to": "klondayk",
+    "type": "mentions",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1192",
+        "quote": "Реплика Юрия Иванова: «Кто знает, интересный этот клондайк?»",
+        "locus": "image"
+      },
+      {
+        "sourceId": "vk-1218",
+        "quote": "он проронил достаточно важное слово",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-023",
+    "from": "yuriy-ivanov",
+    "to": "zombari",
+    "type": "mentions",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1192",
+        "quote": "Реплика Юрия Иванова: «Соберемся всеми зомбарями, веселуха)».",
+        "locus": "image"
+      }
+    ]
+  },
+  {
+    "id": "rel-024",
+    "from": "bidon-alyuminievyy",
+    "to": "zelenyy-les",
+    "type": "leads",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1291",
+        "quote": "тамошний лидер регионального поручения Зомби Фермы",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-025",
+    "from": "bidon-alyuminievyy",
+    "to": "zombi-ferma",
+    "type": "member_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1291",
+        "quote": "лидер регионального поручения Зомби Фермы",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-026",
+    "from": "mozgovits",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "операторов большинства внутренних процессов",
+        "locus": "text"
+      }
+    ],
+    "note": "Упомянут в контексте внутренних процессов Фермы (tg-587)."
+  },
+  {
+    "id": "rel-027",
+    "from": "mozgovits",
+    "to": "mozgovnitsa",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "Мозговиц",
+        "locus": "text"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "Мозговницей",
+        "locus": "text"
+      }
+    ],
+    "note": "Сходство названий; тождество или связь не подтверждены."
+  },
+  {
+    "id": "rel-028",
+    "from": "mozgovits",
+    "to": "mozgovnits-4",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "Мозговиц",
+        "locus": "text"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "Мозговниц_4",
+        "locus": "text"
+      }
+    ],
+    "note": "Сходство названий; связь не подтверждена."
+  },
+  {
+    "id": "rel-029",
+    "from": "mozgovnitsa",
+    "to": "mozgovnits-4",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "Мозговницей",
+        "locus": "text"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "Мозговниц_4",
+        "locus": "text"
+      }
+    ],
+    "note": "Сходство названий; связь не подтверждена."
+  },
+  {
+    "id": "rel-030",
+    "from": "mozgovnitsa",
+    "to": "griby",
+    "type": "controls",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "весь рынок контролируется как раз Мозговницей",
+        "locus": "text"
+      }
+    ],
+    "note": "Утверждение автора tg-587."
+  },
+  {
+    "id": "rel-031",
+    "from": "mozgovnitsa",
+    "to": "torgovtsy",
+    "type": "controls",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "весь рынок контролируется как раз Мозговницей",
+        "locus": "text"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "можно ли продавать грибы через торговчих",
+        "locus": "text"
+      }
+    ],
+    "note": "Контроль над рынком затрудняет торговлю через торговцев."
+  },
+  {
+    "id": "rel-032",
+    "from": "pushkin",
+    "to": "chelovek-s-maldiv",
+    "type": "mentions",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1168",
+        "quote": "Пушкин упомянул человека с Мальдив",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-033",
+    "from": "pushkin",
+    "to": "posledniy-kosmicheskiy-kvest",
+    "type": "quest_for",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1174",
+        "quote": "тот самый последний космический квест, о котором говорил",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-034",
+    "from": "pushkin",
+    "to": "zombi-ferma",
+    "type": "opposes",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1168",
+        "quote": "классик был категорически против внедрения идей Зомби в мироустройство",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-035",
+    "from": "lev-tolstoy",
+    "to": "fiksatory",
+    "type": "member_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1174",
+        "quote": "из диалога следует, что Лев Толстой, но вероятно были и другие",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-036",
+    "from": "lev-tolstoy",
+    "to": "shekspir",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1150",
+        "quote": "у них были общие интересы",
+        "locus": "text"
+      }
+    ],
+    "note": "Совместный вымышленный диалог."
+  },
+  {
+    "id": "rel-037",
+    "from": "shekspir",
+    "to": "zombi-ferma",
+    "type": "member_of",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1191",
+        "quote": "Шекспир - это лишь образ под которым скрывалась интеллигентная элита Зомби Фермы",
+        "locus": "text"
+      }
+    ],
+    "note": "Версия рассказчика vk-1191; он сам допускает, что мог ошибаться."
+  },
+  {
+    "id": "rel-038",
+    "from": "lev-tolstoy",
+    "to": "chelovek-s-maldiv",
+    "type": "mentions",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1168",
+        "quote": "тот самый \"общий бро\", о котором упоминал Лев Толстой",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1168",
+        "quote": "Пушкин упомянул человека с Мальдив",
+        "locus": "text"
+      }
+    ],
+    "note": "Отождествление «общего бро» и «человека с Мальдив» сделано рассказчиком vk-1168."
+  },
+  {
+    "id": "rel-039",
+    "from": "brus-uillis",
+    "to": "chelovek-s-maldiv",
+    "type": "candidate_for",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1244",
+        "quote": "Скорее всего Уиллис и является тем самым \"бро с Мальдив\"",
+        "locus": "text"
+      }
+    ],
+    "note": "Предположение рассказчика."
+  },
+  {
+    "id": "rel-040",
+    "from": "brus-uillis",
+    "to": "posledniy-kosmicheskiy-kvest",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1244",
+        "quote": "космическом квесте",
+        "locus": "text"
+      }
+    ],
+    "note": "Поставлено как вопрос, а не утверждение."
+  },
+  {
+    "id": "rel-041",
+    "from": "brus-uillis",
+    "to": "mobilnaya-versiya-zf",
+    "type": "associated_with",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1244",
+        "quote": "ответственным за мобильную проекцию",
+        "locus": "text"
+      }
+    ],
+    "note": "Версия рассказчика; не подтверждена."
+  },
+  {
+    "id": "rel-042",
+    "from": "drakony",
+    "to": "drakonoid",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-949",
+        "quote": "Так вот о чем говорят драконы",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1258",
+        "quote": "драконоид",
+        "locus": "text"
+      }
+    ],
+    "note": "Сходство мотива; связь не установлена."
+  },
+  {
+    "id": "rel-043",
+    "from": "chudovishche",
+    "to": "ostrov-chudovishcha",
+    "type": "located_in",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1065",
+        "quote": "Реплика Шарлиз Терон: «Чудовище можно найти на острове Чудовища…».",
+        "locus": "image"
+      }
+    ]
+  },
+  {
+    "id": "rel-044",
+    "from": "ostrov-gnomov",
+    "to": "ostrov-chudovishcha",
+    "type": "leads_to",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1065",
+        "quote": "«…на который можно попасть, достроив пристань на Острове Гномов».",
+        "locus": "image"
+      }
+    ],
+    "note": "Путь на Остров Чудовища открывается через пристань на Острове Гномов (по изображению vk-1065)."
+  },
+  {
+    "id": "rel-045",
+    "from": "chudovishche",
+    "to": "zombi",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1065",
+        "quote": "секрет появления чудовищ на свет",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1038",
+        "quote": "зомбиойдных аморфных существ",
+        "locus": "text"
+      }
+    ],
+    "note": "Тождество чудовищ и зомби не установлено."
+  },
+  {
+    "id": "rel-046",
+    "from": "drakonoid",
+    "to": "kladoiskateli",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1258",
+        "quote": "Реплики о заданиях с кладоискателями и о «дракоше», по желанию которого Роган роет.",
+        "locus": "image"
+      }
+    ]
+  },
+  {
+    "id": "rel-047",
+    "from": "kroliki",
+    "to": "fakely",
+    "type": "exchange",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-998",
+        "quote": "коллекционирование факелов с последующим их обменом на кроликов",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-048",
+    "from": "zelenyy-les",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1291",
+        "quote": "регионального поручения Зомби Фермы",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-049",
+    "from": "provintsii-zf",
+    "to": "zombi-gosudarstva",
+    "type": "part_of",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "жители провинций ЗФ",
+        "locus": "text"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "второго по значимости зомби-государства",
+        "locus": "text"
+      }
+    ],
+    "note": "Административная связь предполагается по терминологии; прямо не подтверждена."
+  },
+  {
+    "id": "rel-050",
+    "from": "tretiy-ostrov",
+    "to": "zombi-gosudarstva",
+    "type": "part_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "на третьем острове второго по значимости зомби-государства",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-051",
+    "from": "tsentralnaya-piramida-evklida",
+    "to": "tretiy-ostrov",
+    "type": "located_in",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "относительно центральной пирамиды Евклида на третьем острове",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-052",
+    "from": "attika",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1096",
+        "quote": "освобождение проекции Фермы",
+        "locus": "text"
+      }
+    ],
+    "note": "По утверждению рассказчика vk-1096, Тесей пытался освободить Аттику от проекции Фермы."
+  },
+  {
+    "id": "rel-053",
+    "from": "mezhprostranstvennyy-kontinent",
+    "to": "energoinformatsionnoe-prostranstvo",
+    "type": "part_of",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1016",
+        "quote": "межпространственных континентальных зонах нашего энергоинформационного пространства",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-054",
+    "from": "mezhprostranstvennaya-abstraktsiya",
+    "to": "energoinformatsionnoe-prostranstvo",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1065",
+        "quote": "межпространственной континуальной абстракции",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1016",
+        "quote": "энергоинформационного пространства",
+        "locus": "text"
+      }
+    ],
+    "note": "Терминологическое сходство; прямая связь не установлена."
+  },
+  {
+    "id": "rel-055",
+    "from": "mezhprostranstvo",
+    "to": "energoinformatsionnoe-prostranstvo",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1174",
+        "quote": "в межпространстве и вне времени",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1016",
+        "quote": "энергоинформационного пространства",
+        "locus": "text"
+      }
+    ],
+    "note": "Возможная связь по терминологии; не подтверждена."
+  },
+  {
+    "id": "rel-056",
+    "from": "mezhprostranstvo",
+    "to": "fiksatory",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1174",
+        "quote": "ответственными за фиксацию диалогов в межпространстве и вне времени",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-057",
+    "from": "zvezdnaya-stantsiya-rakhmaninova",
+    "to": "posledniy-kosmicheskiy-kvest",
+    "type": "quest_for",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1174",
+        "quote": "не эта ли тот самый последний космический квест, о котором говорил",
+        "locus": "text"
+      }
+    ],
+    "note": "Предположение рассказчика vk-1174."
+  },
+  {
+    "id": "rel-058",
+    "from": "gribnaya-kollektsiya",
+    "to": "griby",
+    "type": "contains",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "Грибная коллекция",
+        "locus": "text"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "грибы разных сортов и категорий",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-059",
+    "from": "gribnaya-kollektsiya",
+    "to": "sorok-shestaya-stepen",
+    "type": "uses",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "в сорок шестой степени третьего параллелепипеда",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-060",
+    "from": "sorok-shestaya-stepen",
+    "to": "tsentralnaya-piramida-evklida",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "относительно центральной пирамиды Евклида",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-061",
+    "from": "sorok-shestaya-stepen",
+    "to": "parallelnye-miry",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "параллельных миров разделённых в сорок шестой степени третьего параллелепипеда",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-062",
+    "from": "sorok-shestaya-stepen",
+    "to": "tretiy-ostrov",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "на третьем острове второго по значимости зомби-государства",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-063",
+    "from": "ostrov-i-shakhta",
+    "to": "chernika",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1706",
+        "quote": "пока не найдётся остров и та самая шахта",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-064",
+    "from": "izumrudnye-kollektsii-boyarskogo",
+    "to": "kazino",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1770",
+        "quote": "мы уже пребывали в",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1770",
+        "quote": "изумрудные коллекции Боярского",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-065",
+    "from": "neidentifitsirovannaya-territoriya",
+    "to": "tsentralnaya-piramida-evklida",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "recon-neidentifitsirovannaya-territoriya",
+        "quote": "В реконструкции присутствует пирамида на горизонте; в vk-1258 упомянуты пирамиды, в tg-587 — центральная пирамида Евклида.",
+        "locus": "reconstruction"
+      }
+    ],
+    "note": "Связь не установлена; совпадение мотива."
+  },
+  {
+    "id": "rel-066",
+    "from": "neidentifitsirovannaya-territoriya",
+    "to": "drakonoid",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1258",
+        "quote": "драконоид, по желанию которого Роган переодически роет что-то определенное?",
+        "locus": "text"
+      }
+    ],
+    "note": "Мотив раскопок и «дракоши» взят из vk-1258; связь с территорией не подтверждена."
+  },
+  {
+    "id": "rel-067",
+    "from": "kladoiskateli",
+    "to": "neidentifitsirovannaya-territoriya",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1258",
+        "quote": "Реплика о кладоискателях и раскопках под мельницами и пирамидами.",
+        "locus": "image"
+      }
+    ],
+    "note": "Возможная тематическая связь; не подтверждена."
+  },
+  {
+    "id": "rel-068",
+    "from": "klondayk",
+    "to": "filosofskiy-kamen",
+    "type": "candidate_for",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1218",
+        "quote": "философский камень, предмет познания абсолюта",
+        "locus": "text"
+      }
+    ],
+    "note": "Одна из трактовок; не канон."
+  },
+  {
+    "id": "rel-069",
+    "from": "filosofskiy-kamen",
+    "to": "zombi-ferma",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1855",
+        "quote": "объявляет о полном раскрытии главной тайны \"Зомби Фермы\"",
+        "locus": "text"
+      }
+    ],
+    "note": "Связь заявлена рассказчиком vk-1855, но не раскрыта."
+  },
+  {
+    "id": "rel-070",
+    "from": "griby",
+    "to": "gribnye-poroshki",
+    "type": "produces",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "Благодаря грибным порошкам",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-071",
+    "from": "sistema-orosheniya",
+    "to": "gribnye-poroshki",
+    "type": "uses",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "происходит опыление объектов техники, которая занимается орошением полей",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-072",
+    "from": "sistema-orosheniya",
+    "to": "pervyy-server-mira",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "от числа создания первого сервера мира",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-073",
+    "from": "griby",
+    "to": "torgovtsy",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "продавать грибы через торговчих",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-074",
+    "from": "pivo",
+    "to": "zapechatannaya-realnost-fermy",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-582",
+        "quote": "в запечатанной реальности Фермы время течет в обратной последовательности",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-075",
+    "from": "neyronnye-tekhnologii",
+    "to": "mistifikatsiya",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-579",
+        "quote": "получена путём лишь одной из сотен интерпретаций от современных нейронных технологий",
+        "locus": "text"
+      }
+    ],
+    "note": "Нейросетевые интерпретации — новый слой художественной обработки архива."
+  },
+  {
+    "id": "rel-076",
+    "from": "mozgovnits-4",
+    "to": "provintsii-zf",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "tg-587",
+        "quote": "с которым сталкиваются многие жители провинций ЗФ",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-077",
+    "from": "generalnyy-direktor",
+    "to": "filosofskiy-kamen",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1855",
+        "quote": "Философский камень событийности был найден",
+        "locus": "text"
+      }
+    ]
+  },
+  {
+    "id": "rel-078",
+    "from": "zombatida-kvesta",
+    "to": "posledniy-kosmicheskiy-kvest",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1267",
+        "quote": "зомбатиде квеста",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1174",
+        "quote": "последний космический квест",
+        "locus": "text"
+      }
+    ],
+    "note": "Оба термина содержат слово «квест»; тождество не установлено."
+  },
+  {
+    "id": "rel-079",
+    "from": "ostrov-so-stounkhendzhem",
+    "to": "zombi-ferma",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1052",
+        "quote": "попасть на остров со Стоунхенджем",
+        "locus": "text"
+      }
+    ],
+    "note": "В vk-1052 остров не связывается с ЗФ напрямую; публикация входит в рубрику «Сюрреализм»."
+  },
+  {
+    "id": "rel-080",
+    "from": "kabinet-314",
+    "to": "zombi-ferma",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1792",
+        "quote": "Добрый вечер с 314 кабинетом, когда-нибудь мы сюда еще точно вернемся..",
+        "locus": "text"
+      }
+    ],
+    "note": "«314 кабинет» упомянут в публикации о закономерностях и «символе сюрреализменного явления»; связь с ЗФ не установлена."
+  },
+  {
+    "id": "rel-081",
+    "from": "chertovy-veshchi",
+    "to": "zombi-ferma",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1124",
+        "quote": "все классики - один из множеств проектов ЗФ",
+        "locus": "text"
+      }
+    ],
+    "note": "Предметы показаны в коллаже vk-1124, где классики названы «проектами ЗФ»; прямая связь самих предметов с ЗФ не утверждается."
+  },
+  {
+    "id": "rel-082",
+    "from": "bolty-i-gayki",
+    "to": "masonskie-lozhi",
+    "type": "associated_with",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-1049",
+        "quote": "коллекционированием болтов, гаек, шурупов",
+        "locus": "text"
+      },
+      {
+        "sourceId": "vk-1049",
+        "quote": "кои по сути являются масонской ложей",
+        "locus": "text"
+      }
+    ],
+    "note": "В vk-1049 коллекционирование болтов и гаек приписано советским деятелям, а «верхи общества» названы масонской ложей; прямая связь не утверждается."
+  },
+  {
+    "id": "rel-083",
+    "from": "mandariny",
+    "to": "zombi-ferma",
+    "type": "associated_with",
+    "confidence": "confirmed",
+    "sources": [
+      {
+        "sourceId": "vk-1102",
+        "quote": "продвинул развитие Зомби Фермы в области русской классической литературы",
+        "locus": "text"
+      }
+    ],
+    "note": "По утверждению рассказчика vk-1102, вызванный мандаринами коллапс продвинул развитие ЗФ в русской классической литературе."
+  },
+  {
+    "id": "rel-084",
+    "from": "kollektsiya-paukov",
+    "to": "gribnaya-kollektsiya",
+    "type": "related_uncertain",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "tg-574",
+        "quote": "Реплика в чате на постере: «кто-то покупал коллекцию пауков за голоса или не продают ?».",
+        "locus": "video_poster"
+      },
+      {
+        "sourceId": "tg-587",
+        "quote": "Грибная коллекция",
+        "locus": "text"
+      }
+    ],
+    "note": "Обе коллекции упомянуты в архиве; связь между ними не установлена."
+  },
+  {
+    "id": "rel-085",
+    "from": "toksitsizm",
+    "to": "mistifikatsiya",
+    "type": "associated_with",
+    "confidence": "assumed",
+    "sources": [
+      {
+        "sourceId": "vk-964",
+        "quote": "порой ставят токсицизм, смысл которого содержится в токсичности автора",
+        "locus": "text"
+      }
+    ],
+    "note": "Понятие введено в шуточной переписке-коллаже; его связь с другими темами не установлена."
+  }
+]

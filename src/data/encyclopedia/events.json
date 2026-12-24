@@ -1,0 +1,485 @@
+[
+  {
+    "id": "deklaratsiya-2010",
+    "slug": "deklaratsiya-2010",
+    "title": "Заявленная дата зарождения ЗФ: декабрь 2010 года",
+    "summary": "Одна из версий датировки появления проекта. В vk-1046 декабрь 2010 года назван годом зарождения; рассказчик vk-1093 сомневается в официальной дате, а другие публикации находят следы ЗФ в древности.",
+    "dateType": "claimed_date",
+    "dateLabel": "Декабрь 2010 года (заявленная версия)",
+    "relativeOrder": 1,
+    "dateStart": "2010-12",
+    "dateEnd": null,
+    "disputed": true,
+    "scope": "universe",
+    "claimIds": [
+      "cl-170",
+      "cl-171",
+      "cl-172"
+    ],
+    "sourceIds": [
+      "vk-1046",
+      "vk-1093",
+      "vk-1068"
+    ],
+    "relatedEntityIds": [
+      "zombi-ferma",
+      "vremennaya-petlya"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "bruce-willis-66",
+    "slug": "bruce-willis-66",
+    "title": "66-летие Брюса Уиллиса (в публикации vk-1244)",
+    "summary": "В тексте vk-1244 сказано, что «сегодня» Брюсу Уиллису исполнилось шестьдесят шесть лет. Публикация вышла 19 марта 2021 года; это календарная привязка публикации, а не датировка события мироздания.",
+    "dateType": "exact",
+    "dateLabel": "19 марта 2021 года (дата публикации, в тексте — «сегодня»)",
+    "relativeOrder": null,
+    "dateStart": "2021-03-19",
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "calendar_bound",
+    "claimIds": [
+      "cl-173",
+      "cl-174",
+      "cl-175"
+    ],
+    "sourceIds": [
+      "vk-1244"
+    ],
+    "relatedEntityIds": [
+      "brus-uillis",
+      "chelovek-s-maldiv",
+      "posledniy-kosmicheskiy-kvest"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "period-piva-2026-2027",
+    "slug": "period-piva-2026-2027",
+    "title": "Период 2026–2027: пиво как около-квасной напиток",
+    "summary": "В tg-582 указано, что на момент промежутка 2026–2027 в запечатанной реальности Фермы пиво является около-квасным напитком. Это утверждение рассказчика, а не проверенная датировка.",
+    "dateType": "period",
+    "dateLabel": "2026–2027 годы",
+    "relativeOrder": null,
+    "dateStart": "2026",
+    "dateEnd": "2027",
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-176",
+      "cl-177"
+    ],
+    "sourceIds": [
+      "tg-582"
+    ],
+    "relatedEntityIds": [
+      "pivo",
+      "zapechatannaya-realnost-fermy",
+      "zombi-ferma"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "zakrytie-zf-2021",
+    "slug": "zakrytie-zf-2021",
+    "title": "Закрытие «Зомби Фермы»",
+    "summary": "Событие, о котором рассказчики пишут в начале 2021 года как о «закрытии» проекта. Точная дата не названа; в vk-1223 разговоры об отключении серверов позже объявляются отвлекающим манёвром.",
+    "dateType": "approximate",
+    "dateLabel": "Начало 2021 года (по контексту публикаций; точная дата не названа)",
+    "relativeOrder": 10,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": true,
+    "scope": "universe",
+    "claimIds": [
+      "cl-178",
+      "cl-179",
+      "cl-180",
+      "cl-181"
+    ],
+    "sourceIds": [
+      "vk-1038",
+      "vk-1045",
+      "vk-1046",
+      "vk-1223"
+    ],
+    "relatedEntityIds": [
+      "zombi-ferma",
+      "zombifikatsiya",
+      "mobilnaya-versiya-zf"
+    ],
+    "hypothesisIds": [
+      "zakrytie-ili-manevr"
+    ]
+  },
+  {
+    "id": "vtoroy-sezon-2021",
+    "slug": "vtoroy-sezon-2021",
+    "title": "Объявление второго сезона после 142 дней без новостей",
+    "summary": "В vk-1665 рассказчик объявляет о начале второго сезона деятельности после 142 дней без новостей. Это событие самого архива/повествования; внутренняя дата не установлена.",
+    "dateType": "relative",
+    "dateLabel": "28 августа 2021 года (дата публикации); 142 дня без новостей — по тексту",
+    "relativeOrder": 20,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "narrative",
+    "claimIds": [
+      "cl-182",
+      "cl-183"
+    ],
+    "sourceIds": [
+      "vk-1665"
+    ],
+    "relatedEntityIds": [
+      "zombi-ferma",
+      "mistifikatsiya"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "nakhodka-filosofskogo-kamnya",
+    "slug": "nakhodka-filosofskogo-kamnya",
+    "title": "Заявление о находке философского камня и раскрытии главной тайны ЗФ",
+    "summary": "В vk-1855 рассказчик в роли «генерального директора по расследованию» заявляет, что философский камень найден, а главная тайна ЗФ будет раскрыта. Внутренняя датировка не названа; последующие материалы архива не раскрывают содержание.",
+    "dateType": "relative",
+    "dateLabel": "14 января 2022 года (дата публикации); внутренняя дата не установлена",
+    "relativeOrder": 30,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-184",
+      "cl-185",
+      "cl-186"
+    ],
+    "sourceIds": [
+      "vk-1855"
+    ],
+    "relatedEntityIds": [
+      "zombi-ferma",
+      "filosofskiy-kamen",
+      "antifererskaya-organizatsiya",
+      "generalnyy-direktor"
+    ],
+    "hypothesisIds": [
+      "zakrytie-ili-manevr"
+    ]
+  },
+  {
+    "id": "ischeznovenie-s-radarov",
+    "slug": "ischeznovenie-s-radarov",
+    "title": "ЗФ пропадает с радаров на годы",
+    "summary": "В tg-582 автор говорит, что ЗФ «пропали с радаров в последние годы». Точные границы периода не установлены; в архиве между январем 2022 и октябрем 2026 нет публикаций ВКонтакте.",
+    "dateType": "approximate",
+    "dateLabel": "После января 2022 года и до октября 2026 года; точные границы не установлены",
+    "relativeOrder": 40,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": true,
+    "scope": "universe",
+    "claimIds": [
+      "cl-187",
+      "cl-188"
+    ],
+    "sourceIds": [
+      "tg-582"
+    ],
+    "relatedEntityIds": [
+      "zombi-ferma",
+      "pivo",
+      "neyronnye-tekhnologii"
+    ],
+    "hypothesisIds": [
+      "zakrytie-ili-manevr"
+    ]
+  },
+  {
+    "id": "novaya-epokha-2026",
+    "slug": "novaya-epokha-2026",
+    "title": "Провозглашение «новой эпохи сюрреализма»",
+    "summary": "Публикация tg-574 состоит из возгласа «ЭТО НОВАЯ ЭПОХА СЮРРЕАЛИЗМА!» и видеоматериала. Что именно означает новая эпоха, не раскрыто.",
+    "dateType": "relative",
+    "dateLabel": "16 октября 2026 года (дата публикации); внутренняя дата не установлена",
+    "relativeOrder": 50,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-189",
+      "cl-190"
+    ],
+    "sourceIds": [
+      "tg-574"
+    ],
+    "relatedEntityIds": [
+      "zombi-ferma",
+      "neyronnye-tekhnologii",
+      "mistifikatsiya"
+    ],
+    "hypothesisIds": [
+      "novaya-epokha"
+    ]
+  },
+  {
+    "id": "spor-lizunova-i-tarksa",
+    "slug": "spor-lizunova-i-tarksa",
+    "title": "Спор Александра Лизунова и Вана Таркса",
+    "summary": "Культовый спорный диалог о приходе Microsoft и будущем серии, показанный в виде нейросетевой интерпретации tg-579. Дата не установлена; реплики переставлены искусственным разумом.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена; в кадре видны отметки «11 фев» без года",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-191",
+      "cl-192",
+      "cl-193"
+    ],
+    "sourceIds": [
+      "tg-579"
+    ],
+    "relatedEntityIds": [
+      "neyronnye-tekhnologii",
+      "zombi-ferma",
+      "mistifikatsiya"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "fiksatsiya-dialoga-chekhova-i-garshina",
+    "slug": "fiksatsiya-dialoga-chekhova-i-garshina",
+    "title": "Диалог Чехова и Гаршина и поиск фиксатора",
+    "summary": "В vk-1150 читателям предлагается вспомнить, кто был «фиксатором» толков между Чеховым и Гаршиным. В vk-1174 рассказчик заявляет, что раскрыл эту личность, и называет причастным Льва Толстого.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-194",
+      "cl-195",
+      "cl-196"
+    ],
+    "sourceIds": [
+      "vk-1150",
+      "vk-1174"
+    ],
+    "relatedEntityIds": [
+      "fiksatory",
+      "lev-tolstoy"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "dialog-tolstogo-i-shekspira",
+    "slug": "dialog-tolstogo-i-shekspira",
+    "title": "Диалог Льва Толстого и Уильяма Шекспира",
+    "summary": "Вымышленный диалог, названный «временной фреской». После него остались вопросы о «ёлках», некой «одной», «бро» и «ссылке». Дата не установлена.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-197",
+      "cl-198",
+      "cl-199"
+    ],
+    "sourceIds": [
+      "vk-1150"
+    ],
+    "relatedEntityIds": [
+      "lev-tolstoy",
+      "shekspir",
+      "fiksatory",
+      "chelovek-s-maldiv"
+    ],
+    "hypothesisIds": [
+      "chelovek-s-maldiv"
+    ]
+  },
+  {
+    "id": "dialog-rakhmaninova-i-skryabina",
+    "slug": "dialog-rakhmaninova-i-skryabina",
+    "title": "Диалог Рахманинова и Скрябина; открытие звёздной станции",
+    "summary": "В vk-1174 рассказчик обращается к переписке двух композиторов, чтобы раскрыть личность фиксатора. Из диалога становится известно о звёздной станции Рахманинова и причастности Льва Толстого. Дата не установлена.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-200",
+      "cl-201",
+      "cl-202"
+    ],
+    "sourceIds": [
+      "vk-1174"
+    ],
+    "relatedEntityIds": [
+      "zvezdnaya-stantsiya-rakhmaninova",
+      "posledniy-kosmicheskiy-kvest",
+      "fiksatory",
+      "lev-tolstoy"
+    ],
+    "hypothesisIds": [
+      "zakrytie-ili-manevr"
+    ]
+  },
+  {
+    "id": "perekhvat-perepiski-pushkina",
+    "slug": "perekhvat-perepiski-pushkina",
+    "title": "Перехват переписки Пушкина и Жуковского",
+    "summary": "В vk-1168 рассказчик сообщает о получении оригинала переписки Пушкина и Жуковского, перехваченной масонской ложей. Дата не установлена; достоверность переписки обсуждается самим рассказчиком.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-203",
+      "cl-204",
+      "cl-205"
+    ],
+    "sourceIds": [
+      "vk-1168"
+    ],
+    "relatedEntityIds": [
+      "pushkin",
+      "masonskie-lozhi",
+      "chelovek-s-maldiv",
+      "posledniy-kosmicheskiy-kvest"
+    ],
+    "hypothesisIds": [
+      "chelovek-s-maldiv"
+    ]
+  },
+  {
+    "id": "dialog-tesly-i-kulibina",
+    "slug": "dialog-tesly-i-kulibina",
+    "title": "Диалог Николы Теслы и Ивана Кулибина",
+    "summary": "В vk-1267 Никола Тесла и Иван Кулибин обсуждают эфир, знания и «зомбатиду квеста». Рассказчик объясняет возможный контакт относительностью времени-пространства. Дата не установлена.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-206",
+      "cl-207",
+      "cl-208"
+    ],
+    "sourceIds": [
+      "vk-1267"
+    ],
+    "relatedEntityIds": [
+      "zombatida-kvesta",
+      "vremennoy-razryv"
+    ],
+    "hypothesisIds": []
+  },
+  {
+    "id": "razgovor-o-klondayke",
+    "slug": "razgovor-o-klondayke",
+    "title": "Первое упоминание «клондайка» и разговор Садхгуру с Юрием Ивановым",
+    "summary": "В vk-1192 Юрий Иванов спрашивает о «клондайке»; в vk-1218 рассказчик вспоминает это слово и приводит разговор нового героя с Садхгуру. Дата не установлена; в vk-1218 сказано «неделю назад» о предыдущем посте.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена; в vk-1218 — «неделю назад» о предыдущем посте",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-209",
+      "cl-210",
+      "cl-211"
+    ],
+    "sourceIds": [
+      "vk-1192",
+      "vk-1218"
+    ],
+    "relatedEntityIds": [
+      "klondayk",
+      "yuriy-ivanov",
+      "zombi-ferma",
+      "filosofskiy-kamen"
+    ],
+    "hypothesisIds": [
+      "klondayk"
+    ]
+  },
+  {
+    "id": "razgovor-o-zanachkakh-u-piramid",
+    "slug": "razgovor-o-zanachkakh-u-piramid",
+    "title": "Разговор о «заначках у пирамид и мельниц»",
+    "summary": "В vk-1258 рассказчик пересказывает разговор Нила Тайсона и Джо Рогана: упоминаются заначки у пирамид и мельниц, раскопки и драконоид. Дата не установлена.",
+    "dateType": "unknown",
+    "dateLabel": "Дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-212",
+      "cl-213",
+      "cl-214"
+    ],
+    "sourceIds": [
+      "vk-1258"
+    ],
+    "relatedEntityIds": [
+      "neidentifitsirovannaya-territoriya",
+      "drakonoid",
+      "kladoiskateli",
+      "zombi-ferma"
+    ],
+    "hypothesisIds": [
+      "melnitsy-piramidy"
+    ]
+  },
+  {
+    "id": "novosti-iz-zelenogo-lesa",
+    "slug": "novosti-iz-zelenogo-lesa",
+    "title": "Новости из Зелёного Леса: Бидон Алюминиевый и кораблестроение",
+    "summary": "В vk-1291 рассказчик сообщает о новостях из Зелёного Леса, где лидер регионального поручения ЗФ Бидон Алюминиевый пролил свет на события вокруг «Зомбической заколдованной кораблестроительной индустрии». Дата не установлена.",
+    "dateType": "unknown",
+    "dateLabel": "Дата публикации — 1 апреля 2021 года; внутренняя дата не установлена",
+    "relativeOrder": null,
+    "dateStart": null,
+    "dateEnd": null,
+    "disputed": false,
+    "scope": "universe",
+    "claimIds": [
+      "cl-215",
+      "cl-216",
+      "cl-217"
+    ],
+    "sourceIds": [
+      "vk-1291"
+    ],
+    "relatedEntityIds": [
+      "zelenyy-les",
+      "bidon-alyuminievyy",
+      "zombi"
+    ],
+    "hypothesisIds": []
+  }
+]

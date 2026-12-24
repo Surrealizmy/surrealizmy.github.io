@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# astro
+dist/
+.astro/
+
+# playwright
+test-results/
+playwright-report/
+
+# local env
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp

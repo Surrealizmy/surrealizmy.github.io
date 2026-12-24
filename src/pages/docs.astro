@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/labels';
+const repo = SITE.newRepo;
+const docs = [
+  { file: 'docs/ARCHITECTURE.md', title: 'Архитектура' },
+  { file: 'docs/DATA_FORMAT.md', title: 'Формат данных' },
+  { file: 'docs/ARCHIVE_UPDATE.md', title: 'Обновление архива' },
+  { file: 'docs/ENCYCLOPEDIA_GUIDE.md', title: 'Энциклопедические записи' },
+  { file: 'docs/ADDING_3D_SPACES.md', title: 'Новые 3D-пространства' },
+  { file: 'docs/ACCEPTANCE_CHECKLIST.md', title: 'Чек-лист приёмки' },
+  { file: 'docs/ANALYSIS_REPORT.md', title: 'Отчёт об анализе публикаций' },
+];
+---
+<BaseLayout title="Документация" description="Документация портала «Сюрреализмы»: архитектура, формат данных, обновление архива, редактирование энциклопедии, добавление 3D-пространств и чек-лист приёмки." section="about">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Документация</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Сопровождение портала</div>
+          <h1>Документация</h1>
+          <p class="lead">Как устроен портал, откуда берутся данные, как обновить архив без дублей и как добавлять энциклопедические записи и новые трёхмерные пространства. Полные руководства лежат в каталоге <code>docs/</code> репозитория.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>Версия {SITE.version}</strong>
+          Исходный код и данные: <a href={repo} target="_blank" rel="noopener noreferrer">github.com/Surrealizmy/surrealizmy.github.io ↗</a>
+          <div class="tag-row" style="margin-top:14px">
+            <a class="chip-link" href="#archive-update">Обновление архива</a>
+            <a class="chip-link" href="#encyclopedia">Статьи</a>
+            <a class="chip-link" href="#three-d">3D-пространства</a>
+            <a class="chip-link" href="#commands">Команды</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="about-split">
+        <div class="prose">
+          <h2 id="architecture">Архитектура</h2>
+          <p>Статический сайт на <strong>Astro 7 + TypeScript</strong>. Сложные разделы — React-острова: поиск, фильтры архива и энциклопедии, галерея и видео-фасад, атлас, граф, страница поиска. Three.js и Cytoscape загружаются динамически только на своих страницах.</p>
+          <ul>
+            <li><code>src/data/archive/</code> — неизменённые сырые файлы экспорта (<code>zombie-farm.json</code>, <code>manifest.json</code>, инструкция) и метаданные импорта.</li>
+            <li><code>src/data/analysis/</code> — реестр обработки и разбор каждой публикации.</li>
+            <li><code>src/data/encyclopedia/</code> — категории, сущности, утверждения, события, связи, внешние источники.</li>
+            <li><code>src/data/hypotheses/</code>, <code>timeline/</code>, <code>atlas/</code>, <code>three-d/</code> — гипотезы и противоречия, проектная хронология, атлас, каталог 3D-сцен.</li>
+            <li><code>src/pages/</code> — маршруты; <code>src/components/</code> — Astro- и React-компоненты; <code>src/three/</code> — движок и конфигурация первой сцены.</li>
+            <li><code>public/media/img/...</code> — оригинальные медиафайлы по путям экспорта; <code>scripts/import-archive.mjs</code> — импорт и проверка.</li>
+          </ul>
+          <blockquote>Сырые архивные данные не смешиваются с редакционным анализом: оригиналы остаются в <code>zombie-farm.json</code> и <code>public/media</code>, исследовательский слой — в отдельных JSON-файлах.</blockquote>
+
+          <h2 id="data">Формат данных</h2>
+          <p>Полное описание полей — в <a href={`${repo}/blob/main/docs/DATA_FORMAT.md`} target="_blank" rel="noopener noreferrer">docs/DATA_FORMAT.md ↗</a>. Кратко:</p>
+          <ul>
+            <li><strong>Утверждение</strong> (<code>claims.json</code>) содержит текст, тип сведения (<code>direct</code>, <code>statement</code>, <code>visual</code>, <code>interpretation</code>, <code>unknown</code>, <code>reconstruction</code>) и источники с точной цитатой или описанием фрагмента.</li>
+            <li><strong>Сущность</strong> (<code>entities.json</code>) содержит категорию, краткое описание, список утверждений, неизвестное, степень изученности, ссылки на иллюстрацию и редакционное примечание. Связи и события хранятся отдельно.</li>
+            <li><strong>Связь</strong> (<code>relations.json</code>) типизирована и имеет статус <code>confirmed</code> (прямо следует из источника) или <code>assumed</code> (предположение, версия, сходство).</li>
+            <li><strong>Событие</strong> (<code>events.json</code>) имеет тип датировки, подпись даты и область: событие мироздания, нарратива или календарная привязка публикации.</li>
+          </ul>
+          <p>Валидатор <code>npm run validate:data</code> проверяет уникальность идентификаторов, существование всех ссылок, цитаты в текстах публикаций и соответствие UID архива.</p>
+
+          <h2 id="archive-update">Обновление архива</h2>
+          <p>Импорт воспроизводим и идемпотентен: повторный запуск не дублирует записи и не перезаписывает совпадающие файлы. Исходный репозиторий «Критиков Steam» используется только для чтения.</p>
+          <ol style="display:flex;flex-direction:column;gap:8px;margin-bottom:1.2em;color:var(--text-soft)">
+            <li>Проверьте, что в исходном репозитории обновился экспорт <code>exports/zombie-farm/zombie-farm.json</code> и <code>manifest.json</code>.</li>
+            <li>Выполните <code>npm run import:archive</code> — скрипт скачает актуальные файлы с ветки <code>main</code>, сверит количество, UID, байты и SHA-256 каждого медиафайла.</li>
+            <li>Проверьте целостность: <code>npm run check:archive</code>.</li>
+            <li>Для новых публикаций добавьте записи в <code>src/data/analysis/post-analyses.json</code> (или временно — с <code>analyzed: false</code> в реестре) и обновите реестр обработки.</li>
+            <li>Запустите <code>npm run validate:data</code>, <code>npm test</code> и <code>npm run build</code>.</li>
+          </ol>
+          <p>Подробная инструкция, включая офлайн-режим <code>--source-dir</code> и действия при изменении состава рубрики, — в <a href={`${repo}/blob/main/docs/ARCHIVE_UPDATE.md`} target="_blank" rel="noopener noreferrer">docs/ARCHIVE_UPDATE.md ↗</a>.</p>
+
+          <h2 id="encyclopedia">Редактирование энциклопедии</h2>
+          <p>Статья, её связи, утверждения, источники, иллюстрация, степень изученности и авторский комментарий редактируются раздельно:</p>
+          <ul>
+            <li>текст и краткое описание — в <code>entities.json</code>;</li>
+            <li>формулировки известных сведений и цитаты — в <code>claims.json</code>; каждая статья ссылается на утверждения по <code>claimIds</code>;</li>
+            <li>связи — в <code>relations.json</code> (двусторонние не дублируются: одна запись даёт входящую и исходящую связь);</li>
+            <li>события и гипотезы — в <code>events.json</code> и <code>hypotheses/hypotheses.json</code>;</li>
+            <li>иллюстрация — поле <code>heroImage</code> (путь от <code>public/</code>), авторский комментарий — <code>editorialNote</code>.</li>
+          </ul>
+          <p>Правило: не создавайте пустых статей, не объединяйте похожие названия без источника и не меняйте тип сведения на «прямое», если это слова рассказчика или персонажа. Руководство: <a href={`${repo}/blob/main/docs/ENCYCLOPEDIA_GUIDE.md`} target="_blank" rel="noopener noreferrer">docs/ENCYCLOPEDIA_GUIDE.md ↗</a>.</p>
+
+          <h2 id="graph">Граф взаимосвязей</h2>
+          <p>Граф собирается на этапе сборки из <code>relations.json</code> (смысловые связи), <code>events.json</code> (связи событий с сущностями) и <code>analysis/post-analyses.json</code> (упоминания сущностей в публикациях). Узлы: 70 статей, 17 событий и 132 публикации. Раскладка детерминированная: кластеры категорий без фокуса и концентрические кольца вокруг выбранной сущности с ограничением глубины.</p>
+          <p>Новая связь добавляется в <code>relations.json</code> с обязательными <code>sourceIds</code> и цитатой; предполагаемые связи получают <code>confidence: "assumed"</code> и рисуются пунктиром. Публикации по умолчанию скрыты, чтобы обзор сущностей оставался читаемым; их слой включается фильтром. Режим «Список связей» — доступная альтернатива и мобильное представление.</p>
+
+          <h2 id="atlas">Атлас мироздания</h2>
+          <p>Атлас — отдельная от графа схема пространств. Объекты описаны в <code>atlas/spaces.json</code> (слой, тип, условные координаты на схеме, статус местоположения), связи — там же. Координаты узлов <strong>не являются географией</strong>; все объекты имеют статус «местоположение не установлено». Новая карта территории добавляется как объект с полем <code>detailRoute</code> или как отдельная 3D-сцена; перестройка сайта не требуется.</p>
+
+          <h2 id="three-d">Добавление нового 3D-пространства</h2>
+          <ol style="display:flex;flex-direction:column;gap:8px;margin-bottom:1.2em;color:var(--text-soft)">
+            <li>Создайте модуль сцены в <code>src/three/</code> (конфигурация + движок + React-обёртка с собственным жизненным циклом). Не импортируйте Three.js в общие компоненты.</li>
+            <li>Добавьте запись в <code>src/data/three-d/scenes.json</code>: <code>slug</code>, названия, статус, дисклеймер, превью, особенности, управление, режимы качества.</li>
+            <li>Создайте страницу <code>src/pages/spaces/&lt;slug&gt;/index.astro</code> с загрузкой модуля через <code>client:only</code> и проверкой WebGL; каталог <code>/spaces/</code> подхватит запись автоматически.</li>
+            <li>Добавьте статью-локацию в энциклопедию и, если нужно, объект в атлас.</li>
+            <li>Проверьте производительность, коллизии, мобильное управление, выход на сайт, отсутствие WebGL и обновите тесты.</li>
+          </ol>
+          <p>Руководство: <a href={`${repo}/blob/main/docs/ADDING_3D_SPACES.md`} target="_blank" rel="noopener noreferrer">docs/ADDING_3D_SPACES.md ↗</a>.</p>
+
+          <h2 id="commands">Команды</h2>
+          <ul>
+            <li><code>npm install</code> — зависимости (Node.js 22+).</li>
+            <li><code>npm run dev</code> — локальная разработка; <code>npm run build</code> — production-сборка в <code>dist/</code>; <code>npm run preview</code> — предпросмотр сборки.</li>
+            <li><code>npm run import:archive</code> / <code>npm run check:archive</code> — импорт и проверка целостности архива.</li>
+            <li><code>npm run validate:data</code> — валидация всех JSON-данных и ссылок; <code>npm test</code> — автоматические тесты; <code>npm run test:e2e</code> — браузерная проверка разделов.</li>
+            <li><code>npm run check</code> — проверка типов Astro/TypeScript; <code>npm run report:stats</code> — фактические показатели для отчёта.</li>
+          </ul>
+
+          <h2>Полные руководства</h2>
+          <div class="aside-links">
+            {docs.map((d) => <a class="aside-link" href={`${repo}/blob/main/${d.file}`} target="_blank" rel="noopener noreferrer"><span>{d.title}</span><span>{d.file} ↗</span></a>)}
+            <a class="aside-link" href={`${repo}/blob/main/CONTENT_RIGHTS.md`} target="_blank" rel="noopener noreferrer"><span>Права на материалы</span><span>CONTENT_RIGHTS.md ↗</span></a>
+            <a class="aside-link" href={`${repo}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer"><span>История версий</span><span>CHANGELOG.md ↗</span></a>
+          </div>
+        </div>
+
+        <aside class="about-aside">
+          <div class="fact-card">
+            <h3>Принципы сопровождения</h3>
+            <p>Оригиналы не редактируются. Новые трактовки не становятся каноном. Предположения помечаются. Необычные координаты и опечатки сохраняются. Медиа проверяются по SHA-256.</p>
+          </div>
+          <div class="fact-card">
+            <h3>Где что лежит</h3>
+            <div class="aside-links">
+              <a class="aside-link" href={`${repo}/tree/main/src/data`} target="_blank" rel="noopener noreferrer"><span>Данные</span><span>src/data ↗</span></a>
+              <a class="aside-link" href={`${repo}/tree/main/scripts`} target="_blank" rel="noopener noreferrer"><span>Скрипты</span><span>scripts ↗</span></a>
+              <a class="aside-link" href={`${repo}/tree/main/tests`} target="_blank" rel="noopener noreferrer"><span>Тесты</span><span>tests ↗</span></a>
+              <a class="aside-link" href={`${repo}/tree/main/docs`} target="_blank" rel="noopener noreferrer"><span>Руководства</span><span>docs ↗</span></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

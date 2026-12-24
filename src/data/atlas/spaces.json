@@ -1,0 +1,689 @@
+{
+  "schema": "surrealizmy-atlas/1",
+  "title": "Интерактивный атлас мироздания",
+  "disclaimer": "Схема не является географической или астрономической картой. Взаимное расположение объектов, расстояния и направления не установлены; координаты узлов на схеме условны и нужны только для навигации по материалу.",
+  "layers": [
+    {
+      "id": "earthly",
+      "title": "Территории и места",
+      "subtitle": "Условный слой",
+      "color": "#c98a5d",
+      "description": "Локации, острова и места, упомянутые в публикациях. Ни одна из них не привязана к реальной географии."
+    },
+    {
+      "id": "states",
+      "title": "Государства и островные структуры",
+      "subtitle": "Условный слой",
+      "color": "#b8a56f",
+      "description": "Зомби-государства, третий остров и центральная пирамида Евклида."
+    },
+    {
+      "id": "spaces",
+      "title": "Пространственные структуры и реальности",
+      "subtitle": "Условный слой",
+      "color": "#84a1a6",
+      "description": "Межпространственные зоны, запечатанная реальность, параллельные миры и координатные конструкции."
+    }
+  ],
+  "objects": [
+    {
+      "id": "zelenyy-les",
+      "entityId": "zelenyy-les",
+      "title": "Зелёный Лес",
+      "aliases": [
+        "Зеленый Лес",
+        "Зелёный Лес"
+      ],
+      "layer": "earthly",
+      "kind": "territory",
+      "category": "locations",
+      "schematic": {
+        "x": 130,
+        "y": 150
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Территория, откуда приходят новости в vk-1291. Там действует «лидер регионального поручения Зомби Фермы» Бидон Алюминиевый.",
+      "unknowns": [
+        "Географическое положение и природа (лес, регион, административная единица).",
+        "Связь с зомби-государствами и провинциями ЗФ."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "ostrov-so-stounkhendzhem",
+      "entityId": "ostrov-so-stounkhendzhem",
+      "title": "Остров со Стоунхенджем",
+      "aliases": [
+        "остров со Стоунхенджем"
+      ],
+      "layer": "earthly",
+      "kind": "island",
+      "category": "locations",
+      "schematic": {
+        "x": 292,
+        "y": 112
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Остров, на котором находится Стоунхендж, упомянутый в vk-1052 как предмет философских устремлений.",
+      "unknowns": [
+        "Координаты и принадлежность.",
+        "Связан ли остров с ЗФ (в источнике прямо не сказано)."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "ostrov-gnomov",
+      "entityId": "ostrov-gnomov",
+      "title": "Остров Гномов",
+      "aliases": [
+        "Остров Гномов",
+        "остров Гномов"
+      ],
+      "layer": "earthly",
+      "kind": "island",
+      "category": "locations",
+      "schematic": {
+        "x": 236,
+        "y": 262
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Остров, на котором нужно достроить пристань, чтобы попасть на Остров Чудовища (изображение vk-1065).",
+      "unknowns": [
+        "Местоположение.",
+        "Кто такие гномы и связаны ли они с островом."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "ostrov-chudovishcha",
+      "entityId": "ostrov-chudovishcha",
+      "title": "Остров Чудовища",
+      "aliases": [
+        "остров Чудовища",
+        "Остров Чудовища"
+      ],
+      "layer": "earthly",
+      "kind": "island",
+      "category": "locations",
+      "schematic": {
+        "x": 352,
+        "y": 332
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Остров, на котором, по переписке в vk-1065, можно найти чудовище. Попасть туда можно, достроив пристань на Острове Гномов.",
+      "unknowns": [
+        "Местоположение.",
+        "Связан ли остров с межпространственной абстракцией из текста vk-1065."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "ostrov-i-shakhta",
+      "entityId": "ostrov-i-shakhta",
+      "title": "Остров и шахта (черничный вопрос)",
+      "aliases": [
+        "остров и шахта",
+        "тайная шахта"
+      ],
+      "layer": "earthly",
+      "kind": "island",
+      "category": "locations",
+      "schematic": {
+        "x": 112,
+        "y": 338
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Ненайденные остров и «та самая шахта», без которых, согласно vk-1706, вопрос о чернике остаётся открытым.",
+      "unknowns": [
+        "Названия и координаты.",
+        "Связаны ли остров и шахта с Островом Чудовища или другими островами.",
+        "Существуют ли они."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "attika",
+      "entityId": "attika",
+      "title": "Аттика (в переписке)",
+      "aliases": [
+        "Аттика"
+      ],
+      "layer": "earthly",
+      "kind": "territory",
+      "category": "locations",
+      "schematic": {
+        "x": 286,
+        "y": 458
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Область, куда, согласно vk-1096, прибыл Тесей, чтобы освободить её от чудовища и, как утверждает рассказчик, «освободить проекцию Фермы».",
+      "unknowns": [
+        "Соотнесение с реальной географией в рамках мироздания.",
+        "Что именно означало освобождение Аттики от проекции Фермы."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "kazino",
+      "entityId": "kazino",
+      "title": "Казино",
+      "aliases": [
+        "казино"
+      ],
+      "layer": "earthly",
+      "kind": "place",
+      "category": "locations",
+      "schematic": {
+        "x": 104,
+        "y": 492
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Место встречи персонажей в нескольких публикациях. С ним связаны «изумрудные коллекции Боярского»; точное расположение не установлено.",
+      "unknowns": [
+        "Где находится казино.",
+        "Идёт ли речь об одном и том же заведении в vk-945 и vk-1770."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "kabinet-314",
+      "entityId": "kabinet-314",
+      "title": "314 кабинет",
+      "aliases": [
+        "314 кабинет"
+      ],
+      "layer": "earthly",
+      "kind": "place",
+      "category": "locations",
+      "schematic": {
+        "x": 198,
+        "y": 586
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Помещение или пространство, упомянутое в vk-1792 в фразе о возвращении.",
+      "unknowns": [
+        "Что это за кабинет и где он находится.",
+        "Кто в нём работает или бывает."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "neidentifitsirovannaya-territoriya",
+      "entityId": "neidentifitsirovannaya-territoriya",
+      "title": "Неидентифицированная территория",
+      "aliases": [
+        "Территория мельниц и раскопок",
+        "Неидентифицированная территория",
+        "мельницы и раскопки"
+      ],
+      "layer": "earthly",
+      "kind": "territory",
+      "category": "locations",
+      "schematic": {
+        "x": 322,
+        "y": 588
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Рабочее название первой 3D-локации портала; альтернативное временное название — «Территория мельниц и раскопок». Художественная реконструкция по визуальным референсам и мотивам мельниц, пирамид и раскопок.",
+      "unknowns": [
+        "Каноническое название и местоположение.",
+        "Назначение мельниц, раскопок и пирамид.",
+        "Кто и когда вёл здесь работы."
+      ],
+      "detailRoute": "/spaces/neidentifitsirovannaya-territoriya/"
+    },
+    {
+      "id": "provintsii-zf",
+      "entityId": "provintsii-zf",
+      "title": "Провинции ЗФ",
+      "aliases": [
+        "провинции ЗФ",
+        "провинции"
+      ],
+      "layer": "earthly",
+      "kind": "territory",
+      "category": "locations",
+      "schematic": {
+        "x": 278,
+        "y": 186
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Административно-территориальные единицы ЗФ, жители которых, по tg-587, сталкиваются с квестом Мозговниц_4.",
+      "unknowns": [
+        "Список провинций.",
+        "Их связь с зомби-государствами (предполагается, но не подтверждена)."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "zombi-gosudarstva",
+      "entityId": "zombi-gosudarstva",
+      "title": "Зомби-государства",
+      "aliases": [
+        "зомби-государство",
+        "зомби-государства",
+        "второе по значимости зомби-государство"
+      ],
+      "layer": "states",
+      "kind": "state",
+      "category": "states",
+      "schematic": {
+        "x": 524,
+        "y": 330
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Государственные образования, упомянутые в tg-587. Известно лишь «второе по значимости зомби-государство», владеющее третьим островом.",
+      "unknowns": [
+        "Названия и число государств.",
+        "Их устройство и отношения с ЗФ.",
+        "Местоположение и границы."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "tretiy-ostrov",
+      "entityId": "tretiy-ostrov",
+      "title": "Третий остров",
+      "aliases": [
+        "третий остров"
+      ],
+      "layer": "states",
+      "kind": "island",
+      "category": "locations",
+      "schematic": {
+        "x": 500,
+        "y": 448
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Остров «второго по значимости зомби-государства», на котором находится центральная пирамида Евклида (tg-587).",
+      "unknowns": [
+        "Название и координаты.",
+        "Кто населяет остров.",
+        "Почему он третий по счёту."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "tsentralnaya-piramida-evklida",
+      "entityId": "tsentralnaya-piramida-evklida",
+      "title": "Центральная пирамида Евклида",
+      "aliases": [
+        "центральная пирамида Евклида",
+        "пирамида Евклида"
+      ],
+      "layer": "states",
+      "kind": "structure",
+      "category": "spaces",
+      "schematic": {
+        "x": 548,
+        "y": 528
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Пирамида, служащая ориентиром на звёздном небе при сборе полной грибной коллекции (tg-587).",
+      "unknowns": [
+        "Где находится.",
+        "Кто построил и зачем.",
+        "Связана ли с «пирамидами» из vk-1258 и 3D-реконструкцией (не установлено)."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "mezhprostranstvennyy-kontinent",
+      "entityId": "mezhprostranstvennyy-kontinent",
+      "title": "Межпространственный континент",
+      "aliases": [
+        "межпространственный континент",
+        "межпространственные континентальные зоны"
+      ],
+      "layer": "spaces",
+      "kind": "structure",
+      "category": "spaces",
+      "schematic": {
+        "x": 742,
+        "y": 140
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Континент (или континентальная зона) в «биополях галактики», где, по vk-1017, происходит встреча персонажей. Не имеет установленных координат.",
+      "unknowns": [
+        "Где и в каком измерении находится.",
+        "Связан ли с энергоинформационным пространством (терминологическая связь предполагается)."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "zvezdnaya-stantsiya-rakhmaninova",
+      "entityId": "zvezdnaya-stantsiya-rakhmaninova",
+      "title": "Звёздная станция Рахманинова",
+      "aliases": [
+        "звездная станция Рахманинова",
+        "Звёздная станция",
+        "звёздная станция"
+      ],
+      "layer": "spaces",
+      "kind": "structure",
+      "category": "spaces",
+      "schematic": {
+        "x": 884,
+        "y": 190
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Станция, которую Сергей Рахманинов, по его словам из переписки vk-1174, «открыл на свою голову». На изображении видна надпись «Звездная Станция. Стадия 1 (из 33)».",
+      "unknowns": [
+        "Где находится станция.",
+        "Что означают 33 стадии.",
+        "Связана ли она с «последним космическим квестом»."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "mezhprostranstvennaya-abstraktsiya",
+      "entityId": "mezhprostranstvennaya-abstraktsiya",
+      "title": "Межпространственная континуальная абстракция",
+      "aliases": [
+        "межпространственная континуальная абстракция",
+        "континуальная абстракция"
+      ],
+      "layer": "spaces",
+      "kind": "reality",
+      "category": "spaces",
+      "schematic": {
+        "x": 716,
+        "y": 276
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Пространство, посещение которого описано в vk-1065 как встреча с «сущностью бытия». Там, по утверждению рассказчика, раскрыт секрет появления чудовищ.",
+      "unknowns": [
+        "Природа пространства.",
+        "Связано ли оно с межпространственным континентом и энергоинформационным пространством."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "parallelnye-miry",
+      "entityId": "parallelnye-miry",
+      "title": "Параллельные миры и реальности",
+      "aliases": [
+        "параллельные миры",
+        "параллельные реальности",
+        "параллельные миры и реальности"
+      ],
+      "layer": "spaces",
+      "kind": "reality",
+      "category": "spaces",
+      "schematic": {
+        "x": 862,
+        "y": 318
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Общее обозначение множества реальностей, из которых, по архиву, происходят ресурсы и куда распространяется влияние ЗФ.",
+      "unknowns": [
+        "Сколько существует реальностей.",
+        "Различаются ли «миры» и «реальности»."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "zapechatannaya-realnost-fermy",
+      "entityId": "zapechatannaya-realnost-fermy",
+      "title": "Запечатанная реальность Фермы",
+      "aliases": [
+        "запечатанная реальность Фермы"
+      ],
+      "layer": "spaces",
+      "kind": "reality",
+      "category": "spaces",
+      "schematic": {
+        "x": 906,
+        "y": 440
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Реальность, в которой, по словам автора tg-582, время течёт в обратной последовательности. Является ли это каноном, не установлено.",
+      "unknowns": [
+        "Границы и свойства реальности.",
+        "Действительно ли время в ней обращено.",
+        "Как она соотносится с обычной реальностью 2026–2027 годов."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "sorok-shestaya-stepen",
+      "entityId": "sorok-shestaya-stepen",
+      "title": "Сорок шестая степень третьего параллелепипеда",
+      "aliases": [
+        "сорок шестая степень третьего параллелепипеда",
+        "46-я степень третьего параллелепипеда"
+      ],
+      "layer": "spaces",
+      "kind": "coordinate",
+      "category": "spaces",
+      "schematic": {
+        "x": 728,
+        "y": 432
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Пространственная координата из tg-587, описывающая расположение далёких галактик параллельных миров относительно центральной пирамиды Евклида. Формулировка сохранена дословно; принцип не расшифрован.",
+      "unknowns": [
+        "Математический или физический смысл конструкции.",
+        "Можно ли по ней построить карту.",
+        "Кто ввёл эту систему координат."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "energoinformatsionnoe-prostranstvo",
+      "entityId": "energoinformatsionnoe-prostranstvo",
+      "title": "Энергоинформационное пространство",
+      "aliases": [
+        "энергоинформационное пространство",
+        "энергоинформационные носители"
+      ],
+      "layer": "spaces",
+      "kind": "structure",
+      "category": "spaces",
+      "schematic": {
+        "x": 790,
+        "y": 544
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Термин, которым в архиве обозначают пространство континентальных зон, «другое» пространство после ухода и среду энергоинформационных носителей. Определение не даётся.",
+      "unknowns": [
+        "Что это такое и как устроено.",
+        "Одно ли это пространство во всех упоминаниях."
+      ],
+      "detailRoute": null
+    },
+    {
+      "id": "mezhprostranstvo",
+      "entityId": "mezhprostranstvo",
+      "title": "Межпространство",
+      "aliases": [
+        "межпространство"
+      ],
+      "layer": "spaces",
+      "kind": "structure",
+      "category": "spaces",
+      "schematic": {
+        "x": 886,
+        "y": 600
+      },
+      "locationStatus": "not_established",
+      "schematicLabel": "Положение на схеме условно и не является географическим.",
+      "summary": "Пространство (или среда), в котором, согласно vk-1174, фиксируются диалоги — «в межпространстве и вне времени».",
+      "unknowns": [
+        "Как соотносится с энергоинформационным пространством.",
+        "Кто может туда попасть."
+      ],
+      "detailRoute": null
+    }
+  ],
+  "connections": [
+    {
+      "id": "ac-01",
+      "from": "ostrov-gnomov",
+      "to": "ostrov-chudovishcha",
+      "label": "пристань открывает путь",
+      "type": "route",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "vk-1065"
+      ],
+      "note": "Наблюдение по изображению vk-1065: пристань на Острове Гномов позволяет попасть на Остров Чудовища."
+    },
+    {
+      "id": "ac-02",
+      "from": "zombi-gosudarstva",
+      "to": "tretiy-ostrov",
+      "label": "включает третий остров",
+      "type": "part_of",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "tg-587"
+      ],
+      "note": "Третий остров второго по значимости зомби-государства."
+    },
+    {
+      "id": "ac-03",
+      "from": "tsentralnaya-piramida-evklida",
+      "to": "tretiy-ostrov",
+      "label": "находится на острове",
+      "type": "located_in",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "tg-587"
+      ],
+      "note": "Центральная пирамида Евклида на третьем острове."
+    },
+    {
+      "id": "ac-04",
+      "from": "provintsii-zf",
+      "to": "zombi-gosudarstva",
+      "label": "предположительно входят в состав",
+      "type": "part_of",
+      "confidence": "assumed",
+      "sourceIds": [
+        "tg-587"
+      ],
+      "note": "Административная связь предполагается по терминологии; прямо не подтверждена."
+    },
+    {
+      "id": "ac-05",
+      "from": "mezhprostranstvennyy-kontinent",
+      "to": "energoinformatsionnoe-prostranstvo",
+      "label": "континентальная зона пространства",
+      "type": "part_of",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "vk-1016"
+      ],
+      "note": "«…межпространственных континентальных зонах нашего энергоинформационного пространства»."
+    },
+    {
+      "id": "ac-06",
+      "from": "mezhprostranstvennaya-abstraktsiya",
+      "to": "energoinformatsionnoe-prostranstvo",
+      "label": "возможная связь по терминологии",
+      "type": "related_uncertain",
+      "confidence": "assumed",
+      "sourceIds": [
+        "vk-1065",
+        "vk-1016"
+      ],
+      "note": "Прямая связь не установлена."
+    },
+    {
+      "id": "ac-07",
+      "from": "mezhprostranstvo",
+      "to": "energoinformatsionnoe-prostranstvo",
+      "label": "возможная связь по терминологии",
+      "type": "related_uncertain",
+      "confidence": "assumed",
+      "sourceIds": [
+        "vk-1174",
+        "vk-1016"
+      ],
+      "note": "Прямая связь не установлена."
+    },
+    {
+      "id": "ac-08",
+      "from": "sorok-shestaya-stepen",
+      "to": "tsentralnaya-piramida-evklida",
+      "label": "координата относительно пирамиды",
+      "type": "associated_with",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "tg-587"
+      ],
+      "note": "«…относительно центральной пирамиды Евклида…»."
+    },
+    {
+      "id": "ac-09",
+      "from": "sorok-shestaya-stepen",
+      "to": "parallelnye-miry",
+      "label": "охватывает параллельные миры",
+      "type": "associated_with",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "tg-587"
+      ],
+      "note": "Галактики параллельных миров, разделённых в 46-й степени третьего параллелепипеда."
+    },
+    {
+      "id": "ac-10",
+      "from": "sorok-shestaya-stepen",
+      "to": "tretiy-ostrov",
+      "label": "привязана к третьему острову",
+      "type": "associated_with",
+      "confidence": "confirmed",
+      "sourceIds": [
+        "tg-587"
+      ],
+      "note": "«…на третьем острове второго по значимости зомби-государства»."
+    },
+    {
+      "id": "ac-11",
+      "from": "neidentifitsirovannaya-territoriya",
+      "to": "tsentralnaya-piramida-evklida",
+      "label": "совпадение мотива пирамиды (не связь)",
+      "type": "related_uncertain",
+      "confidence": "assumed",
+      "sourceIds": [
+        "vk-1258",
+        "tg-587"
+      ],
+      "note": "В реконструкции есть пирамида на горизонте; связь с пирамидой Евклида не установлена."
+    },
+    {
+      "id": "ac-12",
+      "from": "zvezdnaya-stantsiya-rakhmaninova",
+      "to": "parallelnye-miry",
+      "label": "возможная связь (не подтверждена)",
+      "type": "related_uncertain",
+      "confidence": "assumed",
+      "sourceIds": [
+        "vk-1174",
+        "vk-1038"
+      ],
+      "note": "Космическая станция и параллельные миры не связываются в источниках напрямую."
+    }
+  ]
+}

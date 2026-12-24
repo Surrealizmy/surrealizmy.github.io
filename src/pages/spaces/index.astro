@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { scenes, atlas, postsByUid, mediaUrl } from '../../lib/data';
+
+const future = [
+  { title: 'Новое трёхмерное пространство', text: 'Отдельный модуль сцены и запись в каталоге. Маршрут /spaces/<slug>/ появляется автоматически после добавления.' },
+  { title: 'Детальная карта территории', text: 'Схематический слой или отдельная интерактивная карта, привязанная к статье и источникам, без выдуманной географии.' },
+  { title: 'Новая интерпретация существующей локации', text: 'Дополнительный ракурс или сезонная версия с собственным статусом и указанием, что именно является реконструкцией.' },
+];
+---
+<BaseLayout title="Исследование пространств" description="Каталог трёхмерных пространств вселенной «Сюрреализмы». Первая локация — «Неидентифицированная территория» («Территория мельниц и раскопок»), доступная для свободного исследования в браузере." section="spaces">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Пространства</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Трёхмерные реконструкции · каталог</div>
+          <h1>Исследование пространств</h1>
+          <p class="lead">Пространства, которые можно исследовать самостоятельно — от первого лица, в браузере, без установки приложений. Это авторские визуальные реконструкции, а не канонические карты и не доказательства географии.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>{scenes.length} доступное пространство · {atlas.objects.length} объектов в атласе</strong>
+          Архитектура каталога рассчитана на расширение: каждое новое пространство получает собственный модуль сцены, запись в <code>scenes.json</code> и постоянный URL.
+          <div class="tag-row" style="margin-top:14px"><a class="chip-link" href="/atlas/">Атлас мироздания →</a><a class="chip-link" href="/docs/#three-d">Добавить пространство →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="space-catalog">
+        {scenes.map((scene) => (
+          <article class="space-catalog-card">
+            <div class="space-catalog-media">
+              <img src={mediaUrl(scene.preview)} alt={scene.previewAlt} width="1600" height="900" loading="eager" decoding="async" />
+              <span class="badge gold">{scene.statusLabel} · {scene.statusDetail}</span>
+            </div>
+            <div class="space-catalog-body">
+              <div class="kicker" style="margin-bottom:0">Локация {String(scenes.indexOf(scene) + 1).padStart(2, '0')} · 3D</div>
+              <h2>{scene.title}</h2>
+              <div class="alt">«{scene.alternativeTitle}»</div>
+              <p>{scene.summary}</p>
+              <div class="tag-row">
+                <span class="badge accent">Свободное перемещение</span>
+                <span class="badge">WASD + мышь</span>
+                <span class="badge">Сенсорное управление</span>
+                <span class="badge">Осмотр объектов</span>
+              </div>
+              <div class="link-row">
+                <a class="btn btn-primary" href={`/spaces/${scene.slug}/`}>Исследовать пространство <span aria-hidden="true">→</span></a>
+                <a class="btn" href="/encyclopedia/neidentifitsirovannaya-territoriya/">Статья о территории</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="universe-note" style="margin-top:24px">
+        <span aria-hidden="true">◈</span>
+        <div><strong>Статус сведений.</strong> Назначение территории и обстоятельства происходивших здесь событий пока не обнародованы. В дальнейшем будет опубликована отдельная авторская интерпретация, раскрывающая часть сведений. До её публикации пространство доступно для самостоятельного исследования в рамках визуальной реконструкции.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Раздел развивается</div>
+          <h2>Что появится дальше</h2>
+        </div>
+        <div class="section-head-side"><p class="muted small">Каталог и документация готовы к добавлению новых локаций без переработки сайта. Ниже — типы расширений, предусмотренные архитектурой.</p></div>
+      </div>
+      <div class="layer-grid">
+        {future.map((f, i) => (
+          <div class="layer-item">
+            <div class="layer-no">0{i + 1}</div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:16px">Технические требования к новой сцене, производительности и доступности описаны в <a href="/docs/#three-d">документации</a>. Исходный код первой сцены — <code>src/three/territoryConfig.ts</code>, <code>src/three/TerritoryEngine.ts</code>, <code>src/three/SurrealTerritory.tsx</code>.</p>
+    </div>
+  </section>
+</BaseLayout>

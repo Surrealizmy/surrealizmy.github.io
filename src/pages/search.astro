@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchPage from '../components/SearchPage.tsx';
+---
+<BaseLayout title="Поиск по сайту" description="Глобальный поиск по архиву публикаций, энциклопедии, событиям, локациям, терминам и гипотезам вселенной «Сюрреализмы»." section="home">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Поиск</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Ориентация в архиве</div>
+          <h1>Поиск по мирозданию</h1>
+          <p class="lead">Единый указатель по первоисточникам и исследовательскому слою. Различает публикации, статьи энциклопедии, события и гипотезы; поддерживает русские формы слов, альтернативные названия и термины.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>Быстрый вызов</strong>
+          В любом месте сайта нажмите <kbd style="font-family:var(--font-mono);font-size:.72rem;border:1px solid var(--line);padding:1px 5px;border-radius:3px">Ctrl K</kbd> или <kbd style="font-family:var(--font-mono);font-size:.72rem;border:1px solid var(--line);padding:1px 5px;border-radius:3px">/</kbd>, чтобы открыть поиск поверх страницы.
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <SearchPage client:load />
+      <noscript><div class="noscript-note">Для интерактивного поиска нужен JavaScript. Вы также можете пользоваться <a href="/encyclopedia/">алфавитным указателем энциклопедии</a> и <a href="/archive/">каталогом архива</a>.</div></noscript>
+    </div>
+  </section>
+</BaseLayout>

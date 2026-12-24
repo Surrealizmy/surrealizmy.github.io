@@ -1,0 +1,173 @@
+---
+// Оригинальная процедурная иллюстрация для главной: закатная местность,
+// мельницы, раскопы и пирамиды. Не является копией референсов или кадром 3D-сцены.
+---
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Абстрактный закатный пейзаж с ветряными мельницами, прямоугольными раскопами и пирамидами на горизонте">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f202b"/>
+      <stop offset="0.34" stop-color="#55465d"/>
+      <stop offset="0.58" stop-color="#b0747d"/>
+      <stop offset="0.76" stop-color="#e79a6e"/>
+      <stop offset="0.9" stop-color="#f1b67d"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe0b0" stop-opacity="0.95"/>
+      <stop offset="0.26" stop-color="#ffc07f" stop-opacity="0.58"/>
+      <stop offset="0.62" stop-color="#f09566" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f09566" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunDisc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9c4"/>
+      <stop offset="1" stop-color="#eb9a67"/>
+    </linearGradient>
+    <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e443e"/>
+      <stop offset="1" stop-color="#3b2926"/>
+    </linearGradient>
+    <linearGradient id="duneMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#57352d"/>
+      <stop offset="1" stop-color="#231917"/>
+    </linearGradient>
+    <linearGradient id="duneNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#35231e"/>
+      <stop offset="1" stop-color="#120e0d"/>
+    </linearGradient>
+    <linearGradient id="millTower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2c1c16"/>
+      <stop offset="0.55" stop-color="#b07752"/>
+      <stop offset="1" stop-color="#5a3928"/>
+    </linearGradient>
+    <linearGradient id="pyramid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b684f"/>
+      <stop offset="0.5" stop-color="#6f4638"/>
+      <stop offset="1" stop-color="#3b251f"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b37f" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f2b37f" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#f2b37f" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softBlur"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="tinyBlur"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- звёзды -->
+  <g fill="#fff4df" opacity="0.55">
+    <circle cx="480" cy="76" r="1.1"/><circle cx="620" cy="132" r="0.9"/><circle cx="770" cy="62" r="1.3"/>
+    <circle cx="935" cy="118" r="0.8"/><circle cx="1120" cy="68" r="1"/><circle cx="1302" cy="142" r="1.2"/>
+    <circle cx="1450" cy="84" r="0.9"/><circle cx="1520" cy="196" r="0.8"/><circle cx="350" cy="120" r="0.8"/>
+  </g>
+  <!-- облачные полосы -->
+  <g filter="url(#softBlur)" opacity="0.62">
+    <ellipse cx="820" cy="382" rx="380" ry="17" fill="#e6a08d"/>
+    <ellipse cx="1230" cy="342" rx="300" ry="12" fill="#d5908e"/>
+    <ellipse cx="540" cy="442" rx="260" ry="10" fill="#f0b189"/>
+    <ellipse cx="1370" cy="414" rx="260" ry="14" fill="#efaa83"/>
+  </g>
+
+  <!-- солнце -->
+  <g>
+    <circle cx="1165" cy="480" r="330" fill="url(#sunGlow)"/>
+    <circle cx="1165" cy="486" r="86" fill="url(#sunDisc)" opacity="0.94"/>
+    <ellipse cx="1165" cy="520" rx="470" ry="28" fill="#f6b381" opacity="0.34" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- дальние пирамиды -->
+  <g opacity="0.82">
+    <path d="M814 552 930 404 1026 552Z" fill="url(#pyramid)"/>
+    <path d="M930 404 1026 552H952Z" fill="#3a251f" opacity="0.55"/>
+    <path d="M930 404 908 552H952Z" fill="#ba7e5d" opacity="0.28"/>
+    <path d="M388 566 508 430 610 566Z" fill="url(#pyramid)" opacity="0.9"/>
+    <path d="M508 430 610 566H548Z" fill="#3a251f" opacity="0.55"/>
+    <path d="M1438 570 1524 464 1590 570Z" fill="url(#pyramid)" opacity="0.6"/>
+  </g>
+
+  <!-- дюны: дальний план -->
+  <path d="M0 566C150 540 272 560 420 574 590 590 690 548 850 562 1010 576 1120 550 1280 566 1400 578 1500 558 1600 550V900H0Z" fill="url(#duneFar)"/>
+  <rect x="0" y="548" width="1600" height="130" fill="url(#haze)"/>
+
+  <!-- мельница дальняя слева -->
+  <g transform="translate(724 520) scale(0.72)" opacity="0.86">
+    <path d="M-22 22 22 22 16-70-16-70Z" fill="url(#millTower)"/>
+    <path d="M-24-70 0-94 24-70Z" fill="#2a1b16"/>
+    <g stroke="#2a1b16" stroke-width="5" stroke-linecap="round">
+      <path d="M0-80-52-128M0-80 52-128M0-80-52-32M0-80 52-32"/>
+      <path d="M-52-128-72-118M-52-128-62-148M52-128 72-118M52-128 62-148M-52-32-72-42M-52-32-62-12M52-32 72-42M52-32 62-12"/>
+    </g>
+    <circle cx="0" cy="-80" r="4" fill="#d6a06e"/>
+  </g>
+  <!-- низкие постройки у дальних мельниц -->
+  <g fill="#33211b">
+    <rect x="960" y="544" width="118" height="24" rx="1"/>
+    <rect x="950" y="538" width="138" height="6"/>
+    <rect x="978" y="552" width="8" height="16" fill="#1c1310"/><rect x="996" y="552" width="8" height="16" fill="#1c1310"/><rect x="1014" y="552" width="8" height="16" fill="#1c1310"/><rect x="1032" y="552" width="8" height="16" fill="#1c1310"/>
+  </g>
+
+  <!-- дюны: средний план -->
+  <path d="M0 636C180 600 320 640 500 630 700 618 810 568 1010 604 1200 638 1350 584 1600 618V900H0Z" fill="url(#duneMid)"/>
+
+  <!-- главная мельница -->
+  <g transform="translate(1264 556)">
+    <ellipse cx="0" cy="54" rx="92" ry="16" fill="#120d0b" opacity="0.5"/>
+    <path d="M-42 54 42 54 28-92-28-92Z" fill="url(#millTower)"/>
+    <path d="M-31 50 31 50 24-34-24-34Z" fill="#7e5139" opacity="0.35"/>
+    <path d="M-34-92 0-128 34-92Z" fill="#2a1b16"/>
+    <path d="M-29-92 0-121 29-92Z" fill="#4a2f22"/>
+    <rect x="-7" y="20" width="14" height="34" fill="#1d1410"/>
+    <rect x="-19" y="-54" width="8" height="11" fill="#1d1410"/>
+    <rect x="8" y="-16" width="8" height="11" fill="#1d1410"/>
+    <g transform="translate(0 -110)">
+      <g stroke="#2c1c16" stroke-linecap="round">
+        <path d="M0 0-94-100M0 0 94-100M0 0-94 100M0 0 94 100" stroke-width="7"/>
+        <path d="M0-10 0 10" stroke-width="10"/>
+      </g>
+      <g stroke="#2c1c16" stroke-width="3.5" fill="none" opacity="0.92">
+        <path d="M-94-100-132-112M-94-100-110-138M-132-112-110-138M-84-90-139-112M-76-81-108-130"/>
+        <path d="M94-100 132-112M94-100 110-138M132-112 110-138M84-90 139-112M76-81 108-130"/>
+        <path d="M-94 100-132 112M-94 100-110 138M-132 112-110 138M-84 90-139 112M-76 81-108 130"/>
+        <path d="M94 100 132 112M94 100 110 138M132 112 110 138M84 90 139 112M76 81 108 130"/>
+      </g>
+      <circle r="9" fill="#d6a06e"/>
+      <circle r="4" fill="#2a1b16"/>
+    </g>
+  </g>
+  <!-- постройка у главной мельницы -->
+  <g>
+    <rect x="1340" y="566" width="148" height="34" fill="#2d1d17"/>
+    <rect x="1330" y="558" width="168" height="9" fill="#442a20"/>
+    <rect x="1354" y="576" width="9" height="24" fill="#1a120f"/><rect x="1378" y="576" width="9" height="24" fill="#1a120f"/><rect x="1402" y="576" width="9" height="24" fill="#1a120f"/><rect x="1426" y="576" width="9" height="24" fill="#1a120f"/><rect x="1450" y="576" width="9" height="24" fill="#1a120f"/>
+  </g>
+
+  <!-- раскопы на переднем плане (условная геометрия) -->
+  <g opacity="0.9">
+    <path d="M936 712 1150 720 1218 792 958 782Z" fill="#1b1310"/>
+    <path d="M958 782 1218 792 1218 808 958 798Z" fill="#5a392a"/>
+    <path d="M936 712 958 782 958 798 936 726Z" fill="#6e4835"/>
+    <path d="M1028 744 1128 748 1172 784 1052 780Z" fill="#140e0c"/>
+    <path d="M1052 780 1172 784 1172 794 1052 790Z" fill="#4d3024"/>
+    <path d="M1166 722 1260 698 1292 724 1198 750Z" fill="#241813"/>
+    <path d="M1198 750 1292 724 1292 736 1198 762Z" fill="#6b4633"/>
+  </g>
+  <!-- лопата и колышки как силуэты -->
+  <g stroke="#1d1410" stroke-width="5" stroke-linecap="round">
+    <path d="M1064 726 1082 662M1073 690l11-2"/>
+    <path d="M1176 766 1192 704M1185 730l11-3"/>
+    <path d="M1286 684 1300 638"/>
+  </g>
+
+  <!-- дюны: ближний план -->
+  <path d="M0 742C210 694 380 730 590 742 790 752 930 806 1130 798 1320 790 1470 742 1600 756V900H0Z" fill="url(#duneNear)"/>
+  <path d="M0 800C230 760 400 820 640 820 860 820 1010 852 1240 840 1400 830 1510 806 1600 816V900H0Z" fill="#0f0c0b" opacity="0.85"/>
+
+  <!-- пыль и злаки -->
+  <g fill="none" stroke="#cf8b5d" stroke-opacity="0.3" stroke-width="1.4" stroke-linecap="round">
+    <path d="M680 838c8-22 18-40 34-54M704 842c6-18 14-32 26-44M730 846c8-16 18-28 30-36"/>
+    <path d="M1494 820c6-22 16-38 30-50M1518 826c4-18 12-32 22-42"/>
+    <path d="M420 844c6-18 16-32 28-44M444 848c4-14 10-24 18-34"/>
+  </g>
+  <g fill="#f5cb9d" opacity="0.5">
+    <circle cx="760" cy="700" r="1.2"/><circle cx="880" cy="640" r="1"/><circle cx="1090" cy="680" r="1.4"/><circle cx="1320" cy="716" r="1.1"/><circle cx="564" cy="642" r="1"/><circle cx="998" cy="602" r="1.2"/><circle cx="1430" cy="650" r="0.9"/>
+  </g>
+</svg>

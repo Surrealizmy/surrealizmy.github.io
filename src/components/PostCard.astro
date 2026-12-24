@@ -1,0 +1,36 @@
+---
+import type { PostWithAnalysis } from '../lib/types';
+import { mediaUrl, materialTypeLabel } from '../lib/data';
+import { SOURCE_LABELS } from '../lib/labels';
+interface Props { post: PostWithAnalysis; compact?: boolean; }
+const { post, compact = false } = Astro.props;
+const img = post.media[0];
+const src = mediaUrl(img?.thumb?.path ?? img?.path ?? '');
+const full = mediaUrl(img?.path ?? '');
+const srcset = img?.thumb ? `${src} 640w, ${full} ${img.width}w` : undefined;
+const excerpt = post.analysis.summary;
+---
+{compact ? (
+  <a class="latest-side-item" href={`/archive/${post.uid}/`}>
+    <span class="latest-side-thumb"><img src={src} alt="" loading="lazy" decoding="async" width="96" height="60" /></span>
+    <span>
+      <span class="meta">{post.date_human} · {SOURCE_LABELS[post.source] ?? post.source_name}</span>
+      <h4>{post.title}</h4>
+    </span>
+  </a>
+) : (
+  <a class="archive-card" href={`/archive/${post.uid}/`}>
+    <span class="archive-card-media">
+      <img src={src} srcset={srcset} sizes="(max-width: 680px) 100vw, (max-width: 1040px) 50vw, 33vw" alt={`Оригинальное изображение публикации «${post.title}»`} loading="lazy" decoding="async" width={img?.width ?? 1600} height={img?.height ?? 900} />
+      <span class="media-badges">
+        <span class="badge">{SOURCE_LABELS[post.source] ?? post.source_name}</span>
+        {post.videos.length > 0 && <span class="badge accent">Видео</span>}
+      </span>
+    </span>
+    <span class="archive-card-body">
+      <span class="post-meta"><span>{post.date_human}</span><span class="dot">·</span><span>{post.uid}</span><span class="dot">·</span><span>{materialTypeLabel(post.materialType)}</span></span>
+      <h3>{post.title}</h3>
+      <p>{excerpt}</p>
+    </span>
+  </a>
+)}

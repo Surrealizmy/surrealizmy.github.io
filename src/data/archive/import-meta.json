@@ -1,0 +1,31 @@
+{
+  "schema": "surrealizmy-archive-import/1",
+  "importedAt": "2026-12-23T23:26:50.548Z",
+  "contentDigest": "9c45542da80177d68f6295708a1220a36955357dd8fb14e73ad70ef5f6dfa833",
+  "archiveLastPostDate": "2026-11-10T10:31:01+00:00",
+  "dateRange": {
+    "first": "2020-11-28T06:00:10+00:00",
+    "last": "2026-10-26T10:37:01+00:00"
+  },
+  "count": 132,
+  "countBySource": {
+    "vk": 128,
+    "tg": 4
+  },
+  "manifestFiles": 264,
+  "uniqueUids": 132,
+  "sourceRepository": "https://github.com/CriticsSteam/CriticsSteam.github.io",
+  "sourceSite": "https://criticssteam.github.io",
+  "exportGuide": "ZOMBIE_FARM_EXPORT_GUIDE.md",
+  "rawSha256": {
+    "zombie-farm.json": "749b25689b4303e31468a4fb7c7a8d2cb19034d890fae91f2ee17c2caa78615c",
+    "manifest.json": "8a65b087031f77aa785347ee2b797fd42887710d55e77aa4e4db06c95fafe7c8",
+    "ZOMBIE_FARM_EXPORT_GUIDE.md": "68ae90fbf75c3d0c0a5f89338a5e50a2a1a6630ef58b4435bd0d56989f676d54"
+  },
+  "notes": [
+    "Оригинальные тексты, uid, даты, ссылки, порядок медиа и видео сохранены без изменений.",
+    "Файлы media/ сохранены по путям из экспорта: public/media/img/...",
+    "Медиа получены из исходного репозитория (img/...) и сверены по bytes и sha256 с manifest.json."
+  ],
+  "updatedAt": "2026-12-23T23:26:50.549Z"
+}

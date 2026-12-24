@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveExplorer from '../../components/ArchiveExplorer.tsx';
+import { archiveLite, archiveFilterEntities, archiveStats, importMeta } from '../../lib/data';
+
+const posts = archiveLite();
+const entities = archiveFilterEntities();
+const stats = archiveStats();
+const meta = importMeta as { archiveLastPostDate?: string; contentDigest?: string };
+---
+<BaseLayout title="Архив сюрреализмов" description={`Полный каталог оригинальных публикаций «Сюрреализмов»: ${stats.posts} записей (${stats.vk} ВКонтакте и ${stats.tg} Telegram) с поиском, фильтрами и сохранёнными оригиналами.`} section="archive">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Архив</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Оригинальные публикации · 2020–2026</div>
+          <h1>Архив сюрреализмов</h1>
+          <p class="lead">Все {stats.posts} публикаций рубрики «Сюрреализм»: {stats.vk} материалов ВКонтакте (28 ноября 2020 — 14 января 2022) и {stats.tg} видеоинтерпретации Telegram (16–26 октября 2026). Тексты, даты, UID, ссылки и изображения сохранены без изменений.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>{stats.posts} записей · {stats.mediaFiles} медиафайлов</strong>
+          Последняя публикация исходного архива: {meta.archiveLastPostDate?.slice(0, 10) ?? '2026-10-26'}. Целостность медиа сверена с манифестом по SHA-256.<br /><br />
+          <a class="link-arrow" href="/encyclopedia/mistifikatsiya/">Как читать «сливы переписок» <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <ArchiveExplorer client:load posts={posts} entities={entities} />
+      <noscript><div class="noscript-note">Для поиска, фильтров и переключения вида нужен JavaScript. Ниже — статический список последних публикаций: <a href="/archive/vk-773/">vk-773</a>, <a href="/archive/tg-587/">tg-587</a>. Полный перечень UID доступен в <a href="/rss.xml">RSS</a>.</div></noscript>
+    </div>
+  </section>
+</BaseLayout>

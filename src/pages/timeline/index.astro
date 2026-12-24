@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projectChronology, events, hypothesesById, postsByUid, archiveStats } from '../../lib/data';
+import { DATE_TYPE_LABELS, SCOPE_LABELS, HYPOTHESIS_STATUS_LABELS, SITE } from '../../lib/labels';
+
+const stats = archiveStats();
+const milestones = projectChronology.milestones;
+const ps = projectChronology.stats;
+const maxYear = Math.max(...ps.byYear.map((y) => y.count));
+const dated = events.filter((e) => ['exact', 'claimed_date', 'period'].includes(e.dateType));
+const relative = events.filter((e) => ['approximate', 'relative'].includes(e.dateType)).sort((a, b) => (a.relativeOrder ?? 99) - (b.relativeOrder ?? 99));
+const unknown = events.filter((e) => e.dateType === 'unknown');
+const modelHypotheses = ['proiskhozhdenie-zf', 'vremya-v-zf', 'zakrytie-ili-manevr'].map((id) => hypothesesById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof hypothesesById.get>>[];
+const typeTitle = (t: string) => DATE_TYPE_LABELS[t] ?? t;
+---
+<BaseLayout title="Хронология" description="Две хронологии «Сюрреализмов»: реальная история проекта и архива (2020–2026) и хронология мироздания с датированными, относительными и недатированными событиями." section="timeline">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Хронология</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Две разные системы времени</div>
+          <h1>Хронология проекта и мироздания</h1>
+          <p class="lead">Дата публикации — реальное событие истории архива. Она не доказывает, когда происходило событие внутри вселенной. Поэтому здесь две отдельные системы: документальная история проекта и хронология мироздания, где недатированные события не ставятся на выдуманную шкалу.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>{stats.posts} публикаций · {stats.events} событий мироздания</strong>
+          {milestones.length} проектных вех. {dated.length} событий с календарной или заявленной датировкой, {relative.length} — с относительной последовательностью, {unknown.length} — с неустановленной датой.
+          <div class="timeline-jump">
+            <a href="#project">История проекта</a>
+            <a href="#universe">Хронология мироздания</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="system-block" id="project" aria-labelledby="project-title">
+      <div class="system-head">
+        <div>
+          <div class="system-tag">Система I · реальные даты</div>
+          <h2 id="project-title">История проекта</h2>
+        </div>
+        <p class="lead">Как рубрика «Сюрреализм» в «Критиках Steam» стала самостоятельной вселенной и порталом. Все даты — реальные даты публикаций и проектных решений.</p>
+      </div>
+
+      <div class="year-strip" aria-label="Публикации по годам">
+        {ps.byYear.map((y) => (
+          <div class="year-cell">
+            <div class="y"><strong>{y.year}</strong><span>{y.count} публ.</span></div>
+            <div class="year-bar"><span style={`width:${Math.max(6, Math.round((y.count / maxYear) * 100))}%`}></span></div>
+            <div class="yc">{y.year === '2020' ? 'старт 28 ноября' : y.year === '2026' ? 'Telegram-этап' : y.year === '2022' ? 'последний пост ВК' : 'первый и второй сезоны'}</div>
+          </div>
+        ))}
+      </div>
+
+      <div class="milestones">
+        {milestones.map((m) => (
+          <article class="milestone">
+            <div class="milestone-date">
+              <span>{m.dateLabel}</span>
+              <span class="mtype">{m.type === 'archive-start' ? 'начало архива' : m.type === 'season' ? 'сезон' : m.type === 'pause' ? 'пауза' : m.type === 'telegram-stage' ? 'Telegram-этап' : m.type === 'portal-release' ? 'релиз портала' : m.type === 'story-cycle' ? 'сюжетный цикл' : 'публикация'}</span>
+            </div>
+            <div class="milestone-body">
+              <h3>{m.title}</h3>
+              <p>{m.description}</p>
+              <div class="milestone-links">
+                {m.sourceIds.map((sid) => postsByUid.get(sid) ? (
+                  <a class="chip-link" href={`/archive/${sid}/`}>{sid} <span style="color:var(--text-mute)">↗</span></a>
+                ) : (
+                  <span class="badge gold">{sid === 'portal-release-0-1-0' ? 'релиз v0.1.0' : sid}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:16px">Источник проектных дат: <code>zombie-farm.json</code> (даты публикаций) и <code>project-chronology.json</code> (вехи). Пауза между vk-1314 и vk-1665 по расчёту — 141 полный день; в тексте vk-1665 указано 142 дня. <a href="/hypotheses/#contradictions">См. противоречия →</a></p>
+    </section>
+
+    <section class="system-block" id="universe" aria-labelledby="universe-title">
+      <div class="system-head">
+        <div>
+          <div class="system-tag">Система II · события мироздания</div>
+          <h2 id="universe-title">Хронология мироздания</h2>
+        </div>
+        <p class="lead">События внутри вселенной и её нарратива. Датировки бывают точными, заявленными, относительными или отсутствовать вовсе; мы не превращаем пробелы в даты.</p>
+      </div>
+
+      <div class="universe-note">
+        <span aria-hidden="true">◈</span>
+        <div><strong>Дата публикации ≠ дата события.</strong> Например, разговор о «заначках у пирамид и мельниц» опубликован 25 февраля 2021 года, но когда он происходит внутри мироздания — неизвестно. Заявление vk-1855 привязано к дате публикации, но его внутренняя дата не названа. В разделе «Датированные» собраны только те случаи, где дата или период прямо указаны в источнике; спорные версии помечены.</div>
+      </div>
+
+      <div class="tl-group">
+        <div class="tl-group-head">
+          <h3>Датированные события и периоды</h3>
+          <div class="hint">Календарная дата, заявленная дата или период, прямо названные в источнике. Спорные и календарно привязанные к публикации случаи явно помечены.</div>
+        </div>
+        <div class="tl-dated-grid">
+          {dated.sort((a, b) => (a.dateStart ?? '').localeCompare(b.dateStart ?? '')).map((ev) => (
+            <>
+              <div class="tl-date-col">{ev.dateLabel}</div>
+              <div class="tl-event-card">
+                <h4><a href={`/timeline/event/${ev.slug}/`}>{ev.title}</a></h4>
+                <p>{ev.summary}</p>
+                <div class="tl-event-meta">
+                  <span class="badge">{typeTitle(ev.dateType)}</span>
+                  <span class="badge">{SCOPE_LABELS[ev.scope] ?? ev.scope}</span>
+                  {ev.disputed && <span class="badge rose">Оспаривается / версия</span>}
+                  <span class="badge">{ev.sourceIds.length} ист.</span>
+                </div>
+                <a class="tl-event-link" href={`/timeline/event/${ev.slug}/`}>Разбор датировки и источники →</a>
+              </div>
+            </>
+          ))}
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <div class="tl-group-head">
+          <h3>События с относительной последовательностью</h3>
+          <div class="hint">Порядок восстановлен по контексту публикаций и прямым указаниям («неделю назад», «после закрытия», «в последние годы»). Это не календарные даты: номера показывают только последовательность.</div>
+        </div>
+        <div class="tl-relative-list">
+          {relative.map((ev, i) => (
+            <article class="tl-relative-item">
+              <div class="tl-order"><span class="num">{String(i + 1).padStart(2, '0')}</span></div>
+              <div class="tl-relative-body">
+                <h4><a href={`/timeline/event/${ev.slug}/`}>{ev.title}</a></h4>
+                <span class="datelabel">{ev.dateLabel}</span>
+                <p>{ev.summary}</p>
+                <div class="tl-event-meta">
+                  <span class="badge">{typeTitle(ev.dateType)}</span>
+                  {ev.disputed && <span class="badge rose">Требует уточнения</span>}
+                  <span class="badge">{ev.sourceIds.length} ист.</span>
+                  <a class="chip-link" href={`/timeline/event/${ev.slug}/`}>Подробнее →</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <div class="tl-group-head">
+          <h3>События с неизвестной датировкой</h3>
+          <div class="hint">У этих событий нет ни календарной, ни установленной относительной даты. Они не размещены на шкале и не упорядочены между собой.</div>
+        </div>
+        <div class="tl-unknown-grid">
+          {unknown.map((ev) => (
+            <article class="tl-unknown-card">
+              <span class="unknown-label">Дата не установлена</span>
+              <h4><a href={`/timeline/event/${ev.slug}/`}>{ev.title}</a></h4>
+              <p>{ev.summary}</p>
+              <div class="tl-event-meta">
+                <span class="badge blue">Не датировано</span>
+                <span class="badge">{ev.sourceIds.length} ист.</span>
+                <a class="chip-link" href={`/timeline/event/${ev.slug}/`}>Разбор →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <div class="tl-group-head">
+          <h3>Возможные временные линии и пересечения</h3>
+          <div class="hint">Не готовые ответы, а исследовательские рамки, в которых архивные датировки и анахронизмы могут быть согласованы или признаны противоречивыми.</div>
+        </div>
+        <div class="tl-models">
+          {modelHypotheses.map((h) => (
+            <a class="tl-model" href={`/hypotheses/${h.slug}/`}>
+              <span class="meta">{HYPOTHESIS_STATUS_LABELS[h.status] ?? h.statusLabel}</span>
+              <h4>{h.title}</h4>
+              <p>{h.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

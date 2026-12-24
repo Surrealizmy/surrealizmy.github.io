@@ -1,0 +1,62 @@
+[
+  {
+    "id": "phenomena",
+    "title": "Феномены и явления"
+  },
+  {
+    "id": "characters",
+    "title": "Персонажи"
+  },
+  {
+    "id": "creatures",
+    "title": "Существа"
+  },
+  {
+    "id": "organizations",
+    "title": "Организации"
+  },
+  {
+    "id": "locations",
+    "title": "Локации и территории"
+  },
+  {
+    "id": "states",
+    "title": "Государства"
+  },
+  {
+    "id": "spaces",
+    "title": "Пространственные структуры"
+  },
+  {
+    "id": "artifacts",
+    "title": "Артефакты и объекты"
+  },
+  {
+    "id": "resources",
+    "title": "Ресурсы"
+  },
+  {
+    "id": "technologies",
+    "title": "Технологии и механизмы"
+  },
+  {
+    "id": "professions",
+    "title": "Профессии"
+  },
+  {
+    "id": "quests",
+    "title": "Квесты"
+  },
+  {
+    "id": "collections",
+    "title": "Коллекции"
+  },
+  {
+    "id": "events",
+    "title": "События"
+  },
+  {
+    "id": "concepts",
+    "title": "Другие понятия"
+  }
+]

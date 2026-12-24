@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Страница не найдена" description="Запрошенная страница отсутствует в архиве «Сюрреализмов». Возможно, она была перемещена или ещё не опубликована." section="home" noindex>
+  <section class="notfound">
+    <div class="container">
+      <div class="notfound-code" aria-hidden="true">404</div>
+      <div class="kicker">Страница не идентифицирована</div>
+      <h1>Этой страницы нет в архиве</h1>
+      <p>Возможно, ссылка устарела, в адресе опечатка или материал ещё не опубликован. Ничего страшного: у мироздания много входов.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">На главную</a>
+        <a class="btn" href="/archive/">В архив публикаций</a>
+        <a class="btn" href="/encyclopedia/">В энциклопедию</a>
+        <a class="btn" href="/search/">Поиск по сайту</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

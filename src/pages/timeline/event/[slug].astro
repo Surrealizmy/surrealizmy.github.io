@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  events, eventsById, claimsForEvent, entitiesById, hypothesesById, postsForEvent, mediaUrl, resolveSource,
+} from '../../../lib/data';
+import { CONFIDENCE_LABELS, DATE_TYPE_LABELS, EVIDENCE_LABELS, LOCUS_LABELS, SCOPE_LABELS, SITE } from '../../../lib/labels';
+
+export function getStaticPaths() {
+  return events.map((event) => ({ params: { slug: event.slug } }));
+}
+
+const { slug } = Astro.params;
+const event = events.find((e) => e.slug === slug);
+if (!event) throw new Error(`Событие ${slug} не найдено`);
+const claims = claimsForEvent(event);
+const relatedEntities = event.relatedEntityIds.map((id) => entitiesById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof entitiesById.get>>[];
+const hyps = event.hypothesisIds.map((id) => hypothesesById.get(id)).filter(Boolean) as NonNullable<ReturnType<typeof hypothesesById.get>>[];
+const sourcePosts = postsForEvent(event.id);
+const dateClass = event.dateType === 'unknown' ? 'blue' : event.disputed ? 'rose' : 'gold';
+const metaDescription = `${event.title}. ${event.summary}`.slice(0, 200);
+const ogImage = sourcePosts[0] ? mediaUrl(sourcePosts[0].media[0]?.path ?? '') : '/og-default.jpg';
+const allSources = [...new Set([...event.sourceIds, ...hyps.flatMap((h) => h.sourceIds)])].map((id) => resolveSource(id));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: event.title,
+  description: event.summary,
+  inLanguage: 'ru',
+  url: new URL(`/timeline/event/${event.slug}/`, SITE.url).toString(),
+};
+---
+<BaseLayout title={`${event.title} — хронология`} description={metaDescription} section="timeline" ogImage={ogImage} canonicalPath={`/timeline/event/${event.slug}/`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article>
+    <header class="hyp-detail-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a><span class="sep">/</span><a href="/timeline/">Хронология</a><span class="sep">/</span><a href="/timeline/#universe">Мироздание</a><span class="sep">/</span><span>Событие</span>
+        </nav>
+        <div class="entity-badges">
+          <span class="badge accent">Событие мироздания / нарратива</span>
+          <span class={`badge ${dateClass}`}>{DATE_TYPE_LABELS[event.dateType] ?? event.dateType}</span>
+          <span class="badge">{SCOPE_LABELS[event.scope] ?? event.scope}</span>
+          {event.disputed && <span class="badge rose">Датировка оспаривается или является версией</span>}
+        </div>
+        <h1>{event.title}</h1>
+        <p class="lead" style="margin-top:18px;max-width:72ch">{event.summary}</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="hyp-body">
+        <div class="hyp-main">
+          <section>
+            <h2 class="article-section-title"><span class="num">01</span> Датировка</h2>
+            <div class="editorial-note" style="margin-bottom:16px">
+              <strong>{event.dateLabel}</strong><br />
+              Тип датировки: {DATE_TYPE_LABELS[event.dateType] ?? event.dateType}. Область: {SCOPE_LABELS[event.scope] ?? event.scope}.{event.disputed ? ' Датировка спорная или отражает версию рассказчика.' : ''}
+              {event.dateType === 'unknown' ? ' Событие не размещается на временной шкале.' : ''}
+            </div>
+            <p class="small muted">Дата публикации материала в архиве не равнозначна дате события внутри мироздания. Если внутренняя дата не названа, это прямо указано в подписи.</p>
+          </section>
+
+          <section>
+            <h2 class="article-section-title"><span class="num">02</span> Что сообщают источники</h2>
+            <div class="claim-list">
+              {claims.map((c) => (
+                <div class="claim">
+                  <div class="claim-head"><span class="badge blue">{EVIDENCE_LABELS[c.evidence]?.label ?? c.evidence}</span></div>
+                  <p class="claim-text">{c.text}</p>
+                  {c.note && <p class="claim-note">{c.note}</p>}
+                  <div class="claim-sources">
+                    {c.resolvedSources.map((s) => (
+                      <div class="source-quote">
+                        <blockquote>{s.quote}</blockquote>
+                        <div class="source-ref">
+                          {s.url ? <a href={s.url}>{s.title}</a> : <span>{s.title}</span>}
+                          {s.dateHuman && <span>· {s.dateHuman}</span>}
+                          <span class="locus">· {LOCUS_LABELS[s.locus] ?? s.locus}</span>
+                          {s.kind === 'post' && <a href={s.url!}>Открыть публикацию →</a>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {relatedEntities.length > 0 && (
+            <section>
+              <h2 class="article-section-title"><span class="num">03</span> Связанные сущности</h2>
+              <div class="tag-row">
+                {relatedEntities.map((e) => <a class="chip-link" href={`/encyclopedia/${e.slug}/`}>{e.title} <span style="color:var(--text-mute)">→</span></a>)}
+              </div>
+            </section>
+          )}
+
+          {hyps.length > 0 && (
+            <section>
+              <h2 class="article-section-title"><span class="num">04</span> Связанные гипотезы</h2>
+              <div class="hyp-link-list">
+                {hyps.map((h) => (
+                  <a class="hyp-link-card" href={`/hypotheses/${h.slug}/`}>
+                    <span class="meta">{h.statusLabel}</span>
+                    <span class="t">{h.title}</span>
+                    <span class="d">{h.question}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div class="tag-row">
+            <a class="chip-link" href="/timeline/#universe">← Ко всей хронологии мироздания</a>
+            <a class="chip-link" href="/hypotheses/#contradictions">Противоречия и неоднозначности →</a>
+          </div>
+        </div>
+
+        <aside class="hyp-side" aria-label="Источники события">
+          <div class="aside-card">
+            <h3>Публикации-источники</h3>
+            {sourcePosts.length === 0 ? <p class="small muted">Нет привязанных публикаций.</p> : (
+              <div class="source-posts">
+                {sourcePosts.map((p) => (
+                  <a class="source-post-row" href={`/archive/${p.uid}/`}>
+                    <img src={mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
+                    <span><span class="t">{p.title}</span><span class="meta" style="display:block">{p.uid} · {p.date_human}</span></span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <div class="aside-card">
+            <h3>Все упомянутые источники</h3>
+            <div class="aside-links">
+              {allSources.map((s) => s.url ? <a class="aside-link" href={s.url}><span>{s.sourceId.startsWith('vk-') || s.sourceId.startsWith('tg-') ? s.sourceId : s.title}</span><span>→</span></a> : <span class="aside-link"><span>{s.title}</span><span>—</span></span>)}
+            </div>
+          </div>
+          <div class="aside-card">
+            <h3>О датировках</h3>
+            <p class="small muted">Хронология мироздания отделена от истории проекта. Недатированные события не получают вымышленных дат, а предположительные последовательности помечаются как версии.</p>
+            <a class="link-arrow" href="/about/#sources" style="margin-top:10px">Методология <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

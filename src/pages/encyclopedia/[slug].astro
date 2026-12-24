@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  entities, claimsForEntity, getRelatedEntityCards, eventsForEntity, hypothesesForEntity,
+  postsForEntity, mediaUrl, postsByUid,
+} from '../../lib/data';
+import {
+  CATEGORY_TITLES, CONFIDENCE_LABELS, EVIDENCE_LABELS, LOCUS_LABELS, RELATION_TYPE_LABELS,
+  STUDY_STATUS_LABELS, SITE,
+} from '../../lib/labels';
+export function getStaticPaths() {
+  return entities.map((entity) => ({ params: { slug: entity.slug } }));
+}
+
+const { slug } = Astro.params;
+const entity = entities.find((e) => e.slug === slug);
+if (!entity) throw new Error(`Статья ${slug} не найдена`);
+
+const claims = claimsForEntity(entity);
+const related = getRelatedEntityCards(entity.id);
+const relEvents = eventsForEntity(entity.id);
+const relHypotheses = hypothesesForEntity(entity.id);
+const sourcePostsMap = new Map<string, ReturnType<typeof postsByUid.get>>();
+for (const c of claims) for (const s of c.resolvedSources) if (s.kind === 'post') { const p = postsByUid.get(s.sourceId); if (p) sourcePostsMap.set(p.uid, p); }
+const sourcePosts = [...sourcePostsMap.values()].filter(Boolean).sort((a, b) => b!.date.localeCompare(a!.date)) as NonNullable<ReturnType<typeof postsByUid.get>>[];
+const directPosts = postsForEntity(entity.id);
+const allPosts = [...new Map([...sourcePosts, ...directPosts].map((p) => [p!.uid, p!])).values()].filter(Boolean) as NonNullable<ReturnType<typeof postsByUid.get>>[];
+
+const heroImageUrl = entity.heroImage
+  ? mediaUrl(entity.heroImage)
+  : sourcePosts[0]
+    ? mediaUrl(sourcePosts[0].media[0]?.path ?? '')
+    : '/og-default.jpg';
+const heroSourcePost = entity.heroImage
+  ? allPosts.find((p) => mediaUrl(p.media[0]?.path ?? '') === entity.heroImage || mediaUrl(p.media[0]?.thumb?.path ?? '') === entity.heroImage)
+  : sourcePosts[0];
+const heroCaption = entity.heroImage
+  ? entity.id === 'neidentifitsirovannaya-territoriya'
+    ? 'Художественная 3D-реконструкция портала. Не является первоисточником или каноническим изображением.'
+    : heroSourcePost
+      ? `Оригинальное изображение публикации ${heroSourcePost.uid} (${heroSourcePost.date_human})`
+      : 'Иллюстрация к статье'
+  : sourcePosts[0]
+    ? `Оригинальное изображение публикации ${sourcePosts[0].uid} (${sourcePosts[0].date_human})`
+    : '';
+
+const metaDescription = `${entity.title}: ${entity.summary}`.slice(0, 200);
+const categoryTitleText = CATEGORY_TITLES[entity.category] ?? entity.category;
+const statusLabel = STUDY_STATUS_LABELS[entity.studyStatus] ?? entity.studyStatus;
+const statusClass = entity.studyStatus === 'conflicting' ? 'rose' : entity.studyStatus === 'unresolved' ? 'blue' : entity.studyStatus === 'reconstruction' ? 'gold' : 'green';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entity.title,
+  description: entity.summary,
+  inLanguage: 'ru',
+  url: new URL(`/encyclopedia/${entity.slug}/`, SITE.url).toString(),
+  image: [new URL(heroImageUrl, SITE.url).toString()],
+  isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
+};
+---
+<BaseLayout title={`${entity.title} — энциклопедия`} description={metaDescription} section="encyclopedia" ogImage={heroImageUrl} canonicalPath={`/encyclopedia/${entity.slug}/`}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article>
+    <header class="entity-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a><span class="sep">/</span><a href="/encyclopedia/">Энциклопедия</a><span class="sep">/</span><span>{categoryTitleText}</span>
+        </nav>
+        <div class="entity-header-grid">
+          <div>
+            <div class="entity-badges">
+              <span class="badge accent">{CATEGORY_TITLES[entity.category] ?? entity.category}</span>
+              <span class={`badge ${statusClass}`}>{statusLabel}</span>
+              <span class="badge">Статья указателя</span>
+            </div>
+            <h1>{entity.title}</h1>
+            {entity.aliases.length > 0 && <div class="entity-aliases">Также: {entity.aliases.join(' · ')}</div>}
+            <p class="lead">{entity.summary}</p>
+          </div>
+          <figure class="entity-hero" style="margin:0">
+            <img src={heroImageUrl} alt={`Иллюстрация к статье «${entity.title}»`} width="800" height="500" loading="eager" decoding="async" />
+            {heroCaption && <figcaption>{heroCaption}</figcaption>}
+          </figure>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="entity-body">
+        <div class="entity-main">
+          {entity.editorialNote && <div class="editorial-note"><strong>Редакционное примечание.</strong> {entity.editorialNote}</div>}
+
+          <section aria-labelledby="known-title">
+            <h2 class="article-section-title" id="known-title"><span class="num">01</span> Известные сведения</h2>
+            <div class="claim-list">
+              {claims.map((c) => (
+                <div class="claim">
+                  <div class="claim-head">
+                    <span class="badge blue">{EVIDENCE_LABELS[c.evidence]?.label ?? c.evidence}</span>
+                  </div>
+                  <p class="claim-text">{c.text}</p>
+                  {c.note && <p class="claim-note">{c.note}</p>}
+                  <div class="claim-sources">
+                    {c.resolvedSources.map((s) => (
+                      <div class="source-quote">
+                        <blockquote>{s.quote}</blockquote>
+                        <div class="source-ref">
+                          {s.url ? <a href={s.url}>{s.title}</a> : <span>{s.title}</span>}
+                          {s.dateHuman && <span>· {s.dateHuman}</span>}
+                          <span class="locus">· {LOCUS_LABELS[s.locus] ?? s.locus}</span>
+                          {s.kind === 'post' && <a href={s.url!}>Открыть публикацию →</a>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p class="small muted" style="margin-top:14px">Типы сведений различаются: «утверждение рассказчика / персонажа» означает, что так сказано в публикации или переписке, и не является независимым подтверждением. <a href="/about/#sources">Подробнее о методологии →</a></p>
+          </section>
+
+          {entity.unknowns.length > 0 && (
+            <section aria-labelledby="unknown-title">
+              <h2 class="article-section-title" id="unknown-title"><span class="num">02</span> Что остаётся неизвестным</h2>
+              <ul class="unknown-list">
+                {entity.unknowns.map((u) => <li>{u}</li>)}
+              </ul>
+            </section>
+          )}
+
+          <section aria-labelledby="relations-title">
+            <h2 class="article-section-title" id="relations-title"><span class="num">03</span> Связанные сущности</h2>
+            {related.length === 0 ? (
+              <p class="muted">Смысловые связи с другими сущностями пока не зафиксированы. Упоминания в публикациях смотрите в разделе «Первоисточники» и в графе.</p>
+            ) : (
+              <div class="relation-list">
+                {related.map(({ entity: other, relation, direction, sources }) => (
+                  <div class="relation-item">
+                    <div class="relation-main">
+                      <span class="relation-direction">{direction === 'out' ? 'Эта статья →' : '← К этой статье'}</span>
+                      <a class="relation-entity" href={`/encyclopedia/${other.slug}/`}>{other.title}</a>
+                      <span class="relation-type">· {RELATION_TYPE_LABELS[relation.type] ?? relation.type}</span>
+                      <span class={`badge ${relation.confidence === 'assumed' ? 'gold' : 'green'} badge-dot`}>{CONFIDENCE_LABELS[relation.confidence] ?? relation.confidence}</span>
+                    </div>
+                    {relation.note && <p class="relation-note">{relation.note}</p>}
+                    <div class="relation-sources">
+                      {sources.map((s) => s.url ? <a href={s.url}>{s.sourceId.startsWith('recon') || s.sourceId.startsWith('visual') ? s.title : `${s.sourceId} ↗`}</a> : <span class="muted">{s.title}</span>)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div class="tag-row" style="margin-top:16px">
+              <a class="chip-link" href={`/graph/?focus=${entity.id}`}>Открыть в графе взаимосвязей →</a>
+              <a class="chip-link" href={`/archive/?entity=${entity.id}`}>Публикации с этой сущностью →</a>
+            </div>
+          </section>
+
+          {relEvents.length > 0 && (
+            <section aria-labelledby="events-title">
+              <h2 class="article-section-title" id="events-title"><span class="num">04</span> Связанные события</h2>
+              <div class="event-link-list">
+                {relEvents.map((ev) => (
+                  <a class="event-link-card" href={`/timeline/event/${ev.slug}/`}>
+                    <span class="meta">{ev.dateLabel}</span>
+                    <span class="t">{ev.title}</span>
+                    <span class="d">{ev.summary}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {relHypotheses.length > 0 && (
+            <section aria-labelledby="hyps-title">
+              <h2 class="article-section-title" id="hyps-title"><span class="num">05</span> Связанные гипотезы</h2>
+              <div class="hyp-link-list">
+                {relHypotheses.map((h) => (
+                  <a class="hyp-link-card" href={`/hypotheses/${h.slug}/`}>
+                    <span class="meta">{h.statusLabel}</span>
+                    <span class="t">{h.title}</span>
+                    <span class="d">{h.question}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside class="entity-side" aria-label="Дополнительные сведения">
+          <div class="aside-card">
+            <h3>Первоисточники</h3>
+            {allPosts.length === 0 ? <p class="small muted">Нет привязанных публикаций.</p> : (
+              <div class="source-posts">
+                {allPosts.slice(0, 8).map((p) => (
+                  <a class="source-post-row" href={`/archive/${p.uid}/`}>
+                    <img src={mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
+                    <span>
+                      <span class="t">{p.title}</span>
+                      <span class="meta" style="display:block">{p.uid} · {p.date_human}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
+            {allPosts.length > 8 && <p class="small muted" style="margin-top:10px">И ещё {allPosts.length - 8} публикаций — <a href={`/archive/?entity=${entity.id}`}>показать в архиве</a>.</p>}
+          </div>
+
+          <div class="aside-card">
+            <h3>Паспорт статьи</h3>
+            <dl class="meta-list">
+              <div><dt>Категория</dt><dd>{categoryTitleText}</dd></div>
+              <div><dt>Статус</dt><dd>{statusLabel}</dd></div>
+              <div><dt>Утверждений</dt><dd>{claims.length}</dd></div>
+              <div><dt>Связей</dt><dd>{related.length}</dd></div>
+              <div><dt>Событий</dt><dd>{relEvents.length}</dd></div>
+              <div><dt>Гипотез</dt><dd>{relHypotheses.length}</dd></div>
+            </dl>
+          </div>
+
+          <div class="aside-card">
+            <h3>Редактирование</h3>
+            <p class="small muted" style="margin-bottom:10px">Статья, её связи, источники и степень изученности редактируются раздельно в JSON-файлах портала.</p>
+            <p class="small" style="margin-bottom:8px"><code>entities.json</code> · <code>claims.json</code> · <code>relations.json</code></p>
+            <a class="link-arrow" href="/docs/#encyclopedia">Руководство по редактированию <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

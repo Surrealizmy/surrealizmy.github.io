@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EncyclopediaExplorer from '../../components/EncyclopediaExplorer.tsx';
+import { encyclopediaEntries, sortedCategories, categoryCounts, archiveStats } from '../../lib/data';
+
+const entries = encyclopediaEntries();
+const stats = archiveStats();
+const counts = categoryCounts();
+const cats = sortedCategories().map((c) => ({ ...c, count: counts[c.id] ?? 0 }));
+---
+<BaseLayout title="Энциклопедия" description={`Энциклопедия вселенной «Сюрреализмы»: ${stats.entities} статей и ${stats.events} событий, алфавитный указатель, категории, поиск и связи между сущностями. Каждое утверждение снабжено ссылкой на первоисточник.`} section="encyclopedia">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span class="sep">/</span><span>Энциклопедия</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <div class="kicker">Исследовательский указатель</div>
+          <h1>Энциклопедия мироздания</h1>
+          <p class="lead">Не попытка объяснить ЗФ, а карта того, что о ней сказано. Статьи короткие: они фиксируют известные сведения, называют неизвестное и ведут к первоисточникам. Полные тексты остаются в архиве.</p>
+        </div>
+        <div class="page-hero-side">
+          <strong>{stats.entities} статей · {stats.events} событий · {stats.claims} утверждений</strong>
+          {stats.relations} смысловых связей между сущностями. У каждой статьи — категория, степень изученности, связанные сущности, события и гипотезы.<br /><br />
+          <a class="link-arrow" href="/graph/">Посмотреть граф взаимосвязей <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container encyclopedia-page" style="padding-top:0">
+      <EncyclopediaExplorer client:load entries={entries} categories={cats} />
+      <noscript><div class="noscript-note">Для поиска, фильтров и алфавитного указателя нужен JavaScript. Без него доступны <a href="/archive/">архив</a>, <a href="/atlas/">атлас</a> и <a href="/timeline/">хронология</a>.</div></noscript>
+    </div>
+  </section>
+</BaseLayout>

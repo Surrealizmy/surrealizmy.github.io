@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Бинарные медиа и скриншоты
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.woff2 binary
+
+# Сырой архив хранится без преобразования концов строк
+src/data/archive/zombie-farm.json -text
+src/data/archive/manifest.json -text
+src/data/archive/ZOMBIE_FARM_EXPORT_GUIDE.md -text
+public/media/** binary
+reports/screenshots/** binary
