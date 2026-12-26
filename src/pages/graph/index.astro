@@ -44,7 +44,13 @@ const nodes: GraphNode[] = [
 const edges: GraphEdge[] = [];
 const resolveEdgeSources = (srcs: { sourceId: string; quote: string; locus?: string }[]) => srcs.map((s) => {
   const r = resolveSource(s.sourceId, s.quote, s.locus ?? 'text');
-  return { label: s.sourceId.startsWith('vk-') || s.sourceId.startsWith('tg-') ? `${s.sourceId}${r.dateHuman ? ` · ${r.dateHuman}` : ''}` : r.title, url: r.url };
+  return {
+    label: s.sourceId.startsWith('vk-') || s.sourceId.startsWith('tg-') ? `${s.sourceId}${r.dateHuman ? ` · ${r.dateHuman}` : ''}` : r.title,
+    url: r.url,
+    sourceUrl: r.sourceUrl,
+    siteUrl: r.siteUrl,
+    kind: r.kind,
+  };
 });
 
 for (const r of relations) {
@@ -55,7 +61,10 @@ for (const r of relations) {
 }
 const entityIds = new Set(entities.map((e) => e.id));
 for (const ev of events) {
-  const evSources = ev.sourceIds.map((sid) => { const r = resolveSource(sid); return { label: `${sid}${r.dateHuman ? ` · ${r.dateHuman}` : ''}`, url: r.url }; });
+  const evSources = ev.sourceIds.map((sid) => {
+    const r = resolveSource(sid);
+    return { label: `${sid}${r.dateHuman ? ` · ${r.dateHuman}` : ''}`, url: r.url, sourceUrl: r.sourceUrl, siteUrl: r.siteUrl, kind: r.kind };
+  });
   for (const eid of ev.relatedEntityIds) {
     if (!entityIds.has(eid)) continue;
     edges.push({
@@ -70,7 +79,7 @@ for (const p of posts) {
     edges.push({
       id: `pm-${p.uid}-${eid}`, source: `post-${p.uid}`, target: eid, type: 'publication_mentions', label: 'упоминается в публикации',
       confidence: 'confirmed', note: `Редакционный разбор публикации «${p.title}» (${p.date_human}) связывает её с этой сущностью. Это связь упоминания, а не обязательно утверждение о сущности.`,
-      sources: [{ label: `${p.uid} · ${p.date_human}`, url: `/archive/${p.uid}/` }],
+      sources: [{ label: `${p.uid}${p.authorNumber != null ? ` · №${p.authorNumber}` : ''} · ${p.date_human}`, url: `/archive/${p.uid}/`, sourceUrl: p.sourceUrl, siteUrl: p.site_url, kind: 'post' }],
     });
   }
 }

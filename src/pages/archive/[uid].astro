@@ -6,6 +6,7 @@ import {
   posts, postsByUid, postsOldestFirst, analyses, claims, entitiesById, eventsById, hypotheses,
   mediaUrl, firstParagraph, entityCategoryLinkClass,
 } from '../../lib/data';
+import { renderEditorialText } from '../../lib/formatting';
 import { CATEGORY_TITLES, EVIDENCE_LABELS, MATERIAL_TYPE_LABELS, SITE, SOURCE_LABELS, STUDY_STATUS_LABELS } from '../../lib/labels';
 
 export function getStaticPaths() {
@@ -62,6 +63,7 @@ const jsonLd = {
   image: [new URL(ogImage, SITE.url).toString()],
   isPartOf: { '@type': 'WebSite', name: SITE.name, url: SITE.url },
   url: new URL(`/archive/${post.uid}/`, SITE.url).toString(),
+  isBasedOn: post.sourceUrl,
 };
 ---
 <BaseLayout title={`${post.title} · ${post.uid}`} description={metaDescription} section="archive" ogImage={ogImage} ogType="article" canonicalPath={`/archive/${post.uid}/`}>
@@ -74,6 +76,7 @@ const jsonLd = {
         </nav>
         <div class="post-header-meta">
           <span class="badge accent">{post.source_name}</span>
+          {post.authorNumber != null && <span class="badge" title="Авторский номер сюрреализма из хэштега оригинала">№{post.authorNumber}</span>}
           <span class="badge">{MATERIAL_TYPE_LABELS[post.materialType]}</span>
           {post.videos.length > 0 && <span class="badge rose">Видео · внешний плеер</span>}
           <span class="badge">{post.uid}</span>
@@ -89,16 +92,16 @@ const jsonLd = {
           <div class="original-frame">
             <div class="original-label">
               <span><strong>Оригинальная публикация</strong> · {post.source_name} · {post.date_human}</span>
-              <span>Текст и медиа не редактировались</span>
+              <span>Текст не редактировался · абзацы — редакционное форматирование</span>
             </div>
             <div class="original-text">
               <PostGallery client:visible images={galleryImages} uid={post.uid} />
               {post.videos.length > 0 && (
                 <div class="post-video">
-                  <VideoEmbed client:visible videos={post.videos} uid={post.uid} title={post.title} originalUrl={post.original_url} siteUrl={post.site_url} />
+                  <VideoEmbed client:visible videos={post.videos} uid={post.uid} title={post.title} originalUrl={post.sourceUrl} siteUrl={post.site_url} />
                 </div>
               )}
-              <div class="post-html" lang="ru" set:html={post.html} />
+              <div class="post-html post-formatted" lang="ru" set:html={post.formattedHtml} />
               {post.hashtags?.length > 0 && (
                 <div class="original-hashtags" aria-label="Хэштеги оригинала">
                   {post.hashtags.map((tag) => <span class="badge">{tag}</span>)}
@@ -108,12 +111,18 @@ const jsonLd = {
             <div class="original-footnote">
               <span>UID: {post.uid} · дата в архиве: {post.date}</span>
               <span>
-                <a href={post.original_url} target="_blank" rel="noopener noreferrer">Оригинал в источнике ↗</a>
+                <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer">Оригинальная публикация ↗</a>
                 {' · '}
                 <a href={post.site_url} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a>
               </span>
             </div>
           </div>
+          {post.editorialVersion && (
+            <div class="editorial-version" lang="ru">
+              <div class="editorial-version-label">Редакторская версия (не оригинал) · оригинал сохранён выше</div>
+              <div class="post-html post-formatted" set:html={renderEditorialText(post.editorialVersion)} />
+            </div>
+          )}
           {analysis.videoNote && <p class="small muted" style="margin-top:10px">{analysis.videoNote}</p>}
         </div>
 
@@ -124,7 +133,21 @@ const jsonLd = {
               <div><dt>UID</dt><dd>{post.uid}</dd></div>
               <div><dt>Источник</dt><dd>{post.source_name} ({post.source})</dd></div>
               <div><dt>Дата</dt><dd>{post.date_human}<br /><span class="mono" style="color:var(--text-mute)">{post.date}</span></dd></div>
-              {post.original_id != null && <div><dt>ID в источнике</dt><dd>{post.original_id}{post.vk_wall_number != null ? ` · пост стены №${post.vk_wall_number}` : ''}</dd></div>}
+              {post.authorNumber != null && (
+                <div>
+                  <dt>Авторский номер</dt>
+                  <dd>
+                    № {post.authorNumber} <span class="muted">— из хэштега оригинала</span>
+                    {post.authorNumberNote && <><br /><span class="small muted">{post.authorNumberNote}</span></>}
+                  </dd>
+                </div>
+              )}
+              {post.original_id != null && (
+                <div>
+                  <dt>ID в источнике</dt>
+                  <dd>{post.source === 'vk' ? `wall-196461758_${post.original_id}` : post.original_id}</dd>
+                </div>
+              )}
               {post.views && <div><dt>Просмотры</dt><dd>{post.views} (на момент экспорта)</dd></div>}
               <div><dt>Рубрика</dt><dd>{Object.values(post.rubric_names ?? {}).join(', ') || 'Сюрреализм'}</dd></div>
               <div><dt>Тип</dt><dd>{MATERIAL_TYPE_LABELS[post.materialType]}</dd></div>
@@ -135,8 +158,9 @@ const jsonLd = {
           <div class="aside-card">
             <h3>Первоисточники</h3>
             <div class="aside-links">
-              <a class="aside-link" href={post.original_url} target="_blank" rel="noopener noreferrer"><span>Оригинальная публикация</span><span>↗</span></a>
-              <a class="aside-link" href={post.site_url} target="_blank" rel="noopener noreferrer"><span>Архив «Критики Steam»</span><span>↗</span></a>
+              <a class="aside-link" href={post.sourceUrl} target="_blank" rel="noopener noreferrer"><span>Оригинальная публикация</span><span>↗</span></a>
+              <a class="aside-link" href={post.site_url} target="_blank" rel="noopener noreferrer"><span>Страница в архиве «Критиков Steam»</span><span>↗</span></a>
+              <a class="aside-link" href={post.communityUrl} target="_blank" rel="noopener noreferrer"><span>Сообщество «Критики Steam»</span><span>↗</span></a>
               <a class="aside-link" href="/about/#sources"><span>О происхождении архива</span><span>→</span></a>
             </div>
           </div>

@@ -9,9 +9,10 @@ export const SITE = {
   telegram: 'https://t.me/Surrealizmy',
   archiveRepo: 'https://github.com/CriticsSteam/CriticsSteam.github.io',
   newRepo: 'https://github.com/Surrealizmy/surrealizmy.github.io',
-  version: '0.1.1',
-  versionName: 'Открытие архива',
+  version: '0.2.0',
+  versionName: 'Читаемость и первоисточники',
   releaseDate: '2026-12-24',
+  updateDate: '2026-12-26',
 } as const;
 
 export const EVIDENCE_LABELS: Record<string, { label: string; hint: string }> = {

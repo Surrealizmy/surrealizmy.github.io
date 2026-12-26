@@ -56,6 +56,8 @@ npm run check:archive
    - `summary`, `visualObservation`, `entityIds`, `eventIds`, `figures`, `themes`;
    - `extracted` со всеми корзинами, `statementsAndEvidence`, `possibleRelations`, `temporalMarkers`, `spatialMarkers`, `contradictions`, `openQuestions`.
 4. Добавить запись в `processing-registry.json` (`total`, `analyzed`, `missing: []`).
+4а. Добавить абзацы в `src/data/editorial/post-formatting.json`: `paragraphs` — дословные фрагменты `post.text`; новые границы — только после завершённых предложений; авторские абзацы и хэштег сохраняются. Валидатор проверит совпадение после нормализации пробельных символов.
+4б. Добавить проверенный первоисточник в `src/data/editorial/post-sources.json`: для ВКонтакте — `authorNumber` из хэштега `#N`, `vkPostId` и `sourceUrl` вида `https://vk.com/wall-196461758_<id>`; для Telegram — существующую прямую ссылку `t.me/criticssteam/<id>`. Нельзя использовать главную сообщества как ссылку на публикацию.
 5. Если появились новые сущности, события, утверждения или связи — добавить их по правилам `ENCYCLOPEDIA_GUIDE.md`. Не обязательно создавать новые статьи: новая публикация может ссылаться на существующие.
 6. Обновить при необходимости `project-chronology.json` (вехи и `stats.byYear` — сумма по годам должна совпадать с числом публикаций; вручную пересчитайте `stats`, либо ориентируйтесь на `npm run report:stats`).
 7. Запустить:
@@ -64,7 +66,8 @@ npm run check:archive
 npm run validate:data
 npm test
 npm run build
-npm run test:e2e   # при наличии Chrome
+npm run test:e2e         # при наличии Chrome
+npm run test:editorial   # проверка абзацев, ссылок и нумерации
 npm run report:stats
 ```
 

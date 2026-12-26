@@ -1,6 +1,6 @@
 {
   "name": "surrealizmy",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Сюрреализмы | Surrealizmy — Архив феномена ЗФ. Исследовательский портал авторской вселенной.",
@@ -19,6 +19,7 @@
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "tsx tests/e2e/smoke.ts",
     "test:hero": "tsx tests/e2e/hero-layout.ts",
+    "test:editorial": "tsx tests/e2e/editorial.ts",
     "report:stats": "tsx scripts/report-stats.ts"
   },
   "dependencies": {

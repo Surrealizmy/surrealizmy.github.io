@@ -119,9 +119,79 @@ export interface AnalysisRecord {
   videoNote?: string | null;
 }
 
+export interface PostFormattingEntry {
+  uid: string;
+  paragraphs: string[];
+}
+
+export interface PostFormattingFile {
+  schema: string;
+  version: string;
+  updatedAt: string;
+  policy?: string;
+  posts: PostFormattingEntry[];
+}
+
+export interface PostSourceEntry {
+  uid: string;
+  source: 'vk' | 'tg';
+  authorNumber: number | null;
+  authorNumberNote?: string;
+  vkPostId: number | null;
+  sourceUrl: string;
+  status: string;
+  verifiedAt?: string;
+  verificationMethod?: string;
+  previousUrl?: string;
+  previousStatus?: string;
+}
+
+export interface PostSourcesFile {
+  schema: string;
+  version: string;
+  updatedAt: string;
+  policy?: string;
+  communityUrl: string;
+  telegramUrl: string;
+  verification?: Record<string, unknown>;
+  posts: PostSourceEntry[];
+}
+
+export interface PostEditEntry {
+  uid: string;
+  editorialText: string;
+  note?: string;
+  updatedAt?: string;
+}
+
+export interface PostEditsFile {
+  schema: string;
+  version: string;
+  updatedAt: string;
+  policy?: string;
+  posts: PostEditEntry[];
+}
+
 export interface PostWithAnalysis extends Post {
   analysis: AnalysisRecord;
   materialType: 'chat-collage' | 'video-interpretation';
+  /** Эффективная прямая ссылка на оригинальную публикацию (из редакционного слоя первоисточников). */
+  sourceUrl: string;
+  /** Статус проверки первоисточника: verified / already-correct. */
+  sourceStatus: string;
+  /** Авторский номер сюрреализма (#N из оригинала), если он есть. */
+  authorNumber: number | null;
+  authorNumberNote: string | null;
+  /** ID записи стены ВКонтакте (wall-196461758_<id>) после проверки. */
+  vkPostId: number | null;
+  /** Главная страница сообщества-источника (не ссылка на конкретную публикацию). */
+  communityUrl: string;
+  /** HTML с редакционным абзацным форматированием (текст и разметка оригинала сохранены). */
+  formattedHtml: string;
+  /** Абзацы редакционного слоя (дословные фрагменты оригинала). */
+  paragraphs: string[];
+  /** Необязательная авторская редакторская версия; оригинал при этом остаётся доступен. */
+  editorialVersion: string | null;
 }
 
 export interface Category {

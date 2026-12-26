@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SourceLinks from '../../../components/SourceLinks.astro';
+import PostSourceCard from '../../../components/PostSourceCard.astro';
 import {
   events, eventsById, claimsForEvent, entitiesById, hypothesesById, postsForEvent, mediaUrl, resolveSource,
 } from '../../../lib/data';
@@ -77,7 +79,8 @@ const jsonLd = {
                           {s.url ? <a href={s.url}>{s.title}</a> : <span>{s.title}</span>}
                           {s.dateHuman && <span>· {s.dateHuman}</span>}
                           <span class="locus">· {LOCUS_LABELS[s.locus] ?? s.locus}</span>
-                          {s.kind === 'post' && <a href={s.url!}>Открыть публикацию →</a>}
+                          {s.kind === 'post' && <a href={s.url!}>Публикация в архиве портала →</a>}
+                          {s.kind === 'post' && <SourceLinks sourceUrl={s.sourceUrl} siteUrl={s.siteUrl} />}
                         </div>
                       </div>
                     ))}
@@ -122,19 +125,24 @@ const jsonLd = {
             <h3>Публикации-источники</h3>
             {sourcePosts.length === 0 ? <p class="small muted">Нет привязанных публикаций.</p> : (
               <div class="source-posts">
-                {sourcePosts.map((p) => (
-                  <a class="source-post-row" href={`/archive/${p.uid}/`}>
-                    <img src={mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
-                    <span><span class="t">{p.title}</span><span class="meta" style="display:block">{p.uid} · {p.date_human}</span></span>
-                  </a>
-                ))}
+                {sourcePosts.map((p) => <PostSourceCard post={p} />)}
               </div>
             )}
           </div>
           <div class="aside-card">
             <h3>Все упомянутые источники</h3>
             <div class="aside-links">
-              {allSources.map((s) => s.url ? <a class="aside-link" href={s.url}><span>{s.sourceId.startsWith('vk-') || s.sourceId.startsWith('tg-') ? s.sourceId : s.title}</span><span>→</span></a> : <span class="aside-link"><span>{s.title}</span><span>—</span></span>)}
+              {allSources.map((s) => (
+                <div class="aside-link aside-source-item">
+                  {s.url ? (
+                    <a href={s.url} target={s.kind === 'extra' && /^https?:/.test(s.url) ? '_blank' : undefined} rel={s.kind === 'extra' && /^https?:/.test(s.url) ? 'noopener noreferrer' : undefined}>
+                      <span>{s.kind === 'post' && s.authorNumber != null ? `${s.sourceId} · №${s.authorNumber}` : (s.sourceId.startsWith('vk-') || s.sourceId.startsWith('tg-') ? s.sourceId : s.title)}</span>
+                      <span>{s.kind === 'post' ? 'в архиве портала →' : '↗'}</span>
+                    </a>
+                  ) : <span><span>{s.title}</span><span>—</span></span>}
+                  {s.kind === 'post' && <SourceLinks sourceUrl={s.sourceUrl} siteUrl={s.siteUrl} />}
+                </div>
+              ))}
             </div>
           </div>
           <div class="aside-card">

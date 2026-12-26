@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourceLinks from '../../components/SourceLinks.astro';
+import PostSourceCard from '../../components/PostSourceCard.astro';
 import {
   hypotheses, hypothesesById, postsByUid, postsForHypothesis, entitiesById, eventsById, resolveSource, mediaUrl,
 } from '../../lib/data';
@@ -22,9 +24,9 @@ const ogImage = sourcePosts[0] ? mediaUrl(sourcePosts[0].media[0]?.path ?? '') :
 
 const refInfo = (ref: string) => {
   const post = postsByUid.get(ref);
-  if (post) return { label: `${post.uid} · ${post.date_human}`, url: `/archive/${post.uid}/`, external: false, title: post.title };
+  if (post) return { label: `${post.uid} · ${post.date_human}`, url: `/archive/${post.uid}/`, external: false, title: post.title, sourceUrl: post.sourceUrl, siteUrl: post.site_url };
   const s = resolveSource(ref);
-  return { label: s.title, url: s.url, external: !!s.url && /^https?:/.test(s.url), title: s.title };
+  return { label: s.title, url: s.url, external: !!s.url && /^https?:/.test(s.url), title: s.title, sourceUrl: s.sourceUrl, siteUrl: s.siteUrl };
 };
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -63,6 +65,7 @@ const jsonLd = {
                     <div class="basis-label">
                       <span>{b.label}</span>
                       {info.url ? <a href={info.url} target={info.external ? '_blank' : undefined} rel={info.external ? 'noopener noreferrer' : undefined}>{info.label} →</a> : <span style="color:var(--text-mute)">{info.label}</span>}
+                      <SourceLinks sourceUrl={info.sourceUrl} siteUrl={info.siteUrl} />
                     </div>
                     <blockquote>{b.quote}</blockquote>
                   </div>
@@ -141,12 +144,7 @@ const jsonLd = {
             <h3>Первоисточники</h3>
             {sourcePosts.length === 0 ? <p class="small muted">Нет привязанных публикаций.</p> : (
               <div class="source-posts">
-                {sourcePosts.map((p) => (
-                  <a class="source-post-row" href={`/archive/${p.uid}/`}>
-                    <img src={mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
-                    <span><span class="t">{p.title}</span><span class="meta" style="display:block">{p.uid} · {p.date_human}</span></span>
-                  </a>
-                ))}
+                {sourcePosts.map((p) => <PostSourceCard post={p} />)}
               </div>
             )}
           </div>

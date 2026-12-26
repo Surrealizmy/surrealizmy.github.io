@@ -6,10 +6,10 @@ export interface AtlasObjectDetail {
   x: number; y: number; summary: string; unknowns: string[]; detailRoute: string | null; entityUrl: string;
   relatedEntities: { id: string; title: string; url: string; label: string; confidence: string }[];
   events: { title: string; url: string; dateLabel: string }[];
-  posts: { uid: string; url: string; title: string; dateHuman: string; thumb: string }[];
+  posts: { uid: string; url: string; title: string; dateHuman: string; authorNumber?: number | null; sourceUrl?: string | null; siteUrl?: string | null; thumb: string }[];
   hypotheses: { title: string; url: string }[];
 }
-export interface AtlasConnectionLite { id: string; from: string; to: string; label: string; confidence: string; note: string; sources: { label: string; url: string | null }[]; }
+export interface AtlasConnectionLite { id: string; from: string; to: string; label: string; confidence: string; note: string; sources: { label: string; url: string | null; sourceUrl?: string | null; siteUrl?: string | null; kind?: 'post' | 'extra' }[]; }
 export interface AtlasLayerLite { id: string; title: string; subtitle: string; color: string; description: string; }
 
 interface Props { objects: AtlasObjectDetail[]; connections: AtlasConnectionLite[]; layers: AtlasLayerLite[]; disclaimer: string; }
@@ -314,7 +314,15 @@ export default function AtlasExplorer({ objects, connections, layers, disclaimer
                           <span className={`badge ${c.confidence === 'assumed' ? 'gold' : 'green'}`}>{c.confidence === 'assumed' ? 'предположительно' : 'подтверждено'}</span>
                         </div>
                         <div className="edge-note">{c.label}. {c.note}</div>
-                        <div className="edge-src">{c.sources.map((s) => s.url ? <a href={s.url}>{s.label} ↗</a> : <span key={s.label}>{s.label}</span>)}</div>
+                        <div className="edge-src">
+                          {c.sources.map((s, i) => (
+                            <span key={i} className="edge-src-item">
+                              {s.url ? <a href={s.url}>{s.label}</a> : <span>{s.label}</span>}
+                              {s.sourceUrl && <> · <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">Оригинальная публикация ↗</a></>}
+                              {s.siteUrl && <> · <a href={s.siteUrl} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a></>}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     );
                   })}
@@ -336,7 +344,21 @@ export default function AtlasExplorer({ objects, connections, layers, disclaimer
             {selected.posts.length > 0 && (
               <>
                 <h3>Первоисточники</h3>
-                <div className="source-posts">{selected.posts.map((p) => <a className="source-post-row" href={p.url}><img src={p.thumb} alt="" loading="lazy" decoding="async" width="86" height="54" /><span><span className="t">{p.title}</span><span className="meta" style={{ display: 'block' }}>{p.uid} · {p.dateHuman}</span></span></a>)}</div>
+                <div className="source-posts">
+                  {selected.posts.map((p) => (
+                    <div className="source-post-item" key={p.uid}>
+                      <a className="source-post-row" href={p.url}>
+                        <img src={p.thumb} alt="" loading="lazy" decoding="async" width="86" height="54" />
+                        <span><span className="t">{p.title}</span><span className="meta" style={{ display: 'block' }}>{p.uid}{p.authorNumber != null ? ` · №${p.authorNumber}` : ''} · {p.dateHuman}</span></span>
+                      </a>
+                      <div className="source-post-links">
+                        <a href={p.url}>Публикация в архиве портала →</a>
+                        {p.sourceUrl && <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">Оригинальная публикация ↗</a>}
+                        {p.siteUrl && <a href={p.siteUrl} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </>
             )}
             <div className="link-row">

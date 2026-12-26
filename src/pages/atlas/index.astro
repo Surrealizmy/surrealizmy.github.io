@@ -19,7 +19,8 @@ const objects = atlas.objects.map((o) => {
   }).filter(Boolean) as { id: string; title: string; url: string; label: string; confidence: string }[];
   const events = eventsForEntity(o.entityId).map((ev) => ({ title: ev.title, url: `/timeline/event/${ev.slug}/`, dateLabel: ev.dateLabel }));
   const postsFor = posts.filter((p) => p.analysis.entityIds.includes(o.entityId)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5).map((p) => ({
-    uid: p.uid, url: `/archive/${p.uid}/`, title: p.title, dateHuman: p.date_human, thumb: mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? ''),
+    uid: p.uid, url: `/archive/${p.uid}/`, title: p.title, dateHuman: p.date_human, authorNumber: p.authorNumber,
+    sourceUrl: p.sourceUrl, siteUrl: p.site_url, thumb: mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? ''),
   }));
   const hyps = hypothesesForEntity(o.entityId).map((h) => ({ title: h.title, url: `/hypotheses/${h.slug}/` }));
   return {
@@ -32,7 +33,7 @@ const connections = atlas.connections.map((c) => ({
   id: c.id, from: c.from, to: c.to, label: c.label, confidence: c.confidence, note: c.note,
   sources: c.sourceIds.map((sid) => {
     const s = resolveSource(sid);
-    return { label: sid, url: s.url };
+    return { label: sid, url: s.url, sourceUrl: s.sourceUrl, siteUrl: s.siteUrl, kind: s.kind };
   }),
 }));
 const unknownCount = atlas.objects.filter((o) => o.locationStatus !== 'established').length;

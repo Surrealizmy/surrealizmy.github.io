@@ -5,9 +5,30 @@ export interface GraphNode {
   id: string; kind: 'entity' | 'event' | 'post'; label: string; category: string; categoryLabel: string;
   url: string; summary: string; meta: string; searchText: string;
 }
+export interface GraphEdgeSource {
+  label: string;
+  url: string | null;
+  sourceUrl?: string | null;
+  siteUrl?: string | null;
+  kind?: 'post' | 'extra';
+}
 export interface GraphEdge {
   id: string; source: string; target: string; type: string; label: string; confidence: 'confirmed' | 'assumed' | string;
-  note: string; sources: { label: string; url: string | null }[];
+  note: string; sources: GraphEdgeSource[];
+}
+
+function EdgeSourceLinks({ sources }: { sources: GraphEdgeSource[] }) {
+  return (
+    <div className="edge-src">
+      {sources.map((s, i) => (
+        <span key={i} className="edge-src-item">
+          {s.url ? <a href={s.url}>{s.label}</a> : <span>{s.label}</span>}
+          {s.sourceUrl && <> · <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">Оригинальная публикация ↗</a></>}
+          {s.siteUrl && <> · <a href={s.siteUrl} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a></>}
+        </span>
+      ))}
+    </div>
+  );
 }
 export interface GraphCategory { id: string; label: string; color: string; count: number; isPosts?: boolean; }
 
@@ -439,7 +460,7 @@ export default function GraphExplorer({ nodes, edges, categories }: Props) {
                     </div>
                     {e.sources.length > 0 && (
                       <div className="ge-src">
-                        {e.sources.map((s, i) => s.url ? <a key={i} href={s.url}>{s.label} ↗</a> : <span key={i}>{s.label}</span>)}
+                        <EdgeSourceLinks sources={e.sources} />
                       </div>
                     )}
                   </div>
@@ -480,7 +501,7 @@ export default function GraphExplorer({ nodes, edges, categories }: Props) {
                         <span className={`badge ${e.confidence === 'assumed' ? 'gold' : 'green'}`}>{e.confidence === 'assumed' ? 'предположительно' : 'подтверждено'}</span>
                       </div>
                       {e.note && <div className="edge-note">{e.note}</div>}
-                      {e.sources.length > 0 && <div className="edge-src">{e.sources.map((s, i) => s.url ? <a key={i} href={s.url}>{s.label} ↗</a> : <span key={i}>{s.label}</span>)}</div>}
+                      {e.sources.length > 0 && <EdgeSourceLinks sources={e.sources} />}
                       <button type="button" className="link-arrow" style={{ background: 'transparent', border: 0, padding: 0, marginTop: 6, fontSize: '.76rem' }} onClick={() => selectAndCenter(e.id, 'edge')}>Показать связь отдельно →</button>
                     </div>
                   );
@@ -504,7 +525,7 @@ export default function GraphExplorer({ nodes, edges, categories }: Props) {
                   <button type="button" className="chip-link" onClick={() => selectAndCenter(selectedEdge.target, 'node')}>{nodesById.get(selectedEdge.target)?.label ?? selectedEdge.target}</button>
                 </div>
                 {selectedEdge.note && <div className="edge-note">{selectedEdge.note}</div>}
-                <div className="edge-src">{selectedEdge.sources.map((s, i) => s.url ? <a key={i} href={s.url}>{s.label} ↗</a> : <span key={i}>{s.label}</span>)}</div>
+                <EdgeSourceLinks sources={selectedEdge.sources} />
               </div>
             </div>
             <p className="small muted">Тип связи: {selectedEdge.type}. «Подтверждена источником» означает, что связь прямо названа в публикации или наблюдается на изображении; это не независимая проверка факта. Пунктирные связи — предположения или версии рассказчиков.</p>

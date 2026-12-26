@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourceLinks from '../../components/SourceLinks.astro';
 import { projectChronology, events, hypothesesById, postsByUid, archiveStats } from '../../lib/data';
-import { DATE_TYPE_LABELS, SCOPE_LABELS, HYPOTHESIS_STATUS_LABELS, SITE } from '../../lib/labels';
+import { DATE_TYPE_LABELS, SCOPE_LABELS, HYPOTHESIS_STATUS_LABELS } from '../../lib/labels';
 
 const stats = archiveStats();
 const milestones = projectChronology.milestones;
@@ -66,11 +67,17 @@ const typeTitle = (t: string) => DATE_TYPE_LABELS[t] ?? t;
               <h3>{m.title}</h3>
               <p>{m.description}</p>
               <div class="milestone-links">
-                {m.sourceIds.map((sid) => postsByUid.get(sid) ? (
-                  <a class="chip-link" href={`/archive/${sid}/`}>{sid} <span style="color:var(--text-mute)">↗</span></a>
-                ) : (
-                  <span class="badge gold">{sid === 'portal-release-0-1-0' ? 'релиз v0.1.0' : sid}</span>
-                ))}
+                {m.sourceIds.map((sid) => {
+                  const post = postsByUid.get(sid);
+                  return post ? (
+                    <span class="milestone-source">
+                      <a class="chip-link" href={`/archive/${sid}/`}>{sid}{post.authorNumber != null ? ` · №${post.authorNumber}` : ''} <span style="color:var(--text-mute)">↗</span></a>
+                      <SourceLinks sourceUrl={post.sourceUrl} siteUrl={post.site_url} />
+                    </span>
+                  ) : (
+                    <span class="badge gold">{sid === 'portal-release-0-1-0' ? 'релиз v0.1.0' : sid}</span>
+                  );
+                })}
               </div>
             </div>
           </article>

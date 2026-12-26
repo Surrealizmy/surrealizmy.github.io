@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SceneExplorer from '../../../components/SceneExplorer.tsx';
+import SourceLinks from '../../../components/SourceLinks.astro';
 import { getSceneBySlug, entitiesById, eventsForEntity, hypothesesForEntity, posts, mediaUrl } from '../../../lib/data';
 
 const scene = getSceneBySlug('neidentifitsirovannaya-territoriya');
@@ -74,7 +75,7 @@ const related = [...hyp, ...(entity ? [{ title: 'Неидентифициров�
               <div><dt>Временное название</dt><dd>«{scene.alternativeTitle}»</dd></div>
               <div><dt>Статус</dt><dd>{scene.statusLabel}</dd></div>
               <div><dt>Каноничность</dt><dd>Не установлена; реконструкция</dd></div>
-              <div><dt>Связанный источник</dt><dd><a href="/archive/vk-1258/">vk-1258 ↗</a></dd></div>
+              <div><dt>Связанный источник</dt><dd><a href="/archive/vk-1258/">vk-1258{sourcePost?.authorNumber != null ? ` · №${sourcePost.authorNumber}` : ''} ↗</a>{sourcePost && <><br /><SourceLinks sourceUrl={sourcePost.sourceUrl} siteUrl={sourcePost.site_url} /></>}</dd></div>
               <div><dt>Движок</dt><dd>Three.js, процедурная сцена</dd></div>
             </dl>
           </div>
@@ -108,7 +109,12 @@ const related = [...hyp, ...(entity ? [{ title: 'Неидентифициров�
                 </a>
               ))}
               {events.map((ev) => <a class="aside-link" href={`/timeline/event/${ev.slug}/`}><span>{ev.title}</span><span>→</span></a>)}
-              {sourcePost && <a class="aside-link" href="/archive/vk-1258/"><span>vk-1258 · «заначки у пирамид и мельниц»</span><span>→</span></a>}
+              {sourcePost && (
+                <div class="aside-link aside-source-item">
+                  <a href="/archive/vk-1258/"><span>vk-1258 · «заначки у пирамид и мельниц»</span><span>→</span></a>
+                  <SourceLinks sourceUrl={sourcePost.sourceUrl} siteUrl={sourcePost.site_url} />
+                </div>
+              )}
             </div>
           </div>
 

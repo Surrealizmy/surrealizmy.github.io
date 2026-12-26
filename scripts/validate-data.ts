@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateFormatting } from '../src/lib/formatting.ts';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -36,6 +37,10 @@ export function validateAll(options: { checkMedia?: boolean } = {}): ValidationR
   const push = (msg: string) => errors.push(msg);
   const archive = readJson('src/data/archive/zombie-farm.json');
   const manifest = readJson('src/data/archive/manifest.json');
+  const importMeta = readJson('src/data/archive/import-meta.json');
+  const formattingFile = readJson('src/data/editorial/post-formatting.json');
+  const postSourcesFile = readJson('src/data/editorial/post-sources.json');
+  const postEditsFile = readJson('src/data/editorial/post-edits.json');
   const analysesFile = readJson('src/data/analysis/post-analyses.json');
   const registry = readJson('src/data/analysis/processing-registry.json');
   const categories = readJson('src/data/encyclopedia/categories.json');
@@ -76,6 +81,9 @@ export function validateAll(options: { checkMedia?: boolean } = {}): ValidationR
   for (const p of posts) bySource[p.source] = (bySource[p.source] ?? 0) + 1;
   for (const [src, count] of Object.entries(archive.count_by_source ?? {})) if (bySource[src] !== count) push(`archive: count_by_source.${src}=${count}, фактически ${bySource[src]}`);
   if (manifest.missing?.length) push(`archive: manifest.missing не пуст (${manifest.missing.length})`);
+  if (importMeta?.rawSha256?.['zombie-farm.json'] && sha256File(path.join(ROOT, 'src/data/archive/zombie-farm.json')) !== importMeta.rawSha256['zombie-farm.json']) {
+    push('archive: сырой zombie-farm.json изменён относительно import-meta.json rawSha256');
+  }
   if (checkMedia) {
     for (const [key, meta] of Object.entries<any>(manifest.files)) {
       const file = path.join(ROOT, 'public', key);
@@ -83,6 +91,75 @@ export function validateAll(options: { checkMedia?: boolean } = {}): ValidationR
       if (statSync(file).size !== meta.bytes) push(`media ${key}: размер не совпадает`);
       if (sha256File(file) !== meta.sha256) push(`media ${key}: sha256 не совпадает`);
     }
+  }
+
+  // ---------- Редакционный слой: форматирование, первоисточники, редакторские версии ----------
+  if (formattingFile.schema !== 'surrealizmy-post-formatting/1') push('formatting: неожиданная схема');
+  const formattingByUid = new Map<string, any>();
+  let semanticBreakCount = 0;
+  let formattedParagraphCount = 0;
+  for (const entry of formattingFile.posts ?? []) {
+    if (!entry?.uid) { push('formatting: запись без uid'); continue; }
+    if (formattingByUid.has(entry.uid)) push(`formatting: дублирующийся uid ${entry.uid}`);
+    formattingByUid.set(entry.uid, entry);
+    const post = postByUid.get(entry.uid);
+    if (!post) { push(`formatting: неизвестный uid ${entry.uid}`); continue; }
+    const res = validateFormatting(post, entry.paragraphs ?? []);
+    for (const e of res.errors) push(`formatting: ${e}`);
+    semanticBreakCount += res.newBreakCount;
+    formattedParagraphCount += entry.paragraphs?.length ?? 0;
+  }
+  for (const uid of postByUid.keys()) if (!formattingByUid.has(uid)) push(`formatting: отсутствует запись для ${uid}`);
+  if (formattingFile.posts?.length !== posts.length) push(`formatting: записей ${formattingFile.posts?.length ?? 0}, публикаций ${posts.length}`);
+
+  if (postSourcesFile.schema !== 'surrealizmy-post-sources/1') push('sources: неожиданная схема');
+  const sourceByUid = new Map<string, any>();
+  const sourceUrls = new Set<string>();
+  let verifiedVk = 0;
+  let correctTg = 0;
+  for (const entry of postSourcesFile.posts ?? []) {
+    if (!entry?.uid) { push('sources: запись без uid'); continue; }
+    if (sourceByUid.has(entry.uid)) push(`sources: дублирующийся uid ${entry.uid}`);
+    sourceByUid.set(entry.uid, entry);
+    const post = postByUid.get(entry.uid);
+    if (!post) { push(`sources: неизвестный uid ${entry.uid}`); continue; }
+    if (entry.source !== post.source) push(`sources ${entry.uid}: source=${entry.source}, в архиве ${post.source}`);
+    if (!entry.sourceUrl || !/^https:\/\//.test(entry.sourceUrl)) push(`sources ${entry.uid}: некорректный sourceUrl`);
+    if (sourceUrls.has(entry.sourceUrl)) push(`sources ${entry.uid}: повторяющийся sourceUrl ${entry.sourceUrl}`);
+    sourceUrls.add(entry.sourceUrl);
+    if (post.source === 'vk') {
+      const m = /^https:\/\/vk\.com\/wall-196461758_(\d+)$/.exec(entry.sourceUrl ?? '');
+      if (!m) push(`sources ${entry.uid}: sourceUrl не является прямой ссылкой на запись ВКонтакте`);
+      else if (Number(m[1]) !== entry.vkPostId) push(`sources ${entry.uid}: vkPostId=${entry.vkPostId} не совпадает с URL`);
+      if (entry.vkPostId == null || !Number.isInteger(entry.vkPostId)) push(`sources ${entry.uid}: нет vkPostId`);
+      const numTag = (post.hashtags ?? []).find((h: string) => /^#\d+$/.test(h));
+      if (numTag && entry.authorNumber !== Number(numTag.slice(1))) push(`sources ${entry.uid}: authorNumber=${entry.authorNumber}, в хэштеге ${numTag}`);
+      if (!numTag && entry.authorNumber != null) push(`sources ${entry.uid}: authorNumber без хэштега в оригинале`);
+      if (entry.status !== 'verified') push(`sources ${entry.uid}: статус ${entry.status}, ожидался verified`);
+      if (entry.sourceUrl === 'https://vk.com/criticssteam') push(`sources ${entry.uid}: sourceUrl ведёт на сообщество вместо публикации`);
+      verifiedVk++;
+    } else {
+      const m = /^https:\/\/t\.me\/criticssteam\/(\d+)$/.exec(entry.sourceUrl ?? '');
+      if (!m) push(`sources ${entry.uid}: sourceUrl не является прямой ссылкой Telegram`);
+      else if (Number(m[1]) !== post.original_id) push(`sources ${entry.uid}: номер Telegram не совпадает с original_id`);
+      if (entry.sourceUrl !== post.original_url) push(`sources ${entry.uid}: корректная ссылка Telegram изменена`);
+      if (entry.authorNumber != null) push(`sources ${entry.uid}: у Telegram не должно быть авторского номера #N`);
+      if (entry.status !== 'already-correct') push(`sources ${entry.uid}: статус ${entry.status}, ожидался already-correct`);
+      correctTg++;
+    }
+  }
+  for (const uid of postByUid.keys()) if (!sourceByUid.has(uid)) push(`sources: отсутствует запись для ${uid}`);
+  if (postSourcesFile.posts?.length !== posts.length) push(`sources: записей ${postSourcesFile.posts?.length ?? 0}, публикаций ${posts.length}`);
+  if (!postSourcesFile.communityUrl || postSourcesFile.communityUrl !== 'https://vk.com/criticssteam') push('sources: некорректный communityUrl');
+
+  if (postEditsFile.schema !== 'surrealizmy-post-edits/1') push('edits: неожиданная схема');
+  const editUids = new Set<string>();
+  for (const entry of postEditsFile.posts ?? []) {
+    if (!entry?.uid) { push('edits: запись без uid'); continue; }
+    if (editUids.has(entry.uid)) push(`edits: дублирующийся uid ${entry.uid}`);
+    editUids.add(entry.uid);
+    if (!postByUid.has(entry.uid)) push(`edits: неизвестный uid ${entry.uid}`);
+    if (typeof entry.editorialText !== 'string' || !entry.editorialText.trim()) push(`edits ${entry.uid}: пустой editorialText`);
   }
 
   // ---------- Анализ публикаций ----------
@@ -284,6 +361,9 @@ export function validateAll(options: { checkMedia?: boolean } = {}): ValidationR
   const counts = {
     posts: posts.length, vk: bySource.vk ?? 0, tg: bySource.tg ?? 0,
     analyses: analyses.length, mediaFiles: Object.keys(manifest.files).length,
+    formattedParagraphs: formattedParagraphCount, semanticParagraphBreaks: semanticBreakCount,
+    sourceUrlsVerifiedVk: verifiedVk, sourceUrlsAlreadyCorrectTg: correctTg,
+    editorialVersions: postEditsFile.posts?.length ?? 0,
     entities: entities.length, claims: claims.length, events: events.length, relations: relations.length,
     postMentions: analyses.reduce((s, a) => s + (a.entityIds?.length ?? 0), 0),
     eventLinks: events.reduce((s: number, e: any) => s + (e.relatedEntityIds?.length ?? 0), 0),

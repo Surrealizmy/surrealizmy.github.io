@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourceLinks from '../../components/SourceLinks.astro';
 import { hypotheses, contradictions, hypothesesById, postsByUid, resolveSource } from '../../lib/data';
 import { HYPOTHESIS_STATUS_LABELS, SOURCE_LABELS } from '../../lib/labels';
 
@@ -81,7 +82,11 @@ const sourceUrl = (id: string) => postsByUid.get(id) ? `/archive/${id}/` : resol
               {c.versions.map((v) => (
                 <span class="contradiction-version">
                   {v.label}
-                  {v.sourceIds.map((id) => sourceUrl(id) ? <a href={sourceUrl(id)!}>{id} ↗</a> : <span style="color:var(--text-mute)">{id}</span>)}
+                  {v.sourceIds.map((id) => {
+                    const post = postsByUid.get(id);
+                    if (post) return <span class="relation-source-item"><a href={`/archive/${id}/`}>{id}{post.authorNumber != null ? ` · №${post.authorNumber}` : ''} ↗</a><SourceLinks sourceUrl={post.sourceUrl} siteUrl={post.site_url} /></span>;
+                    return sourceUrl(id) ? <a href={sourceUrl(id)!}>{id} ↗</a> : <span style="color:var(--text-mute)">{id}</span>;
+                  })}
                 </span>
               ))}
             </div>

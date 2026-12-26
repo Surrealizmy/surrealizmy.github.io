@@ -44,13 +44,14 @@ const docs = [
           <p>Статический сайт на <strong>Astro 7 + TypeScript</strong>. Сложные разделы — React-острова: поиск, фильтры архива и энциклопедии, галерея и видео-фасад, атлас, граф, страница поиска. Three.js и Cytoscape загружаются динамически только на своих страницах.</p>
           <ul>
             <li><code>src/data/archive/</code> — неизменённые сырые файлы экспорта (<code>zombie-farm.json</code>, <code>manifest.json</code>, инструкция) и метаданные импорта.</li>
+            <li><code>src/data/editorial/</code> — редакционные слои поверх неизменного архива: абзацное форматирование (<code>post-formatting.json</code>), проверенные прямые первоисточники и авторские номера (<code>post-sources.json</code>), необязательные авторские редакторские версии (<code>post-edits.json</code>).</li>
             <li><code>src/data/analysis/</code> — реестр обработки и разбор каждой публикации.</li>
             <li><code>src/data/encyclopedia/</code> — категории, сущности, утверждения, события, связи, внешние источники.</li>
             <li><code>src/data/hypotheses/</code>, <code>timeline/</code>, <code>atlas/</code>, <code>three-d/</code> — гипотезы и противоречия, проектная хронология, атлас, каталог 3D-сцен.</li>
             <li><code>src/pages/</code> — маршруты; <code>src/components/</code> — Astro- и React-компоненты; <code>src/three/</code> — движок и конфигурация первой сцены.</li>
             <li><code>public/media/img/...</code> — оригинальные медиафайлы по путям экспорта; <code>scripts/import-archive.mjs</code> — импорт и проверка.</li>
           </ul>
-          <blockquote>Сырые архивные данные не смешиваются с редакционным анализом: оригиналы остаются в <code>zombie-farm.json</code> и <code>public/media</code>, исследовательский слой — в отдельных JSON-файлах.</blockquote>
+          <blockquote>Сырые архивные данные не смешиваются с редакционными слоями: оригинальные тексты, HTML и медиа остаются в <code>zombie-farm.json</code> и <code>public/media</code>, абзацное форматирование и восстановленные ссылки — в <code>src/data/editorial/</code>, исследовательский слой — в отдельных JSON-файлах. Валидатор проверяет, что после нормализации пробельных символов текст с форматированием полностью совпадает с оригиналом.</blockquote>
 
           <h2 id="data">Формат данных</h2>
           <p>Полное описание полей — в <a href={`${repo}/blob/main/docs/DATA_FORMAT.md`} target="_blank" rel="noopener noreferrer">docs/DATA_FORMAT.md ↗</a>. Кратко:</p>
@@ -105,8 +106,8 @@ const docs = [
           <ul>
             <li><code>npm install</code> — зависимости (Node.js 22+).</li>
             <li><code>npm run dev</code> — локальная разработка; <code>npm run build</code> — production-сборка в <code>dist/</code>; <code>npm run preview</code> — предпросмотр сборки.</li>
-            <li><code>npm run import:archive</code> / <code>npm run check:archive</code> — импорт и проверка целостности архива.</li>
-            <li><code>npm run validate:data</code> — валидация всех JSON-данных и ссылок; <code>npm test</code> — автоматические тесты; <code>npm run test:e2e</code> — браузерная проверка разделов.</li>
+            <li><code>npm run import:archive</code> / <code>npm run check:archive</code> — импорт и проверка целостности архива. После обновления экспорта проверьте, что <code>src/data/editorial/post-formatting.json</code> и <code>post-sources.json</code> по-прежнему покрывают все UID (это проверяет <code>validate:data</code>).</li>
+            <li><code>npm run validate:data</code> — валидация всех JSON-данных, редакционных слоёв, неизменности текста и ссылок; <code>npm test</code> — автоматические тесты; <code>npm run test:e2e</code> — браузерная проверка разделов.</li>
             <li><code>npm run check</code> — проверка типов Astro/TypeScript; <code>npm run report:stats</code> — фактические показатели для отчёта.</li>
           </ul>
 

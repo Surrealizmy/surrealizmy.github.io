@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SourceLinks from '../../components/SourceLinks.astro';
+import PostSourceCard from '../../components/PostSourceCard.astro';
 import {
   entities, claimsForEntity, getRelatedEntityCards, eventsForEntity, hypothesesForEntity,
   postsForEntity, mediaUrl, postsByUid,
@@ -110,7 +112,8 @@ const jsonLd = {
                           {s.url ? <a href={s.url}>{s.title}</a> : <span>{s.title}</span>}
                           {s.dateHuman && <span>· {s.dateHuman}</span>}
                           <span class="locus">· {LOCUS_LABELS[s.locus] ?? s.locus}</span>
-                          {s.kind === 'post' && <a href={s.url!}>Открыть публикацию →</a>}
+                          {s.kind === 'post' && <a href={s.url!}>Публикация в архиве портала →</a>}
+                          {s.kind === 'post' && <SourceLinks sourceUrl={s.sourceUrl} siteUrl={s.siteUrl} />}
                         </div>
                       </div>
                     ))}
@@ -146,7 +149,12 @@ const jsonLd = {
                     </div>
                     {relation.note && <p class="relation-note">{relation.note}</p>}
                     <div class="relation-sources">
-                      {sources.map((s) => s.url ? <a href={s.url}>{s.sourceId.startsWith('recon') || s.sourceId.startsWith('visual') ? s.title : `${s.sourceId} ↗`}</a> : <span class="muted">{s.title}</span>)}
+                      {sources.map((s) => (
+                        <span class="relation-source-item">
+                          {s.url ? <a href={s.url}>{s.sourceId.startsWith('recon') || s.sourceId.startsWith('visual') ? s.title : `${s.sourceId}${s.authorNumber != null ? ` · №${s.authorNumber}` : ''} ↗`}</a> : <span class="muted">{s.title}</span>}
+                          {s.kind === 'post' && <SourceLinks sourceUrl={s.sourceUrl} siteUrl={s.siteUrl} />}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 ))}
@@ -194,15 +202,7 @@ const jsonLd = {
             <h3>Первоисточники</h3>
             {allPosts.length === 0 ? <p class="small muted">Нет привязанных публикаций.</p> : (
               <div class="source-posts">
-                {allPosts.slice(0, 8).map((p) => (
-                  <a class="source-post-row" href={`/archive/${p.uid}/`}>
-                    <img src={mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
-                    <span>
-                      <span class="t">{p.title}</span>
-                      <span class="meta" style="display:block">{p.uid} · {p.date_human}</span>
-                    </span>
-                  </a>
-                ))}
+                {allPosts.slice(0, 8).map((p) => <PostSourceCard post={p} />)}
               </div>
             )}
             {allPosts.length > 8 && <p class="small muted" style="margin-top:10px">И ещё {allPosts.length - 8} публикаций — <a href={`/archive/?entity=${entity.id}`}>показать в архиве</a>.</p>}

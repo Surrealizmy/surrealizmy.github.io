@@ -15,6 +15,74 @@
 
 **Нельзя изменять** `uid`, `text`, `html`, `date`, `original_url`, `site_url`, порядок `media[]` и сами медиафайлы. Для исправлений и примечаний используется только редакционный слой.
 
+## 1а. Редакционные слои — `src/data/editorial/`
+
+Сырой экспорт остаётся байт-в-байт неизменным (это проверяет `import-meta.json` → `rawSha256` и `npm run check:archive`). Все улучшения читаемости и первоисточников хранятся отдельно и применяются в `src/lib/data.ts` на уровне представления.
+
+### `post-formatting.json`
+
+```jsonc
+{
+  "schema": "surrealizmy-post-formatting/1",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "policy": "…",
+  "posts": [{
+    "uid": "vk-1258",
+    "paragraphs": ["🌅 Сюрреалистическая…", "…", "» Доброе утро, дорогие.", "#Сюрреализм@criticssteam #113"]
+  }]
+}
+```
+
+- Запись обязательна для каждого UID архива.
+- `paragraphs` — абзацы для отображения. Каждый абзац — дословный фрагмент `post.text`; авторские абзацы и элементы форматирования (`blockquote`, `b`, `s`, списки, ссылки) сохраняются.
+- Новые границы абзацев допускаются только после завершённых предложений и вне разметки ссылок; строка с хэштегом рубрики выделяется в отдельный абзац.
+- Автоматическая проверка (`validateFormatting` в `src/lib/formatting.ts`, `npm run validate:data`, `tests/editorial.test.ts`): `normalizeWhitespace(paragraphs.join('\n\n')) === normalizeWhitespace(post.text)`. Если автор вручную переносит границу абзаца, текст менять нельзя — валидатор укажет расхождение.
+- `src/lib/formatting.ts` собирает HTML абзацев из исходного `post.html` по значимым символам, поэтому текст и безопасная разметка оригинала не теряются; CSS задаёт отступы между абзацами.
+
+### `post-sources.json`
+
+```jsonc
+{
+  "schema": "surrealizmy-post-sources/1",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "communityUrl": "https://vk.com/criticssteam",
+  "telegramUrl": "https://t.me/criticssteam",
+  "verification": { "vk": { "total": 128, "verified": 128, "alreadyCorrect": 0, "restored": 128 }, "telegram": { "total": 4, "alreadyCorrect": 4 } },
+  "posts": [{
+    "uid": "vk-1258",
+    "source": "vk",
+    "authorNumber": 113,
+    "vkPostId": 3835,
+    "sourceUrl": "https://vk.com/wall-196461758_3835",
+    "status": "verified",
+    "verifiedAt": "2026-12-26",
+    "verificationMethod": "author-number+text+date+media",
+    "previousUrl": "https://vk.com/criticssteam",
+    "previousStatus": "community-fallback"
+  }]
+}
+```
+
+- `sourceUrl` — только прямая ссылка на конкретную оригинальную публикацию (запись ВКонтакте `wall-196461758_<id>` или сообщение Telegram `t.me/criticssteam/<id>`). В `data.ts` она становится эффективным `post.original_url` и `post.sourceUrl`; сырой `archive.posts[].original_url` не меняется.
+- `authorNumber` — оригинальный авторский номер сюрреализма из хэштега `#N` (для Telegram — `null`). Дубликат №106 сохранён как у автора и сопровождается `authorNumberNote`.
+- `site_url` в архиве — отдельная ссылка «Страница в архиве „Критиков Steam“»; `communityUrl` — главная сообщества, она не подменяет оригинальную публикацию.
+- Валидатор проверяет покрытие всех 132 UID, уникальность и формат прямых ссылок, совпадение `vkPostId` с URL, соответствие `authorNumber` хэштегу, неизменность Telegram-ссылок и отсутствие ссылок на сообщество в качестве оригинала.
+
+### `post-edits.json`
+
+```jsonc
+{
+  "schema": "surrealizmy-post-edits/1",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "posts": [{ "uid": "vk-…", "editorialText": "…", "note": "…", "updatedAt": "…" }]
+}
+```
+
+Необязательный слой авторской редакторской версии. Если для UID есть `editorialText`, на странице публикации после неизменного оригинала появляется отдельный блок «Редакторская версия (не оригинал)». Исторический оригинал при этом остаётся доступен без изменений. Сейчас `posts: []`.
+
 ## 2. Анализ публикаций — `src/data/analysis/`
 
 ### `post-analyses.json`
@@ -210,6 +278,7 @@
 
 `npm run validate:data` проверяет, в частности:
 - 132 UID архива = 132 записи анализа = 132 записи реестра = 264 файла манифеста;
+- редакционный слой форматирования покрывает все 132 UID: после нормализации пробельных символов текст совпадает с оригиналом, авторские границы сохранены, хэштег отделён; слой первоисточников содержит прямые ссылки и авторские номера, совпадающие с хэштегами;
 - каждый `entityId`/`eventId`/`sourceId` существует;
 - каждая цитата `locus: "text"` буквально присутствует в тексте публикации;
 - нет дубликатов ID, slug и связей, нет статей-сирот и неиспользуемых утверждений;

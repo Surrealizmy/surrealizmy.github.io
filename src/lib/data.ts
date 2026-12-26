@@ -1,6 +1,9 @@
 import archiveJson from '../data/archive/zombie-farm.json';
 import manifestJson from '../data/archive/manifest.json';
 import importMetaJson from '../data/archive/import-meta.json';
+import formattingJson from '../data/editorial/post-formatting.json';
+import postSourcesJson from '../data/editorial/post-sources.json';
+import postEditsJson from '../data/editorial/post-edits.json';
 import analysesJson from '../data/analysis/post-analyses.json';
 import registryJson from '../data/analysis/processing-registry.json';
 import categoriesJson from '../data/encyclopedia/categories.json';
@@ -15,14 +18,22 @@ import projectChronologyJson from '../data/timeline/project-chronology.json';
 import spacesJson from '../data/atlas/spaces.json';
 import scenesJson from '../data/three-d/scenes.json';
 import { CATEGORY_ORDER, CATEGORY_TITLES, MATERIAL_TYPE_LABELS, STUDY_STATUS_LABELS } from './labels';
+import { buildFormattedHtml } from './formatting';
 import type {
   AnalysisRecord, ArchiveFile, AtlasData, Category, Claim, Contradiction, Entity, ExtraSource,
-  Hypothesis, Post, PostWithAnalysis, ProjectChronology, Relation, ThreeDScene, UniverseEvent,
+  Hypothesis, Post, PostEditsFile, PostFormattingFile, PostSourcesFile, PostWithAnalysis, ProjectChronology, Relation, ThreeDScene, UniverseEvent,
 } from './types';
 
 export const archive = archiveJson as unknown as ArchiveFile;
 export const manifest = manifestJson as unknown as { count: number; uids: string[]; files: Record<string, { bytes: number; sha256: string }> };
 export const importMeta = importMetaJson as unknown as Record<string, unknown>;
+export const formattingLayer = formattingJson as unknown as PostFormattingFile;
+export const postSourcesLayer = postSourcesJson as unknown as PostSourcesFile;
+export const postEditsLayer = postEditsJson as unknown as PostEditsFile;
+
+export const formattingByUid = new Map(formattingLayer.posts.map((p) => [p.uid, p]));
+export const sourceByUid = new Map(postSourcesLayer.posts.map((p) => [p.uid, p]));
+export const editByUid = new Map(postEditsLayer.posts.map((p) => [p.uid, p]));
 export const analyses = analysesJson as unknown as {
   schema: string; version: string; analyzedAt: string; method: string;
   coverage: { total: number; analyzed: number; missing: string[] };
@@ -51,7 +62,32 @@ export const extraSourcesById = new Map(extraSources.map((s) => [s.id, s]));
 export const posts: PostWithAnalysis[] = archive.posts.map((post) => {
   const analysis = analysesByUid.get(post.uid);
   if (!analysis) throw new Error(`Нет анализа для публикации ${post.uid}`);
-  return { ...post, analysis, materialType: analysis.materialType };
+  const formatting = formattingByUid.get(post.uid);
+  if (!formatting) throw new Error(`Нет редакционного форматирования для публикации ${post.uid}`);
+  const source = sourceByUid.get(post.uid);
+  if (!source) throw new Error(`Нет записи о первоисточнике для публикации ${post.uid}`);
+  const edit = editByUid.get(post.uid);
+  const formattedHtml = buildFormattedHtml(post.html, formatting.paragraphs);
+  // Сырой архивный объект archive.posts не мутирует; эффективные поля применяются только в представлении.
+  const effectiveSourceUrl = source.sourceUrl || post.original_url;
+  const effectiveOriginalId = source.vkPostId ?? post.original_id;
+  const communityUrl = source.source === 'tg' ? postSourcesLayer.telegramUrl : postSourcesLayer.communityUrl;
+  return {
+    ...post,
+    original_url: effectiveSourceUrl,
+    original_id: effectiveOriginalId,
+    analysis,
+    materialType: analysis.materialType,
+    sourceUrl: effectiveSourceUrl,
+    sourceStatus: source.status,
+    authorNumber: source.authorNumber,
+    authorNumberNote: source.authorNumberNote ?? null,
+    vkPostId: source.vkPostId,
+    communityUrl,
+    formattedHtml,
+    paragraphs: formatting.paragraphs,
+    editorialVersion: edit?.editorialText ?? null,
+  };
 });
 export const postsByUid = new Map(posts.map((p) => [p.uid, p]));
 export const postsNewestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date));
@@ -83,7 +119,15 @@ export interface ResolvedSource {
   sourceId: string;
   kind: 'post' | 'extra';
   title: string;
+  /** Внутренняя страница публикации в архиве портала / ссылка внешнего источника. */
   url: string | null;
+  /** Прямая ссылка на оригинальную публикацию (ВКонтакте или Telegram). */
+  sourceUrl: string | null;
+  /** Страница исторического архива «Критиков Steam». */
+  siteUrl: string | null;
+  /** Главная страница сообщества-источника (не ссылка на публикацию). */
+  communityUrl: string | null;
+  authorNumber?: number | null;
   dateHuman?: string;
   date?: string;
   subtitle?: string;
@@ -100,6 +144,10 @@ export function resolveSource(sourceId: string, quote = '', locus = 'text'): Res
       kind: 'post',
       title: post.title,
       url: `/archive/${post.uid}/`,
+      sourceUrl: post.sourceUrl ?? post.original_url,
+      siteUrl: post.site_url ?? null,
+      communityUrl: post.communityUrl ?? null,
+      authorNumber: post.authorNumber ?? null,
       dateHuman: post.date_human,
       date: post.date,
       subtitle: `${post.source_name} · ${post.date_human} · ${post.uid}`,
@@ -115,6 +163,9 @@ export function resolveSource(sourceId: string, quote = '', locus = 'text'): Res
       kind: 'extra',
       title: extra.title,
       url: extra.url ?? null,
+      sourceUrl: null,
+      siteUrl: null,
+      communityUrl: null,
       subtitle: extra.description,
       quote,
       locus,
@@ -255,6 +306,8 @@ export function archiveLite() {
     text: p.text,
     description: p.description,
     materialType: p.materialType,
+    authorNumber: p.authorNumber,
+    sourceUrl: p.sourceUrl,
     thumb: mediaUrl(p.media[0]?.thumb?.path ?? p.media[0]?.path ?? ''),
     thumbWidth: 640,
     thumbHeight: Math.round(640 * ((p.media[0]?.height ?? 9) / (p.media[0]?.width ?? 16))),

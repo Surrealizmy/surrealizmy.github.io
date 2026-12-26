@@ -1,0 +1,21 @@
+---
+import type { PostWithAnalysis } from '../lib/types';
+import { mediaUrl } from '../lib/data';
+import SourceLinks from './SourceLinks.astro';
+
+interface Props { post: PostWithAnalysis; }
+const { post } = Astro.props;
+---
+<div class="source-post-item">
+  <a class="source-post-row" href={`/archive/${post.uid}/`}>
+    <img src={mediaUrl(post.media[0]?.thumb?.path ?? post.media[0]?.path ?? '')} alt="" loading="lazy" decoding="async" width="86" height="54" />
+    <span>
+      <span class="t">{post.title}</span>
+      <span class="meta" style="display:block">{post.uid}{post.authorNumber != null ? ` · №${post.authorNumber}` : ''} · {post.date_human}</span>
+    </span>
+  </a>
+  <div class="source-post-links">
+    <a href={`/archive/${post.uid}/`}>Публикация в архиве портала →</a>
+    <SourceLinks sourceUrl={post.sourceUrl} siteUrl={post.site_url} />
+  </div>
+</div>

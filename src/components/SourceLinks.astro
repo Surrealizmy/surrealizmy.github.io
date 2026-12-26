@@ -1,0 +1,18 @@
+---
+interface Props {
+  sourceUrl?: string | null;
+  siteUrl?: string | null;
+  communityUrl?: string | null;
+  includeCommunity?: boolean;
+  class?: string;
+}
+const { sourceUrl, siteUrl, communityUrl, includeCommunity = false, class: className = '' } = Astro.props;
+const hasLinks = Boolean(sourceUrl || siteUrl || (includeCommunity && communityUrl));
+---
+{hasLinks && (
+  <span class={`source-links ${className}`.trim()}>
+    {sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer">Оригинальная публикация ↗</a>}
+    {siteUrl && <a href={siteUrl} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a>}
+    {includeCommunity && communityUrl && <a href={communityUrl} target="_blank" rel="noopener noreferrer">Сообщество «Критики Steam» ↗</a>}
+  </span>
+)}

@@ -109,8 +109,8 @@ export default function VideoEmbed({ videos, uid, title, originalUrl, siteUrl }:
       <div className="video-foot">
         <span>Оригинал и видео не скачиваются и не изменяются порталом.</span>
         <span className="flex wrap gap-2">
-          <a href={originalUrl} target="_blank" rel="noopener noreferrer">Оригинал в {current.provider === 'telegram' ? 'Telegram' : 'источнике'} ↗</a>
-          {siteUrl && <a href={siteUrl} target="_blank" rel="noopener noreferrer">Архив «Критиков Steam» ↗</a>}
+          <a href={originalUrl} target="_blank" rel="noopener noreferrer">Оригинальная публикация ↗</a>
+          {siteUrl && <a href={siteUrl} target="_blank" rel="noopener noreferrer">Страница в архиве «Критиков Steam» ↗</a>}
         </span>
       </div>
     </div>

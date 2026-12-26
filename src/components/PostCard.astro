@@ -28,7 +28,7 @@ const excerpt = post.analysis.summary;
       </span>
     </span>
     <span class="archive-card-body">
-      <span class="post-meta"><span>{post.date_human}</span><span class="dot">·</span><span>{post.uid}</span><span class="dot">·</span><span>{materialTypeLabel(post.materialType)}</span></span>
+      <span class="post-meta"><span>{post.date_human}</span><span class="dot">·</span><span>{post.uid}</span>{post.authorNumber != null && <><span class="dot">·</span><span>№{post.authorNumber}</span></>}<span class="dot">·</span><span>{materialTypeLabel(post.materialType)}</span></span>
       <h3>{post.title}</h3>
       <p>{excerpt}</p>
     </span>

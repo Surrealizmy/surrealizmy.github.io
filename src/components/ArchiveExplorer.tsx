@@ -5,6 +5,7 @@ import { MATERIAL_TYPE_LABELS, SOURCE_LABELS } from '../lib/labels';
 export interface ArchiveLitePost {
   uid: string; title: string; date: string; dateHuman: string; source: string; sourceName: string;
   text: string; description: string; materialType: string; thumb: string; thumbWidth: number; thumbHeight: number;
+  authorNumber: number | null; sourceUrl: string;
   hasVideo: boolean; entityIds: string[]; entityTitles: string[]; eventIds: string[]; figures: string[]; themes: string[];
   summary: string;
 }
@@ -69,7 +70,7 @@ export default function ArchiveExplorer({ posts, entities }: Props) {
     window.history.replaceState(null, '', `${window.location.pathname}${p.toString() ? `?${p.toString()}` : ''}`);
   }, [initialized, query, source, type, entity, from, to, sort, view]);
 
-  const indexed = useMemo(() => posts.map((p) => ({ ...p, haystack: normalizeRu(`${p.title} ${p.text} ${p.summary} ${p.figures.join(' ')} ${p.entityTitles.join(' ')} ${p.uid}`) })), [posts]);
+  const indexed = useMemo(() => posts.map((p) => ({ ...p, haystack: normalizeRu(`${p.title} ${p.text} ${p.summary} ${p.figures.join(' ')} ${p.entityTitles.join(' ')} ${p.uid}${p.authorNumber != null ? ` №${p.authorNumber} #${p.authorNumber}` : ''}`) })), [posts]);
   const tokens = tokenizeQuery(query);
 
   const filtered = useMemo(() => {
@@ -179,11 +180,12 @@ export default function ArchiveExplorer({ posts, entities }: Props) {
                 <img src={p.thumb} alt={`Оригинальное изображение публикации «${p.title}»`} loading="lazy" decoding="async" width={p.thumbWidth} height={p.thumbHeight} />
                 <span className="media-badges">
                   <span className="badge">{SOURCE_LABELS[p.source] ?? p.sourceName}</span>
+                  {p.authorNumber != null && <span className="badge" title="Авторский номер сюрреализма">№{p.authorNumber}</span>}
                   {p.hasVideo && <span className="badge accent">Видео</span>}
                 </span>
               </span>
               <span className="archive-card-body">
-                <span className="post-meta"><span>{p.dateHuman}</span><span className="dot">·</span><span>{p.uid}</span><span className="dot">·</span><span>{MATERIAL_TYPE_LABELS[p.materialType] ?? p.materialType}</span></span>
+                <span className="post-meta"><span>{p.dateHuman}</span><span className="dot">·</span><span>{p.uid}</span>{p.authorNumber != null && <><span className="dot">·</span><span>№{p.authorNumber}</span></>}<span className="dot">·</span><span>{MATERIAL_TYPE_LABELS[p.materialType] ?? p.materialType}</span></span>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
                 {(p.entityTitles.length > 0 || p.figures.length > 0) && (
@@ -208,7 +210,7 @@ export default function ArchiveExplorer({ posts, entities }: Props) {
               </span>
               <span className="archive-compact-side">
                 <span className="meta">{p.dateHuman}</span>
-                <span className="meta">{p.uid}</span>
+                <span className="meta">{p.uid}{p.authorNumber != null ? ` · №${p.authorNumber}` : ''}</span>
                 <span className="tag-row" style={{ justifyContent: 'flex-end' }}>
                   <span className="badge">{SOURCE_LABELS[p.source] ?? p.sourceName}</span>
                   {p.hasVideo ? <span className="badge accent">Видео</span> : <span className="badge">{MATERIAL_TYPE_LABELS[p.materialType] ?? p.materialType}</span>}
