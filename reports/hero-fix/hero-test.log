@@ -1,0 +1,14 @@
+
+> surrealizmy@0.1.1 test:hero
+> tsx tests/e2e/hero-layout.ts
+
+2560├Ч1440: hero.x=650.0 main.x=650.0 width=1260.0 title=137.6px buttons=2 тАФ OK
+1920├Ч1080: hero.x=330.0 main.x=330.0 width=1260.0 title=137.6px buttons=2 тАФ OK
+1440├Ч1000: hero.x=90.0 main.x=90.0 width=1260.0 title=137.6px buttons=2 тАФ OK
+1280├Ч900: hero.x=51.2 main.x=51.2 width=1177.6 title=137.6px buttons=2 тАФ OK
+1024├Ч900: hero.x=41.0 main.x=41.0 width=942.1 title=114.934px buttons=2 тАФ OK
+768├Ч1024: hero.x=30.7 main.x=30.7 width=706.5 title=86.1987px buttons=2 тАФ OK
+390├Ч844: hero.x=18.0 main.x=18.0 width=354.0 title=43.188px buttons=2 тАФ OK
+320├Ч720: hero.x=18.0 main.x=18.0 width=284.0 title=34.648px buttons=2 тАФ OK
+
+OK: ╨▓╤Б╨╡ 312 ╨┐╤А╨╛╨▓╨╡╤А╨╛╨║ hero-╤Б╨╡╨║╤Ж╨╕╨╕ ╨┐╤А╨╛╨╣╨┤╨╡╨╜╤Л ╨╜╨░ 8 ╤А╨░╨╖╤А╨╡╤И╨╡╨╜╨╕╤П╤Е. ╨б╨║╤А╨╕╨╜╤И╨╛╤В╤Л: reports/hero-fix/after-<width>.png.

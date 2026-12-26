@@ -9,7 +9,7 @@ export const SITE = {
   telegram: 'https://t.me/Surrealizmy',
   archiveRepo: 'https://github.com/CriticsSteam/CriticsSteam.github.io',
   newRepo: 'https://github.com/Surrealizmy/surrealizmy.github.io',
-  version: '0.1.0',
+  version: '0.1.1',
   versionName: 'Открытие архива',
   releaseDate: '2026-12-24',
 } as const;

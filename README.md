@@ -1,6 +1,6 @@
 # Сюрреализмы | Surrealizmy
 
-**Архив феномена ЗФ** · версия **0.1.0 «Открытие архива»** (24 декабря 2026)
+**Архив феномена ЗФ** · версия **0.1.1** — патч «Hero Layout Fix» к релизу **0.1.0 «Открытие архива»** (релиз — 24 декабря 2026, патч — 26 декабря 2026)
 
 Девиз: «Изучаем дальше вопросы присутствия сюрреализма в этом бытии».
 
@@ -11,7 +11,7 @@
 - Официальный Telegram-канал: <https://t.me/Surrealizmy>
 - Исторический архив (только чтение): <https://github.com/CriticsSteam/CriticsSteam.github.io>
 
-## Что уже работает в v0.1.0
+## Что уже работает (v0.1.0 + патч v0.1.1)
 
 | Раздел | Маршрут | Возможности |
 |---|---|---|
@@ -67,11 +67,12 @@ npm run check:archive    # целостность импорта: UID, коли�
 npm run validate:data    # валидация всех JSON, ссылок, цитат, связей и медиа
 npm test                 # 24 автоматических теста (данные, архив, поиск, 3D-конфигурация)
 npm run build
-npm run test:e2e         # 90 браузерных проверок статической сборки + скриншоты
+npm run test:e2e         # 93 браузерные проверки статической сборки + скриншоты
+npm run test:hero        # 312 регрессионных проверок hero-секции на 8 разрешениях (2560…320 px)
 npm run report:stats     # пересчёт фактических показателей в reports/stats.json
 ```
 
-`npm run test:e2e` требует установленный Google Chrome (или переменную `CHROME_PATH`). Скрипт сам поднимает статический сервер над `dist/` и не зависит от `astro preview`. Скриншоты сохраняются в `reports/screenshots/`.
+`npm run test:e2e` и `npm run test:hero` требуют установленный Google Chrome (или переменную `CHROME_PATH`). Скрипты сами поднимают статический сервер над `dist/` и не зависят от `astro preview`. Скриншоты E2E сохраняются в `reports/screenshots/`, скриншоты hero до/после — в `reports/hero-fix/`.
 
 ## Структура репозитория
 
@@ -143,6 +144,7 @@ E2E-проверка в CI не запускается автоматическ�
 - [docs/ANALYSIS_REPORT.md](docs/ANALYSIS_REPORT.md) — отчёт о результатах анализа всех 132 публикаций.
 - [docs/ACCEPTANCE_CHECKLIST.md](docs/ACCEPTANCE_CHECKLIST.md) — чек-лист ручной приёмки.
 - [reports/RELEASE_REPORT.md](reports/RELEASE_REPORT.md) — итоговый отчёт v0.1.0.
+- [reports/hero-fix/REPORT.md](reports/hero-fix/REPORT.md) — отчёт о патче v0.1.1 «Hero Layout Fix» и скриншоты до/после.
 - [CHANGELOG.md](CHANGELOG.md) — история версий.
 
 ## Права на материалы

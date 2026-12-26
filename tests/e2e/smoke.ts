@@ -106,6 +106,19 @@ async function main() {
     check('Фактическая статистика: 132 публикации', (await page.locator('.hero-stats').innerText()).includes('132'));
     check('Есть переход к 3D-пространству', (await page.locator('a[href="/spaces/neidentifitsirovannaya-territoriya/"]').count()) > 0);
     check('Есть ссылка на Telegram', (await page.locator('a[href="https://t.me/Surrealizmy"]').count()) > 0);
+    const heroDesktop = await page.evaluate(() => {
+      const hero = document.querySelector('.home-hero .hero-content')!.getBoundingClientRect();
+      const main = document.querySelector('.home-hero + .section .container')!.getBoundingClientRect();
+      const spans = [...document.querySelectorAll('.home-hero .hero-title > span')];
+      return {
+        aligned: Math.abs(hero.left - main.left) <= 0.75 && Math.abs(hero.right - main.right) <= 0.75,
+        left: hero.left,
+        scroll: document.documentElement.scrollWidth - window.innerWidth,
+        titleFits: spans.every((s) => s.scrollWidth <= s.clientWidth + 1),
+      };
+    });
+    check('Hero-контент выровнен по основному контейнеру (1440)', heroDesktop.aligned && heroDesktop.left >= 18 && heroDesktop.scroll <= 0, JSON.stringify(heroDesktop));
+    check('Заголовок hero не обрезан (1440)', heroDesktop.titleFits);
     check('Нет ошибок консоли на главной', errors.length === 0, errors.join(' | '));
     await shot(page, '01-home.png');
 
@@ -406,6 +419,21 @@ async function main() {
     check('Мобильная главная без горизонтального переполнения', (await m.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) === 0);
     const h1Box = await m.page.locator('h1.hero-title').boundingBox();
     check('Заголовок на главной помещается в экран mobile', !!h1Box && h1Box.x >= 0 && h1Box.x + h1Box.width <= 390, JSON.stringify(h1Box));
+    const heroMobile = await m.page.evaluate(() => {
+      const hero = document.querySelector('.home-hero .hero-content')!.getBoundingClientRect();
+      const main = document.querySelector('.home-hero + .section .container')!.getBoundingClientRect();
+      const spans = [...document.querySelectorAll('.home-hero .hero-title > span')];
+      const btns = [...document.querySelectorAll('.home-hero .hero-actions .btn')].map((b) => b.getBoundingClientRect());
+      return {
+        aligned: Math.abs(hero.left - main.left) <= 0.75 && Math.abs(hero.right - main.right) <= 0.75,
+        left: hero.left,
+        right: hero.right,
+        titleFits: spans.every((s) => s.scrollWidth <= s.clientWidth + 1),
+        buttonsInside: btns.every((b) => b.left >= hero.left - 0.75 && b.right <= hero.right + 0.75),
+        scroll: document.documentElement.scrollWidth - window.innerWidth,
+      };
+    });
+    check('Мобильный hero выровнен по контейнеру, заголовок и кнопки внутри (390)', heroMobile.aligned && heroMobile.left >= 17.9 && heroMobile.titleFits && heroMobile.buttonsInside && heroMobile.scroll <= 0, JSON.stringify(heroMobile));
     await shot(m.page, '16-mobile-home.png');
     await m.page.locator('[data-menu-toggle]').click();
     await wait(300);
